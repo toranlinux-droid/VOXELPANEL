@@ -48,6 +48,15 @@ system.runInterval(() => {
   }
 }, 20);
 
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    if (p.hasTag("donut_fly")) {
+      p.addEffect("slow_falling", 40, { amplifier: 0, showParticles: false });
+      if (p.isJumping) p.applyKnockback({ x: 0, z: 0 }, 0.45);
+    }
+  }
+}, 4);
+
 const SHOP = {
   diamond: { id: "minecraft:diamond", price: 100 }, netherite: { id: "minecraft:netherite_ingot", price: 500 },
   gap: { id: "minecraft:golden_apple", price: 75 }, pearl: { id: "minecraft:ender_pearl", price: 40 },
@@ -278,5 +287,23 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
       }, 20);
     }
   });
-  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /settings, /event, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
+  reg("fly", "Toggle flight mode (Operators only)", [], (p) => {
+    const on = !p.hasTag("donut_fly");
+    try {
+      p.runCommand(`ability @s mayfly ${on}`);
+      if (on) p.addTag("donut_fly"); else p.removeTag("donut_fly");
+      p.playSound("random.orb");
+      p.sendMessage(`§b[Flight] §fSurvival Flight ${on ? "§aENABLED" : "§cDISABLED"}!`);
+    } catch {
+      if (on) {
+        p.addTag("donut_fly");
+        p.sendMessage("§b[Flight] §aFallback Hover Flight ENABLED! §7(Hold jump/look up to fly; enable Education Edition in world settings for full double-tap flight)");
+      } else {
+        p.removeTag("donut_fly");
+        p.removeEffect("levitation");
+        p.sendMessage("§b[Flight] §cFlight DISABLED.");
+      }
+    }
+  }, true);
+  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /settings, /fly, /event, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
 });
