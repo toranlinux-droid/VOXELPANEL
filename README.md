@@ -1,18 +1,17 @@
-# ChromebookHost Pro
-A lightweight Pterodactyl-style Tkinter control panel for running a **Minecraft Bedrock Dedicated Server** alongside **Playit.gg** and **MCXboxBroadcast** on a Chromebook (ChromeOS Crostini) or Debian/Ubuntu Linux.
+# ChromebookHost Ultimate
+A lightweight Pterodactyl-style Tkinter control panel for running a **Minecraft Bedrock Dedicated Server** alongside **Playit.gg**, **MCXboxBroadcast**, and **25+ Custom In-Game Slash Commands** on a Chromebook (ChromeOS Crostini) or Debian/Ubuntu Linux.
 
-## Features
-- **One-Click Start All:** Boots `bedrock_server` and `MCXboxBroadcastStandalone.jar` together.
-- **Live Telemetry:** Real-time CPU load, RAM usage progress bars, and server uptime.
-- **Interactive Player Management:** Live online player list with one-click OP, Kick, and Ban buttons.
-- **Automated World Backups:** Zips your `worlds` directory safely using `save hold` / `save resume` every 30 minutes and before restarts.
+## All Versions Available
+Every version of the panel is preserved in the `versions/` directory and under **Releases**:
+- **`v4.0` (`gui.py` / `versions/v4_latest.py`)** — Clean `WM_DELETE_WINDOW` close/reopen lifecycle (`launch.sh`), **In-Game Commands** tab, and complete 25+ slash-command suite (`donut_full`).
+- **`v3.0` (`versions/v3_ultimate.py`)** — Multi-tab command center (Consoles, Backups & One-Click Restore, `server.properties` Editor), Disk meter, and one-click Bedrock updater.
+- **`v2.0` (`versions/v2_pro.py`)** — Dual split consoles (Server + Xbox Broadcast), live CPU/RAM progress bars, and clickable player moderation (OP/Kick/Ban).
+- **`v1.0` (`versions/v1_initial.py`)** — Classic dark Pterodactyl-style console, telemetry cards, and manual/auto world backups.
 
-## One-Line Install (Debian / Ubuntu / ChromeOS Linux)
+## Quick Launch & Install
 ```bash
-git clone https://github.com && cd chromebookhost-panel && ./install.sh
-```
-
-## Manual Launch
-```bash
-python3 ~/mcserver/gui.py
+git clone https://github.com
+cd chromebookhost-panel
+./install.sh
+./launch.sh
 ```
