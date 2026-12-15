@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><title>ChromebookHost // Liquid Glass v6.0</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  body{background:#060913;color:#f8fafc;height:100vh;overflow:hidden;display:flex;position:relative}
+  .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;z-index:0;pointer-events:none}
+  .o1{width:420px;height:420px;background:#0284c7;top:-80px;left:120px}
+  .o2{width:380px;height:380px;background:#7c3aed;bottom:-90px;right:80px}
+  .glass{background:rgba(255,255,255,.045);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+  .rail{width:230px;padding:22px 16px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;border-right:1px solid rgba(255,255,255,.1)}
+  .nav-btn{width:100%;text-align:left;padding:10px 14px;margin-bottom:6px;border-radius:12px;border:1px solid transparent;background:transparent;color:#94a3b8;font-weight:600;font-size:13px;cursor:pointer;transition:.2s}
+  .nav-btn.active,.nav-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#fff}
+  .main{flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:16px;z-index:1;overflow:hidden}
+  .hdr{display:flex;align-items:center;justify-content:space-between}
+  .pill{padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+  .btn{padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:12px;cursor:pointer;backdrop-filter:blur(12px);transition:.15s}
+  .btn:hover{transform:translateY(-1px);filter:brightness(1.15)}
+  .b-green{background:rgba(22,163,74,.65)} .b-amber{background:rgba(217,119,6,.65)} .b-red{background:rgba(220,38,38,.65)} .b-glass{background:rgba(255,255,255,.08)}
+  .grid{display:flex;gap:16px;flex:1;overflow:hidden}
+  .col-l{flex:1;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+  .col-r{width:280px;display:flex;flex-direction:column;gap:12px}
+  .card{border-radius:18px;padding:14px 16px}
+  .term{flex:1;background:rgba(3,6,14,.55);border-radius:12px;padding:12px;font-family:monospace;font-size:12px;overflow-y:auto;line-height:1.45;color:#cbd5e1}
+  .bar-bg{height:7px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:5px 0 10px}
+  .bar-fill{height:100%;border-radius:99px;transition:width .4s}
+  input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px;color:#fff;outline:none;font-family:monospace}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div>
+<div class="rail glass">
+  <div>
+    <div style="font-size:15px;font-weight:800;color:#38bdf8;letter-spacing:.5px">CHROMEBOOKHOST</div>
+    <div style="font-size:11px;color:#64748b;margin-bottom:22px">v6.0 Liquid Glass</div>
+    <button class="nav-btn active" onclick="tab('dash',this)">Dashboard & Logs</button>
+    <button class="nav-btn" onclick="tab('bak',this)">Backups & Snapshots</button>
+    <button class="nav-btn" onclick="tab('cmd',this)">In-Game Commands</button>
+  </div>
+  <div class="card glass" style="padding:12px">
+    <div style="font-size:10px;color:#94a3b8;font-weight:700">PUBLIC PLAYIT IP</div>
+    <div style="font-size:11px;font-weight:700;margin:3px 0 8px;word-break:break-all">your-tunnel.ply.gg:19132</div>
+    <div id="pt" style="font-size:11px;font-weight:700;color:#4ade80">● Playit Active</div>
+    <div id="xb" style="font-size:11px;font-weight:700;color:#f87171;margin-top:2px">● Xbox Offline</div>
+  </div>
+</div>
+<div class="main">
+  <div class="hdr">
+    <div style="display:flex;align-items:center;gap:14px">
+      <h1 style="font-size:22px;font-weight:800">da server</h1>
+      <span id="pill" class="pill" style="color:#f87171">● OFFLINE</span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn b-green" onclick="pwr('start')">▶ Start All</button>
+      <button class="btn b-amber" onclick="pwr('restart')">↻ Restart</button>
+      <button class="btn b-red" onclick="pwr('stop')">■ Stop All</button>
+    </div>
+  </div>
+  <div id="v-dash" class="grid">
+    <div class="col-l">
+      <div class="card glass" style="display:flex;gap:8px;padding:10px 14px">
+        <button class="btn b-glass" onclick="send('gamerule showcoordinates true')">Coords On</button>
+        <button class="btn b-glass" onclick="send('gamerule keepinventory true')">Keep Inv</button>
+        <button class="btn b-glass" onclick="send('time set day');send('weather clear')">Day & Clear</button>
+        <button class="btn b-glass" onclick="mkBak()">Backup Now</button>
+      </div>
+      <div class="card glass" style="flex:1;display:flex;flex-direction:column;gap:8px;overflow:hidden">
+        <div style="font-size:11px;font-weight:700;color:#94a3b8">BEDROCK SERVER CONSOLE</div>
+        <div id="logs" class="term"></div>
+        <input id="cin" placeholder="Type server command and press Enter..." onkeydown="if(event.key==='Enter'){send(this.value);this.value=''}">
+      </div>
+      <div class="card glass" style="height:135px;display:flex;flex-direction:column;gap:6px">
+        <div style="font-size:11px;font-weight:700;color:#4ade80">XBOX FRIENDS BROADCAST</div>
+        <div id="xlogs" class="term" style="font-size:11px;color:#86efac"></div>
+      </div>
+    </div>
+    <div class="col-r">
+      <div class="card glass">
+        <div style="font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:8px">TELEMETRY</div>
+        <div id="up" style="font-size:12px;font-weight:700;margin-bottom:8px">Uptime: Offline</div>
+        <div style="font-size:11px;color:#cbd5e1">CPU: <span id="cpu">0%</span></div>
+        <div class="bar-bg"><div id="b-cpu" class="bar-fill" style="width:0%;background:#22c55e"></div></div>
+        <div style="font-size:11px;color:#cbd5e1">RAM: <span id="ram">0 MiB</span></div>
+        <div class="bar-bg"><div id="b-ram" class="bar-fill" style="width:0%;background:#38bdf8"></div></div>
+        <div style="font-size:11px;color:#cbd5e1">Disk: <span id="dsk">0 GiB</span></div>
+        <div class="bar-bg"><div id="b-dsk" class="bar-fill" style="width:0%;background:#a855f7"></div></div>
+      </div>
+      <div class="card glass" style="flex:1;display:flex;flex-direction:column">
+        <div id="pl-hdr" style="font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:8px">ONLINE PLAYERS (0)</div>
+        <div id="plist" style="flex:1;font-size:13px;font-weight:700;color:#4ade80">None online</div>
+      </div>
+    </div>
+  </div>
+  <div id="v-bak" class="card glass" style="display:none;flex:1;flex-direction:column;gap:12px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>World Backups</h2>
+      <button class="btn b-green" onclick="mkBak()">+ Create Snapshot</button>
+    </div>
+    <div id="blist" class="term"></div>
+  </div>
+  <div id="v-cmd" class="card glass" style="display:none;flex:1">
+    <h2 style="margin-bottom:12px">In-Game Slash Commands</h2>
+    <pre class="term" style="font-size:13px">/rtp  |  /sethome &lt;name&gt;  |  /home &lt;name&gt;  |  /teamhome  |  /spawn
+/tpa &lt;player&gt;  |  /tpahere &lt;player&gt;  |  /tpaccept  |  /tpdeny
+/bal  |  /pay &lt;player&gt; &lt;$&gt;  |  /shop &lt;item&gt; [qty]  |  /sell
+/ah  |  /ah sell &lt;price&gt;  |  /ah buy &lt;id&gt;  |  /orders
+/afk  |  /stats  |  /leaderboard  |  /block  |  /ping  |  /donuthelp</pre>
+  </div>
+</div>
+<script>
+const pwr=a=>fetch('/api/power/'+a,{method:'POST'});
+const send=c=>c&&fetch('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:c})});
+const mkBak=()=>fetch('/api/backups',{method:'POST'}).then(r=>r.json()).then(l=>document.getElementById('blist').innerText=l.join('\n'));
+function tab(k,b){['dash','bak','cmd'].forEach(x=>document.getElementById('v-'+x).style.display=x===k?'flex':'none');document.querySelectorAll('.nav-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(k==='bak')fetch('/api/backups').then(r=>r.json()).then(l=>document.getElementById('blist').innerText=l.join('\n'));}
+setInterval(()=>fetch('/api/status').then(r=>r.json()).then(d=>{
+  document.getElementById('pill').innerText=d.online?'● ONLINE':'● OFFLINE';
+  document.getElementById('pill').style.color=d.online?'#4ade80':'#f87171';
+  document.getElementById('pt').style.color=d.playit?'#4ade80':'#f87171';
+  document.getElementById('xb').innerText=d.xbox?'● Xbox Broadcasting':'● Xbox Offline';
+  document.getElementById('xb').style.color=d.xbox?'#4ade80':'#f87171';
+  document.getElementById('up').innerText=d.online?`Uptime: ${Math.floor(d.uptime/3600)}h ${Math.floor((d.uptime%3600)/60)}m ${d.uptime%60}s`:'Uptime: Offline';
+  document.getElementById('cpu').innerText=d.cpu+'%'; document.getElementById('b-cpu').style.width=d.cpu+'%';
+  document.getElementById('ram').innerText=d.ram+' / 6300 MiB'; document.getElementById('b-ram').style.width=(d.ram/6300*100)+'%';
+  document.getElementById('dsk').innerText=d.disk_used+' / '+d.disk_tot+' GiB'; document.getElementById('b-dsk').style.width=(d.disk_used/d.disk_tot*100)+'%';
+  document.getElementById('pl-hdr').innerText=`ONLINE PLAYERS (${d.players.length})`;
+  document.getElementById('plist').innerHTML=d.players.length?d.players.join('<br>'):'<span style="color:#64748b">None online</span>';
+  const l=document.getElementById('logs'); l.innerText=d.logs.join('\n'); l.scrollTop=l.scrollHeight;
+  const xl=document.getElementById('xlogs'); xl.innerText=d.xlogs.join('\n'); xl.scrollTop=xl.scrollHeight;
+}),1000);
+</script>
+</body>
+</html>
