@@ -13,10 +13,16 @@ BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
 
 THEMES = {
-    "Cyber Teal": {"bg": "#050507", "card": "#0d0f14", "nav": "#161922", "pri": "#00f5d4", "sec": "#0284c7", "hi": "#00ff87"},
-    "Redstone":   {"bg": "#0b0406", "card": "#18080c", "nav": "#260d14", "pri": "#ff4d6d", "sec": "#dc2626", "hi": "#ff8fa3"},
-    "Emerald":    {"bg": "#030a07", "card": "#081711", "nav": "#0f291e", "pri": "#34d399", "sec": "#059669", "hi": "#6ee7b7"},
-    "Arch Blue":  {"bg": "#040810", "card": "#0a1324", "nav": "#11203b", "pri": "#38bdf8", "sec": "#2563eb", "hi": "#7dd3fc"},
+    "Cyber Teal":   {"bg": "#050507", "card": "#0d0f14", "nav": "#161922", "pri": "#00f5d4", "sec": "#0284c7", "hi": "#00ff87"},
+    "Redstone":     {"bg": "#0b0406", "card": "#18080c", "nav": "#260d14", "pri": "#ff4d6d", "sec": "#dc2626", "hi": "#ff8fa3"},
+    "Emerald":      {"bg": "#030a07", "card": "#081711", "nav": "#0f291e", "pri": "#34d399", "sec": "#059669", "hi": "#6ee7b7"},
+    "Arch Blue":    {"bg": "#040810", "card": "#0a1324", "nav": "#11203b", "pri": "#38bdf8", "sec": "#2563eb", "hi": "#7dd3fc"},
+    "Amethyst End": {"bg": "#090410", "card": "#140a24", "nav": "#22113d", "pri": "#c084fc", "sec": "#9333ea", "hi": "#e879f9"},
+    "Nether Gold":  {"bg": "#0d0903", "card": "#1c1306", "nav": "#2e200a", "pri": "#fbbf24", "sec": "#d97706", "hi": "#fde047"},
+    "Sculk Dark":   {"bg": "#02080a", "card": "#06141a", "nav": "#0b222b", "pri": "#22d3ee", "sec": "#0891b2", "hi": "#67e8f9"},
+    "Sunset Blaze": {"bg": "#0f0604", "card": "#210d08", "nav": "#36150d", "pri": "#fb923c", "sec": "#ea580c", "hi": "#fdba74"},
+    "Matrix Green": {"bg": "#020802", "card": "#061406", "nav": "#0b240b", "pri": "#4ade80", "sec": "#16a34a", "hi": "#86efac"},
+    "Arctic Frost": {"bg": "#06090e", "card": "#0f1724", "nav": "#1a273b", "pri": "#93c5fd", "sec": "#3b82f6", "hi": "#dbeafe"},
 }
 
 LANGS = {
@@ -424,10 +430,10 @@ class UltimatePanel:
         def recolor(w):
             try:
                 bg = w.cget("bg")
-                if bg in ("#050507", "#0b0406", "#030a07", "#040810"): w.configure(bg=T["bg"])
-                elif bg in ("#0d0f14", "#18080c", "#081711", "#0a1324"): w.configure(bg=T["card"])
-                elif bg in ("#161922", "#260d14", "#0f291e", "#11203b"): w.configure(bg=T["nav"])
-                if isinstance(w, tk.Label) and w.cget("fg") in ("#00f5d4", "#ff4d6d", "#34d399", "#38bdf8"):
+                if bg in [x["bg"] for x in THEMES.values()]: w.configure(bg=T["bg"])
+                elif bg in [x["card"] for x in THEMES.values()]: w.configure(bg=T["card"])
+                elif bg in [x["nav"] for x in THEMES.values()]: w.configure(bg=T["nav"])
+                if isinstance(w, tk.Label) and w.cget("fg") in [x["pri"] for x in THEMES.values()]:
                     w.configure(fg=T["pri"])
             except Exception: pass
             for c in w.winfo_children(): recolor(c)
