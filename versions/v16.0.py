@@ -1,8 +1,13 @@
-import gc, os, re, sys, time, platform, json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
+import gc, os, re, sys, time, random, platform
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
 from datetime import datetime
 from tkinter import scrolledtext, simpledialog, messagebox, ttk, filedialog
 
-DIR = os.path.expanduser("~/mcserver")
+ROOT_DIR = os.path.expanduser("~/mcserver")
+SERVERS_DIR = os.path.expanduser("~/bedrockforge_servers")
+os.makedirs(SERVERS_DIR, exist_ok=True)
+DIR = ROOT_DIR
 XDIR = os.path.expanduser("~/xbox")
 BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
@@ -73,8 +78,10 @@ class UltimatePanel:
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
         self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
         self.lang = tk.StringVar(value="EN")
+        self.srv_var = tk.StringVar(value="default")
+        self.httpd = None; self.web_pin = None; self.log_buf = []
         self.plain_mode = True
-        r.title("BedrockForge v12.0 // Universal Cross-Platform Edition")
+        r.title("BedrockForge v13.0 // Universal Cross-Platform Edition")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -89,11 +96,17 @@ class UltimatePanel:
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
         tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
         self.tpill = tk.Label(top, text="🌐 TUNNEL: ...", fg="#facc15", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")); self.tpill.pack(side=tk.LEFT, padx=(0, 8))
+        self.srv_menu = tk.OptionMenu(top, self.srv_var, *self.list_servers(), command=self.switch_server)
+        self.srv_menu.config(bg="#161922", fg="#00ff87", highlightthickness=0, bd=0, font=("Sans", 8, "bold"))
+        self.srv_menu.pack(side=tk.LEFT, padx=(0, 4))
+        PillButton(top, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
 
         om = tk.OptionMenu(top, self.lang, *LANGS.keys(), command=lambda _: self.apply_lang())
         om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
         om.pack(side=tk.RIGHT, padx=(6, 0))
 
+        self.b_web = PillButton(top, text="🌐 Web Panel: OFF", command=self.toggle_web, bg="#334155", padx=12, pady=7)
+        self.b_web.pack(side=tk.RIGHT, padx=4)
         PillButton(top, text="🌐 Fix Tunnel", command=self.fix_tunnel, bg="#334155", padx=12, pady=7).pack(side=tk.RIGHT, padx=4)
         self.top_btns = {}
         for k, c, fn in [("upd", "#0284c7", self.update_mc), ("ann", "#db2777", self.announce), ("ip", "#0d9488", self.copy_ip)]:
@@ -213,6 +226,56 @@ class UltimatePanel:
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
         self.tick()
 
+    def list_servers(self):
+        extra = [d for d in sorted(os.listdir(SERVERS_DIR)) if os.path.isdir(os.path.join(SERVERS_DIR, d))]
+        return ["default"] + extra
+
+    def switch_server(self, name):
+        global DIR, BDIR
+        if self.p and self.p.poll() is None:
+            messagebox.showwarning("Stop First", "Click STOP ALL before switching server profiles!")
+            self.srv_var.set("default" if DIR == ROOT_DIR else os.path.basename(DIR))
+            return
+        DIR = ROOT_DIR if name == "default" else os.path.join(SERVERS_DIR, name)
+        BDIR = os.path.join(DIR, "backups")
+        os.makedirs(BDIR, exist_ok=True)
+        self.log(self.con, f"🗂️ Switched active profile to [{name}] ({DIR})\n", "join")
+        self.show_tab("con")
+
+    def new_server(self):
+        if self.p and self.p.poll() is None:
+            messagebox.showwarning("Stop First", "Click STOP ALL before creating a new server!"); return
+        raw = simpledialog.askstring("New Server Instance", "Instance name (letters/numbers, e.g. creative):")
+        if not raw: return
+        name = re.sub(r"[^a-zA-Z0-9_-]", "", raw.strip()).lower()
+        if not name or name == "default": return
+        dest = os.path.join(SERVERS_DIR, name)
+        if os.path.exists(dest): messagebox.showerror("Exists", "That server name already exists!"); return
+        os.makedirs(os.path.join(dest, "backups"), exist_ok=True)
+        port = 19132 + 2 * len(self.list_servers())
+        for item in os.listdir(ROOT_DIR):
+            if item in ("worlds", "backups", "gui.py", "launch.sh"): continue
+            src, dst = os.path.join(ROOT_DIR, item), os.path.join(dest, item)
+            if os.path.isdir(src): shutil.copytree(src, dst)
+            else: shutil.copy2(src, dst)
+        sp = os.path.join(dest, "server.properties")
+        if os.path.exists(sp):
+            lines = []
+            for l in open(sp).read().splitlines():
+                if l.startswith("level-name="): l = f"level-name={name}"
+                elif l.startswith("server-name="): l = f"server-name=BedrockForge - {name}"
+                elif l.startswith("server-port="): l = f"server-port={port}"
+                elif l.startswith("server-portv6="): l = f"server-portv6={port + 1}"
+                lines.append(l)
+            open(sp, "w").write("\n".join(lines) + "\n")
+        m = self.srv_menu["menu"]
+        m.delete(0, "end")
+        for s in self.list_servers():
+            m.add_command(label=s, command=lambda v=s: [self.srv_var.set(v), self.switch_server(v)])
+        self.srv_var.set(name)
+        self.switch_server(name)
+        messagebox.showinfo("Created", f"Server '{name}' ready on UDP port {port}!")
+
     def open_menu(self, w, k):
         m = tk.Menu(self.r, tearoff=0, bg="#161922", fg="white", activebackground="#0284c7", activeforeground="white", bd=0, font=("Sans", 9, "bold"))
         for lbl, cmd in self.menus[k]: m.add_command(label=lbl, command=lambda c=cmd: self.send(c))
@@ -229,7 +292,9 @@ class UltimatePanel:
         self.b_plain.set_text(L["plain_on"] if self.plain_mode else L["plain_off"])
 
     def on_close(self):
-        try: self.stop_all()
+        try:
+            if self.httpd: self.httpd.shutdown()
+            self.stop_all()
         except Exception: pass
         self.r.after(400, self.r.destroy)
 
@@ -247,6 +312,58 @@ class UltimatePanel:
         elif key == "wld": self.f_wld.pack(fill=tk.BOTH, expand=True)
         elif key == "sch": self.f_sch.pack(fill=tk.BOTH, expand=True)
         elif key == "cmd": self.f_cmd.pack(fill=tk.BOTH, expand=True)
+
+    def toggle_web(self):
+        if self.httpd:
+            self.httpd.shutdown(); self.httpd.server_close(); self.httpd = None
+            self.b_web.set_text("🌐 Web Panel: OFF"); self.b_web.set_bg("#334155")
+            self.log(self.con, "🌐 Remote Web Panel stopped.\n", "warn")
+            return
+        self.web_pin = f"{random.randint(100000, 999999)}"
+        app = self
+        HTML = """<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BedrockForge Web</title>
+<style>body{background:#050507;color:#e2e8f0;font-family:sans-serif;max-width:760px;margin:20px auto;padding:12px}
+.card{background:#0d0f14;padding:16px;border-radius:12px;margin-bottom:12px}button{background:#0284c7;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+.g{background:#16a34a}.o{background:#d97706}.r{background:#ff2a6d}.p{background:#9b5de5}pre{background:#030305;padding:12px;border-radius:8px;height:240px;overflow:auto;font-size:12px}
+input{background:#161922;color:#fff;border:0;padding:10px;border-radius:8px;width:70%}</style></head><body>
+<div class=card><h2 style="color:#00f5d4;margin:0">⬡ BEDROCKFORGE WEB PANEL</h2><p id=st>Loading...</p>
+<button class=g onclick="act('start')">▶ Start</button><button class=o onclick="act('restart')">↻ Restart</button>
+<button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button></div>
+<div class=card><pre id=lg></pre><input id=cm placeholder="Server command..."><button onclick="snd()">Send</button></div>
+<script>const pin=prompt("Enter 6-digit BedrockForge PIN:");
+async function api(u,b){const r=await fetch(u,{method:b?"POST":"GET",headers:{"X-Pin":pin,"Content-Type":"application/json"},body:b?JSON.stringify(b):null});if(r.status===403)document.body.innerHTML="<h2>Invalid PIN</h2>";return r.json()}
+async function ref(){const d=await api("/api/status");document.getElementById("st").textContent=`Instance: ${d.srv} | Port: ${d.port} | ${d.online?"ONLINE":"OFFLINE"} | CPU: ${d.cpu}% | RAM: ${d.ram}% | Players: ${d.players.join(", ")||"0"}`;const l=document.getElementById("lg");l.textContent=d.logs.join("\n");l.scrollTop=l.scrollHeight}
+async function act(a){await api("/api/action",{action:a});ref()}
+async function snd(){const i=document.getElementById("cm");if(i.value){await api("/api/cmd",{cmd:i.value});i.value="";ref()}}
+setInterval(ref,2000);ref();</script></body></html>"""
+        class Handler(BaseHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def _json(self, code, obj):
+                self.send_response(code); self.send_header("Content-Type", "application/json"); self.end_headers()
+                self.wfile.write(json.dumps(obj).encode())
+            def do_GET(self):
+                if self.path == "/":
+                    self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers()
+                    self.wfile.write(HTML.encode()); return
+                if self.headers.get("X-Pin") != app.web_pin: return self._json(403, {"err": "bad pin"})
+                if self.path == "/api/status":
+                    on = bool(app.p and app.p.poll() is None)
+                    self._json(200, {"srv": app.srv_var.get(), "port": app.get_port(), "online": on, "cpu": round(psutil.cpu_percent()), "ram": round(psutil.virtual_memory().percent), "players": sorted(app.players), "logs": app.log_buf})
+            def do_POST(self):
+                if self.headers.get("X-Pin") != app.web_pin: return self._json(403, {"err": "bad pin"})
+                data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
+                if self.path == "/api/action":
+                    fn = {"start": app.start_all, "restart": app.restart, "stop": app.stop_all, "backup": app.backup}.get(data.get("action"))
+                    if fn: app.r.after(0, fn)
+                elif self.path == "/api/cmd" and data.get("cmd"):
+                    app.r.after(0, lambda c=data["cmd"]: app.send(c))
+                self._json(200, {"ok": True})
+        self.httpd = ThreadingHTTPServer(("0.0.0.0", 8080), Handler)
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+        self.b_web.set_text("🌐 Web Panel: ON"); self.b_web.set_bg("#16a34a")
+        self.r.clipboard_clear(); self.r.clipboard_append(self.web_pin)
+        self.log(self.con, f"🌐 Web Panel live on http://localhost:8080 | PIN: {self.web_pin} (copied!)\n", "join")
+        messagebox.showinfo("Web Control Panel Live", f"Open in browser: http://localhost:8080\n\n6-Digit Access PIN: {self.web_pin}\n(Copied to clipboard!)")
 
     def fix_tunnel(self):
         self.log(self.con, "🌐 Restarting Playit.gg tunnel...\n", "cmd")
@@ -271,6 +388,7 @@ class UltimatePanel:
         if not tag:
             tag = "err" if "ERROR" in t else "warn" if "WARN" in t else "join" if ("Player " in t or "Auth" in t or "Session" in t) else "info"
         box.config(state=tk.NORMAL); box.insert(tk.END, t, tag); box.see(tk.END); box.config(state=tk.DISABLED)
+        if box is self.con: self.log_buf = (self.log_buf + [t.strip()])[-60:]
 
     def start_all(self):
         if not (self.p and self.p.poll() is None):
