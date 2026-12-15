@@ -352,4 +352,4 @@ class UltimatePanel:
             self.l_up.config(text="Uptime: Offline"); self.b_cpu["value"] = 0; self.b_ram["value"] = 0
         self.r.after(1000, self.tick)
 
-r = tk.Tk(); UltimateV5(r); r.mainloop()
+r = tk.Tk(); UltimatePanel(r); r.mainloop()
