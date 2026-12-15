@@ -217,6 +217,7 @@ class UltimatePanel:
         self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")); self.logo_lbl.pack(side=tk.LEFT)
         self.ver_lbl = tk.Label(top, text="v19.2", fg="#94a3b8", bg="#161922", padx=7, pady=3, font=("Monospace", 8, "bold"))
         self.ver_lbl.pack(side=tk.LEFT, padx=(6, 0))
+        PillButton(top, text="🧩 Add Mods", command=self.open_mod_hub, bg="#9333ea", padx=10, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(8, 0))
         self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")); self.pill.pack(side=tk.LEFT, padx=(12, 6))
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
         tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 6))
