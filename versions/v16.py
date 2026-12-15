@@ -13,10 +13,10 @@ BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
 
 THEMES = {
-    "Cyber Teal": ("#00f5d4", "#0284c7", "#00ff87"),
-    "Redstone":   ("#ff4d6d", "#dc2626", "#ff758f"),
-    "Emerald":    ("#34d399", "#059669", "#6ee7b7"),
-    "Arch Blue":  ("#38bdf8", "#0284c7", "#7dd3fc"),
+    "Cyber Teal": {"bg": "#050507", "card": "#0d0f14", "nav": "#161922", "pri": "#00f5d4", "sec": "#0284c7", "hi": "#00ff87"},
+    "Redstone":   {"bg": "#0b0406", "card": "#18080c", "nav": "#260d14", "pri": "#ff4d6d", "sec": "#dc2626", "hi": "#ff8fa3"},
+    "Emerald":    {"bg": "#030a07", "card": "#081711", "nav": "#0f291e", "pri": "#34d399", "sec": "#059669", "hi": "#6ee7b7"},
+    "Arch Blue":  {"bg": "#040810", "card": "#0a1324", "nav": "#11203b", "pri": "#38bdf8", "sec": "#2563eb", "hi": "#7dd3fc"},
 }
 
 LANGS = {
@@ -95,7 +95,7 @@ class UltimatePanel:
     def __init__(self, r):
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
         self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
-        self.lang = tk.StringVar(value="EN")
+        self.lang = tk.StringVar(value="EN"); self.cur_tab = "con"
         self.srv_var = tk.StringVar(value="default")
         self.httpd = None; self.web_pin = None; self.log_buf = []
         self.plain_mode = True
@@ -304,12 +304,23 @@ class UltimatePanel:
         m.tk_popup(w.winfo_rootx(), w.winfo_rooty() + w.winfo_height() + 2)
 
     def apply_theme(self):
-        pri, sec, hi = THEMES.get(self.theme_var.get(), THEMES["Cyber Teal"])
-        self.logo_lbl.config(fg=pri)
-        self.l_srv_res.config(fg=pri)
-        self.l_pl.config(fg=pri)
-        for k, b in self.tabs.items():
-            if b.bg_col != "#161922": b.set_bg(sec)
+        T = THEMES.get(self.theme_var.get(), THEMES["Cyber Teal"])
+        self.r.configure(bg=T["bg"])
+        def recolor(w):
+            try:
+                bg = w.cget("bg")
+                if bg in ("#050507", "#0b0406", "#030a07", "#040810"): w.configure(bg=T["bg"])
+                elif bg in ("#0d0f14", "#18080c", "#081711", "#0a1324"): w.configure(bg=T["card"])
+                elif bg in ("#161922", "#260d14", "#0f291e", "#11203b"): w.configure(bg=T["nav"])
+                if isinstance(w, tk.Label) and w.cget("fg") in ("#00f5d4", "#ff4d6d", "#34d399", "#38bdf8"):
+                    w.configure(fg=T["pri"])
+            except Exception: pass
+            for c in w.winfo_children(): recolor(c)
+        recolor(self.r)
+        st = ttk.Style()
+        st.configure("G.Horizontal.TProgressbar", troughcolor=T["nav"], background=T["hi"])
+        st.configure("B.Horizontal.TProgressbar", troughcolor=T["nav"], background=T["pri"])
+        self.show_tab(self.cur_tab)
 
     def apply_lang(self):
         L = LANGS.get(self.lang.get(), LANGS["EN"])
@@ -329,8 +340,10 @@ class UltimatePanel:
         self.r.after(400, self.r.destroy)
 
     def show_tab(self, key):
+        self.cur_tab = key
         for f in (self.f_con, self.f_bak, self.f_cfg, self.f_add, self.f_wld, self.f_sch, self.f_cmd): f.pack_forget()
-        for k, b in self.tabs.items(): b.set_bg("#0284c7" if k == key else "#161922")
+        T = THEMES.get(getattr(self, "theme_var", None).get() if hasattr(self, "theme_var") else "Cyber Teal", THEMES["Cyber Teal"])
+        for k, b in self.tabs.items(): b.set_bg(T["sec"] if k == key else T["nav"])
         if key == "con": self.f_con.pack(fill=tk.BOTH, expand=True)
         elif key == "bak": self.ref_bak(); self.f_bak.pack(fill=tk.BOTH, expand=True)
         elif key == "cfg":
