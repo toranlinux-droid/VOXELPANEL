@@ -800,7 +800,95 @@ setInterval(ref,2000);ref();</script></body></html>"""
             if self.v_tip.get() and now - self.last_tip > 900: self.last_tip = now; self.send('tellraw @a {"rawtext":[{"text":"§b[TIP] §fUse /donuthelp to view all custom server commands!"}]}')
         self.r.after(1500, self.tick)
 
+def run_headless(srv_name="default", port=8080):
+    global DIR, BDIR
+    if srv_name != "default" and os.path.isdir(os.path.join(SERVERS_DIR, srv_name)):
+        DIR = os.path.join(SERVERS_DIR, srv_name)
+        BDIR = os.path.join(DIR, "backups")
+        os.makedirs(BDIR, exist_ok=True)
+    pin = f"{random.randint(100000, 999999)}"
+    logs, players, proc = [], set(), [None]
+
+    def add_log(msg):
+        print(msg, end="", flush=True)
+        logs[:] = (logs + [msg.strip()])[-80:]
+
+    def start_srv():
+        if proc[0] and proc[0].poll() is None: return
+        env = os.environ.copy()
+        if os.name != "nt": env["LD_LIBRARY_PATH"] = "."
+        exe = "bedrock_server.exe" if os.name == "nt" else "./bedrock_server"
+        proc[0] = subprocess.Popen([exe], cwd=DIR, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
+        def _r():
+            for l in proc[0].stdout:
+                m1, m2 = re.search(r"Player connected:\s*([^,]+),", l), re.search(r"Player disconnected:\s*([^,]+),", l)
+                if m1: players.add(m1.group(1).strip())
+                if m2: players.discard(m2.group(1).strip())
+                add_log(l)
+            players.clear()
+        threading.Thread(target=_r, daemon=True).start()
+
+    def send_cmd(c):
+        if proc[0] and proc[0].poll() is None:
+            proc[0].stdin.write(c + "\n"); proc[0].stdin.flush()
+
+    def do_backup():
+        send_cmd("save hold"); time.sleep(1.5)
+        zf = os.path.join(BDIR, f"headless_{time.strftime('%Y%m%d_%H%M%S')}.zip")
+        with zipfile.ZipFile(zf, "w", zipfile.ZIP_DEFLATED) as z:
+            wp = os.path.join(DIR, "worlds")
+            for rt, _, fs in os.walk(wp):
+                for f in fs: z.write(os.path.join(rt, f), os.path.relpath(os.path.join(rt, f), DIR))
+        send_cmd("save resume"); add_log(f"[BACKUP] Saved {os.path.basename(zf)}\n")
+
+    HTML = """<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BedrockForge Headless</title>
+<style>body{background:#050507;color:#e2e8f0;font-family:sans-serif;max-width:760px;margin:20px auto;padding:12px}
+.card{background:#0d0f14;padding:16px;border-radius:12px;margin-bottom:12px}button{background:#0284c7;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:bold;margin:4px;cursor:pointer}
+.g{background:#16a34a}.r{background:#ff2a6d}.p{background:#9b5de5}pre{background:#030305;padding:12px;border-radius:8px;height:260px;overflow:auto;font-size:12px}
+input{background:#161922;color:#fff;border:0;padding:10px;border-radius:8px;width:70%}</style></head><body>
+<div class=card><h2 style="color:#00f5d4;margin:0">⬡ BEDROCKFORGE HEADLESS NODE</h2><p id=st>Loading...</p>
+<button class=g onclick="act('start')">▶ Start</button><button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button></div>
+<div class=card><pre id=lg></pre><input id=cm placeholder="Server command..."><button onclick="snd()">Send</button></div>
+<script>const pin=prompt("Enter 6-digit BedrockForge PIN:");
+async function api(u,b){const r=await fetch(u,{method:b?"POST":"GET",headers:{"X-Pin":pin,"Content-Type":"application/json"},body:b?JSON.stringify(b):null});if(r.status===403)document.body.innerHTML="<h2>Invalid PIN</h2>";return r.json()}
+async function ref(){const d=await api("/api/status");document.getElementById("st").textContent=`Instance: ${d.srv} | ${d.online?"ONLINE":"OFFLINE"} | CPU: ${d.cpu}% | RAM: ${d.ram}% | Players: ${d.players.join(", ")||"0"}`;const l=document.getElementById("lg");l.textContent=d.logs.join("\n");l.scrollTop=l.scrollHeight}
+async function act(a){await api("/api/action",{action:a});ref()}
+async function snd(){const i=document.getElementById("cm");if(i.value){await api("/api/cmd",{cmd:i.value});i.value="";ref()}}
+setInterval(ref,2000);ref();</script></body></html>"""
+
+    class H(BaseHTTPRequestHandler):
+        def log_message(self, *a): pass
+        def _j(self, c, o):
+            self.send_response(c); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(json.dumps(o).encode())
+        def do_GET(self):
+            if self.path == "/":
+                self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(HTML.encode()); return
+            if self.headers.get("X-Pin") != pin: return self._j(403, {"err": "bad pin"})
+            if self.path == "/api/status":
+                self._j(200, {"srv": srv_name, "online": bool(proc[0] and proc[0].poll() is None), "cpu": round(psutil.cpu_percent()), "ram": round(psutil.virtual_memory().percent), "players": sorted(players), "logs": logs})
+        def do_POST(self):
+            if self.headers.get("X-Pin") != pin: return self._j(403, {"err": "bad pin"})
+            d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
+            if self.path == "/api/action":
+                a = d.get("action")
+                if a == "start": start_srv()
+                elif a == "stop": send_cmd("stop")
+                elif a == "backup": threading.Thread(target=do_backup, daemon=True).start()
+            elif self.path == "/api/cmd" and d.get("cmd"): send_cmd(d["cmd"])
+            self._j(200, {"ok": True})
+
+    start_srv()
+    httpd = ThreadingHTTPServer(("0.0.0.0", port), H)
+    print(f"\n=== BedrockForge v18.2 Headless Mode ===\nInstance: {srv_name} | Web UI: http://0.0.0:{port} | PIN: {pin}\nPress Ctrl+C to stop safely.\n", flush=True)
+    try: httpd.serve_forever()
+    except KeyboardInterrupt:
+        send_cmd("stop"); time.sleep(2); httpd.shutdown()
+
 if __name__ == "__main__":
-    root = tk.Tk()
-    UltimatePanel(root)
-    root.mainloop()
+    if "--headless" in sys.argv:
+        srv = sys.argv[sys.argv.index("--server") + 1] if "--server" in sys.argv and len(sys.argv) > sys.argv.index("--server") + 1 else "default"
+        run_headless(srv)
+    else:
+        root = tk.Tk()
+        UltimatePanel(root)
+        root.mainloop()
