@@ -1,14 +1,18 @@
-# ChromebookHost Ultimate
-A lightweight Pterodactyl-style Tkinter control panel for running a **Minecraft Bedrock Dedicated Server** alongside **Playit.gg**, **MCXboxBroadcast**, and **25+ Custom In-Game Slash Commands** on a Chromebook (ChromeOS Crostini) or Debian/Ubuntu Linux.
+# ChromebookHost
 
-## All Versions Available
-Every version of the panel is preserved in the `versions/` directory and under **Releases**:
-- **`v4.0` (`gui.py` / `versions/v4_latest.py`)** — Clean `WM_DELETE_WINDOW` close/reopen lifecycle (`launch.sh`), **In-Game Commands** tab, and complete 25+ slash-command suite (`donut_full`).
-- **`v3.0` (`versions/v3_ultimate.py`)** — Multi-tab command center (Consoles, Backups & One-Click Restore, `server.properties` Editor), Disk meter, and one-click Bedrock updater.
-- **`v2.0` (`versions/v2_pro.py`)** — Dual split consoles (Server + Xbox Broadcast), live CPU/RAM progress bars, and clickable player moderation (OP/Kick/Ban).
-- **`v1.0` (`versions/v1_initial.py`)** — Classic dark Pterodactyl-style console, telemetry cards, and manual/auto world backups.
+A lightweight Python/Tkinter desktop control panel for hosting a Minecraft Bedrock Dedicated Server on ChromeOS (Crostini) or Debian/Ubuntu Linux, with Playit.gg tunneling and Xbox Friends broadcasting.
 
-## Quick Launch & Install
+## Versions
+All versions are kept in `versions/`:
+- `v1.py` — Basic console, live CPU/RAM stats, and backups
+- `v2.py` — Split server/Xbox logs, resource bars, and player list
+- `v3.py` — Multi-tab layout, backup restore, and config editor
+- `v4.py` — Clean window close/reopen lifecycle (`launch.sh`)
+- `v5.py` — Add-on installer, seed switcher, allowlist controls, and scheduler
+- `v6.py` — Cyber-Ops dark theme with rounded pill buttons
+- `v7.py` — Multi-language UI (EN, ES, FR, DE, PT)
+
+## Setup & Run
 ```bash
 git clone https://github.com
 cd chromebookhost-panel
