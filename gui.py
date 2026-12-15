@@ -262,6 +262,23 @@ class UltimatePanel:
         self.log(self.con, f"🗂️ Switched active profile to [{name}] ({DIR})\n", "join")
         self.show_tab("con")
 
+    def get_port(self):
+        sp = os.path.join(DIR, "server.properties")
+        if os.path.exists(sp):
+            for l in open(sp).read().splitlines():
+                if l.startswith("server-port="): return l.split("=", 1)[1].strip()
+        return "19132"
+
+    def del_server(self):
+        name = self.srv_var.get()
+        if name == "default": messagebox.showwarning("Protected", "Cannot delete the default server profile!"); return
+        if self.p and self.p.poll() is None: messagebox.showwarning("Stop First", "Stop the server before deleting!"); return
+        if messagebox.askyesno("Delete Server", f"Permanently delete server '{name}' and all its worlds/backups?"):
+            shutil.rmtree(os.path.join(SERVERS_DIR, name), ignore_errors=True)
+            m = self.srv_menu["menu"]; m.delete(0, "end")
+            for s in self.list_servers(): m.add_command(label=s, command=lambda v=s: [self.srv_var.set(v), self.switch_server(v)])
+            self.srv_var.set("default"); self.switch_server("default")
+
     def new_server(self):
         if self.p and self.p.poll() is None:
             messagebox.showwarning("Stop First", "Click STOP ALL before creating a new server!"); return
