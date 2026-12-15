@@ -12,6 +12,7 @@ All versions are kept in `versions/`:
 - `v6.py` — Cyber-Ops dark theme with rounded pill buttons
 - `v7.py` — Multi-language UI (EN, ES, FR, DE, PT)
 - `v8.py` — Plain-English console translator with Raw Logs toggle
+- `v9.py` — Smart Crostini RAM Guard & one-click Sweep RAM
 
 ## Setup & Run
 ```bash

@@ -1,4 +1,4 @@
-import os, re, time, json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
+import gc, os, re, time, json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
 from datetime import datetime
 from tkinter import scrolledtext, simpledialog, messagebox, ttk, filedialog
 
@@ -61,10 +61,10 @@ class PillButton(tk.Canvas):
 class UltimatePanel:
     def __init__(self, r):
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
-        self.last_bak = self.last_rst = self.last_tip = time.time()
+        self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
         self.lang = tk.StringVar(value="EN")
         self.plain_mode = True
-        r.title("ChromebookHost Ultimate v8.0 // Cyber-Ops Command Center")
+        r.title("ChromebookHost Ultimate v9.0 // Cyber-Ops Command Center")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -98,7 +98,7 @@ class UltimatePanel:
             b = PillButton(deck, text=LANGS["EN"][k], command=fn, bg=c, padx=14, pady=8)
             b.pack(side=tk.LEFT, padx=(0, 6)); self.pwr_btns[k] = b
 
-        for t, cmd in [("📍 Coords", "gamerule showcoordinates true"), ("🎒 KeepInv", "gamerule keepinventory true"), ("☀️ Day", "time set day"), ("⚔️ Hard", "difficulty hard")]:
+        for t, cmd in [("📍 Coords", "gamerule showcoordinates true"), ("🎒 KeepInv", "gamerule keepinventory true"), ("☀️ Day", "time set day"), ("⚔️ Hard", "difficulty hard"), ("🧹 Sweep RAM", "kill @e[type=item]")]:
             PillButton(deck, text=t, command=lambda x=cmd: self.send(x), bg="#161922", padx=12, pady=8).pack(side=tk.LEFT, padx=(0, 5))
 
         body = tk.Frame(r, bg="#050507", padx=18); body.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
@@ -158,8 +158,8 @@ class UltimatePanel:
 
         self.f_sch = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
         tk.Label(self.f_sch, text="⏰ AUTOMATION & SCHEDULED TASKS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
-        self.v_bak = tk.BooleanVar(value=True); self.v_rst = tk.BooleanVar(value=False); self.v_tip = tk.BooleanVar(value=True)
-        for var, txt in [(self.v_bak, "Auto-Backup World every 30 minutes"), (self.v_rst, "Auto-Restart Server every 6 hours"), (self.v_tip, "Broadcast Server Tip every 15 minutes")]:
+        self.v_bak = tk.BooleanVar(value=True); self.v_rst = tk.BooleanVar(value=False); self.v_tip = tk.BooleanVar(value=True); self.v_ram = tk.BooleanVar(value=True)
+        for var, txt in [(self.v_bak, "Auto-Backup World every 30 minutes"), (self.v_rst, "Auto-Restart Server every 6 hours"), (self.v_tip, "Broadcast Server Tip every 15 minutes"), (self.v_ram, "Smart Crostini RAM Guard (clear ground items at >85% RAM)")]:
             tk.Checkbutton(self.f_sch, text=txt, variable=var, bg="#0d0f14", fg="#e2e8f0", selectcolor="#161922", activebackground="#0d0f14", font=("Sans", 10)).pack(anchor="w", pady=6)
 
         self.f_cmd = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
@@ -419,6 +419,12 @@ class UltimatePanel:
             if self.v_bak.get() and now - self.last_bak > 1800: self.last_bak = now; self.backup()
             if self.v_rst.get() and now - self.last_rst > 21600: self.last_rst = now; self.restart()
             if self.v_tip.get() and now - self.last_tip > 900: self.last_tip = now; self.send('tellraw @a {"rawtext":[{"text":"§b[TIP] §fUse /donuthelp to view all custom server commands!"}]}')
+            if self.v_ram.get() and ram >= 85 and now - self.last_ram_guard > 180:
+                self.last_ram_guard = now
+                self.log(self.con, f"🛡️ RAM Guard triggered ({ram:.0f}% RAM) — clearing ground items in 10s...\n", "warn")
+                self.send('tellraw @a {"rawtext":[{"text":"§e[RAM GUARD] §fHigh Chromebook memory — clearing ground items in 10 seconds!"}]}')
+                self.r.after(10000, lambda: [self.send("kill @e[type=item]"), gc.collect(), self.log(self.con, "✅ RAM Guard sweep complete!\n", "join")])
+                if ram >= 93: self.backup()
         self.r.after(1500, self.tick)
 
 
