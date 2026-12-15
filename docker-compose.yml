@@ -1,0 +1,13 @@
+services:
+  bedrockforge:
+    build: .
+    container_name: bedrockforge
+    restart: unless-stopped
+    ports:
+      - "19132:19132/udp"
+      - "19133:19133/udp"
+      - "8080:8080/tcp"
+    volumes:
+      - ./data/mcserver:/root/mcserver
+      - ./data/xbox:/root/xbox
+      - ./data/servers:/root/bedrockforge_servers
