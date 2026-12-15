@@ -1,0 +1,41 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "TreeCapitator (Sneak + Chop)",
+    "description": "Sneak while chopping base log to fell whole tree",
+    "uuid": "7c0f9168-ab32-4761-b29c-a245675bb84c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "187416bb-3dc4-4277-b699-8d2a79b6ffa4",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    }
+  ]
+}
