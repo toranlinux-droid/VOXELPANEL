@@ -39,7 +39,7 @@ class UltimatePanel:
         nav = tk.Frame(r, bg="#1e293b", padx=18)
         nav.pack(fill=tk.X)
         self.tabs = {}
-        for key, label in [("con", "🖥️ Consoles & Commands"), ("bak", "📦 Backups & Restore"), ("cfg", "⚙️ server.properties"), ("donut", "🍩 DonutCore Guide")]:
+        for key, label in [("con", "🖥️ Consoles & Commands"), ("bak", "📦 Backups & Restore"), ("cfg", "⚙️ server.properties"), ("donut", "🎮 In-Game Commands")]:
             b = tk.Button(nav, text=label, command=lambda k=key: self.show_tab(k), bg="#1e293b", fg="#e2e8f0", bd=0, padx=14, pady=8, font=("Sans", 9, "bold"))
             b.pack(side=tk.LEFT)
             self.tabs[key] = b
@@ -113,7 +113,7 @@ class UltimatePanel:
 
         # Tab 4: DonutCore Reference
         self.f_donut = tk.Frame(self.left, bg="#0f172a", padx=16, pady=16)
-        tk.Label(self.f_donut, text="🍩 DONUTCORE IN-GAME SLASH COMMANDS", fg="#f472b6", bg="#0f172a", font=("Sans", 12, "bold")).pack(anchor="w", pady=(0, 10))
+        tk.Label(self.f_donut, text="🎮 IN-GAME SLASH COMMANDS", fg="#f472b6", bg="#0f172a", font=("Sans", 12, "bold")).pack(anchor="w", pady=(0, 10))
         guide = (
             "Players can type these slash commands directly in Minecraft chat:\n\n"
             "  /rtp                     - Random teleport up to 8,000 blocks\n"
@@ -173,7 +173,15 @@ class UltimatePanel:
             tk.Button(pb1, text=m.upper(), command=lambda x=m: self.act(x), bg=col, fg="white", bd=0, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
 
         self.show_tab("con")
+        self.r.protocol("WM_DELETE_WINDOW", self.on_close)
         self.tick()
+
+    def on_close(self):
+        try:
+            self.stop_all()
+        except Exception:
+            pass
+        self.r.after(400, self.r.destroy)
 
     def show_tab(self, key):
         for f in (self.f_con, self.f_bak, self.f_cfg, self.f_donut): f.pack_forget()
