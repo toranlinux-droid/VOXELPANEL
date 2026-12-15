@@ -320,7 +320,7 @@ class UltimatePanel:
                 subprocess.check_call(["curl", "-fLs", "-A", "Mozilla/5.0", url, "-o", os.path.join(DIR, "update.zip")])
                 subprocess.check_call(["unzip", "-oq", "update.zip", "-x", "server.properties", "allowlist.json", "permissions.json"], cwd=DIR)
                 os.remove(os.path.join(DIR, "update.zip")); os.chmod(os.path.join(DIR, "bedrock_server"), 0o755)
-                self.r.after(0, lambda: self.log(self.con, "[UPDATE] Updated to latest Bedrock version!\n", "join"))
+                self.r.after(0, lambda: self.log(self.con, "[UPDATE] Updated cleanly!\n", "join"))
             except Exception as e:
                 self.r.after(0, lambda: self.log(self.con, f"[UPDATE ERROR] {e}\n", "err"))
         threading.Thread(target=_u, daemon=True).start()
@@ -337,7 +337,10 @@ class UltimatePanel:
             self.pill.config(text="● ONLINE", fg="#4ade80")
             s = int(time.time() - self.t0)
             self.l_up.config(text=f"Uptime: {s//3600}h {(s%3600)//60}m {s%60}s")
-            if time.time() - self.last_bak > 1800: self.last_bak = time.time(); self.backup()
+            if self.auto_bak_var.get() and time.time() - self.last_bak > 1800: self.last_bak = time.time(); self.backup()
+            if self.auto_ann_var.get() and time.time() - self.last_ann > 900:
+                self.last_ann = time.time(); self.send('tellraw @a {"rawtext":[{"text":"§b[TIP] §fType §e/donuthelp §ffor RTP, Homes, Shop, AH & TPA!"}]}')
+            if self.auto_rst_var.get() and s > 21600: self.restart()
             try:
                 pr = psutil.Process(self.p.pid)
                 cpu = min(pr.cpu_percent(), 100.0); ram = pr.memory_info().rss / 1048576
@@ -349,4 +352,4 @@ class UltimatePanel:
             self.l_up.config(text="Uptime: Offline"); self.b_cpu["value"] = 0; self.b_ram["value"] = 0
         self.r.after(1000, self.tick)
 
-r = tk.Tk(); UltimatePanel(r); r.mainloop()
+r = tk.Tk(); UltimateV5(r); r.mainloop()
