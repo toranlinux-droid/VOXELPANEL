@@ -1,19 +1,35 @@
 LANGS = {
-    "EN": {"start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "online": "● ONLINE", "offline": "● OFFLINE", "players": "ONLINE PLAYERS"},
-    "ES": {"start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "online": "● EN LÍNEA", "offline": "● DESCONECTADO", "players": "JUGADORES"},
-    "FR": {"start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDE", "online": "● EN LIGNE", "offline": "● HORS LIGNE", "players": "JOUEURS"},
-    "DE": {"start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERUNG", "online": "● ONLINE", "offline": "● OFFLINE", "players": "SPIELER"},
-    "PT": {"start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "online": "● ONLINE", "offline": "● OFFLINE", "players": "JOGADORES"},
+    "EN": {
+        "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP",
+        "online": "● ONLINE", "offline": "● OFFLINE", "players": "PLAYERS",
+        "tabs": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "fil": "📁 Add-Ons", "wld": "🌍 World", "sch": "📅 Scheduler", "cmd": "🎮 Commands"},
+        "upd": "🔄 Update MC", "ann": "📢 Announce", "giv": "🎁 Give Item", "cpy": "📋 Copy IP"
+    },
+    "ES": {
+        "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO",
+        "online": "● EN LÍNEA", "offline": "● OFFLINE", "players": "JUGADORES",
+        "tabs": {"con": "🖥️ Consolas", "bak": "📦 Respaldos", "cfg": "⚙️ Ajustes", "fil": "📁 Mods", "wld": "🌍 Mundo", "sch": "📅 Horario", "cmd": "🎮 Comandos"},
+        "upd": "🔄 Actualizar", "ann": "📢 Anunciar", "giv": "🎁 Dar Ítem", "cpy": "📋 Copiar IP"
+    },
+    "FR": {
+        "start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDE",
+        "online": "● EN LIGNE", "offline": "● HORS LIGNE", "players": "JOUEURS",
+        "tabs": {"con": "🖥️ Consoles", "bak": "📦 Sauvegardes", "cfg": "⚙️ Config", "fil": "📁 Add-Ons", "wld": "🌍 Monde", "sch": "📅 Auto", "cmd": "🎮 Commandes"},
+        "upd": "🔄 Mise à jour", "ann": "📢 Annonce", "giv": "🎁 Donner", "cpy": "📋 Copier IP"
+    },
+    "DE": {
+        "start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 BACKUP",
+        "online": "● ONLINE", "offline": "● OFFLINE", "players": "SPIELER",
+        "tabs": {"con": "🖥️ Konsolen", "bak": "📦 Backups", "cfg": "⚙️ Config", "fil": "📁 Add-Ons", "wld": "🌍 Welt", "sch": "📅 Planer", "cmd": "🎮 Befehle"},
+        "upd": "🔄 Update MC", "ann": "📢 Ansage", "giv": "🎁 Geben", "cpy": "📋 IP Kopieren"
+    },
+    "PT": {
+        "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP",
+        "online": "● ONLINE", "offline": "● OFFLINE", "players": "JOGADORES",
+        "tabs": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "fil": "📁 Add-Ons", "wld": "🌍 Mundo", "sch": "📅 Agenda", "cmd": "🎮 Comandos"},
+        "upd": "🔄 Atualizar", "ann": "📢 Anunciar", "giv": "🎁 Dar Item", "cpy": "📋 Copiar IP"
+    }
 }
-
-import os, re, time, json, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
-from datetime import datetime
-from tkinter import scrolledtext, simpledialog, messagebox, ttk
-
-DIR = os.path.expanduser("~/mcserver")
-XDIR = os.path.expanduser("~/xbox")
-BDIR = os.path.join(DIR, "backups")
-os.makedirs(BDIR, exist_ok=True)
 
 class PillButton(tk.Canvas):
     def __init__(self, parent, text, command, bg="#161922", fg="white", radius=16, padx=14, pady=7, font=("Sans", 9, "bold")):
@@ -25,10 +41,13 @@ class PillButton(tk.Canvas):
         pbg = parent.cget("bg") if "bg" in parent.keys() else "#050507"
         super().__init__(parent, width=w, height=h, bg=pbg, highlightthickness=0, cursor="hand2")
         self._draw(bg)
-        self.create_text(w // 2, h // 2, text=text, fill=fg, font=font)
+        self.txt_id = self.create_text(w // 2, h // 2, text=text, fill=fg, font=font)
         self.bind("<Button-1>", lambda e: self.cmd() if self.cmd else None)
         self.bind("<Enter>", lambda e: self._draw(self._lighten(bg)))
         self.bind("<Leave>", lambda e: self._draw(bg))
+
+    def set_text(self, text):
+        self.itemconfig(self.txt_id, text=text)
 
     def _lighten(self, hx):
         c = [min(255, int(hx[i:i+2], 16) + 22) for i in (1, 3, 5)]
@@ -371,7 +390,29 @@ class UltimatePanel:
         self.pill.config(text=d["online"] if is_on else d["offline"])
         if hasattr(self, "l_pl"):
             self.l_pl.config(text=f"👥 {d['players']} ({len(self.players)})")
-        self.log(self.con, f"[LANG] Switched UI language to {code}\n", "cmd")
+        if hasattr(self, "tabs"):
+            for k, btn in self.tabs.items():
+                if k in d["tabs"] and hasattr(btn, "set_text"):
+                    btn.set_text(d["tabs"][k])
+        btn_map = {
+            "▶ START ALL": d["start"], "▶ INICIAR": d["start"], "▶ DÉMARRER": d["start"], "▶ STARTEN": d["start"],
+            "↻ RESTART": d["restart"], "↻ REINICIAR": d["restart"], "↻ REDÉMARRER": d["restart"], "↻ NEUSTART": d["restart"],
+            "■ STOP ALL": d["stop"], "■ DETENER": d["stop"], "■ ARRÊTER": d["stop"], "■ STOPPEN": d["stop"], "■ PARAR": d["stop"],
+            "💾 BACKUP": d["backup"], "💾 RESPALDO": d["backup"], "💾 SAUVEGARDE": d["backup"], "💾 SICHERUNG": d["backup"],
+            "🔄 Update MC": d["upd"], "🔄 Actualizar": d["upd"], "🔄 Mise à jour": d["upd"], "🔄 Atualizar": d["upd"],
+            "📢 Announce": d["ann"], "📢 Anunciar": d["ann"], "📢 Annonce": d["ann"], "📢 Ansage": d["ann"],
+            "🎁 Give Item": d["giv"], "🎁 Dar Ítem": d["giv"], "🎁 Donner": d["giv"], "🎁 Geben": d["giv"], "🎁 Dar Item": d["giv"],
+            "📋 Copy IP": d["cpy"], "📋 Copiar IP": d["cpy"], "📋 Copier IP": d["cpy"], "📋 IP Kopieren": d["cpy"]
+        }
+        def walk_widgets(w):
+            for ch in w.winfo_children():
+                if isinstance(ch, PillButton):
+                    cur_t = ch.itemcget(ch.txt_id, "text")
+                    if cur_t in btn_map:
+                        ch.set_text(btn_map[cur_t])
+                walk_widgets(ch)
+        walk_widgets(self.r)
+        self.log(self.con, f"[LANG] Translated UI to {code}\n", "cmd")
 
     def tick(self):
         pt = subprocess.call(["systemctl", "is-active", "--quiet", "playit"]) == 0
