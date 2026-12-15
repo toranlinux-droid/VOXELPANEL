@@ -74,7 +74,7 @@ class UltimatePanel:
         self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
         self.lang = tk.StringVar(value="EN")
         self.plain_mode = True
-        r.title("MC Server GUI v12.0 // Universal Cross-Platform Edition")
+        r.title("BedrockForge v12.0 // Universal Cross-Platform Edition")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -83,7 +83,7 @@ class UltimatePanel:
             st.configure(f"{n}.Horizontal.TProgressbar", troughcolor="#161922", background=c)
 
         top = tk.Frame(r, bg="#0d0f14", padx=20, pady=12); top.pack(fill=tk.X)
-        tk.Label(top, text="⬡ MC SERVER GUI", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
+        tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
         self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold"))
         self.pill.pack(side=tk.LEFT, padx=14)
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")

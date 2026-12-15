@@ -1,4 +1,4 @@
-# MC Server GUI (`v12.0`)
+# BedrockForge (`v12.0`)
 
 ![Python](https://shields.io)
 ![Platform](https://shields.io)
