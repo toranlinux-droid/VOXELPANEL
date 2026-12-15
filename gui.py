@@ -879,7 +879,7 @@ setInterval(ref,2000);ref();</script></body></html>"""
 
     start_srv()
     httpd = ThreadingHTTPServer(("0.0.0.0", port), H)
-    print(f"\n=== BedrockForge v18.2 Headless Mode ===\nInstance: {srv_name} | Web UI: http://0.0.0:{port} | PIN: {pin}\nPress Ctrl+C to stop safely.\n", flush=True)
+    print(f"\n=== BedrockForge v18.3 Headless Mode ===\nInstance: {srv_name} | Web UI: http://0.0.0:{port} | PIN: {pin}\nPress Ctrl+C to stop safely.\n", flush=True)
     try: httpd.serve_forever()
     except KeyboardInterrupt:
         send_cmd("stop"); time.sleep(2); httpd.shutdown()

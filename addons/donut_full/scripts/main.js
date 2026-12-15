@@ -19,8 +19,9 @@ world.afterEvents.entityDie.subscribe((ev) => {
   const k = ev.damageSource?.damagingEntity;
   if (k && k.typeId === "minecraft:player") {
     setNum(k, "kills", getNum(k, "kills") + 1);
-    setNum(k, "bal", getNum(k, "bal", 100) + 50);
-    k.sendMessage("§a+$50 for defeating " + ev.deadEntity.nameTag);
+    const mult = Date.now() < getNum(world, "double_until", 0) ? 2 : 1;
+    setNum(k, "bal", getNum(k, "bal", 100) + 50 * mult);
+    k.sendMessage(`§a+$${50 * mult} for defeating ${ev.deadEntity.nameTag}${mult > 1 ? " §e(2X EVENT!)" : ""}`);
   }
 });
 
@@ -249,5 +250,33 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     if (snd) p.playSound("random.orb");
     p.sendMessage("§a[Settings] §fPreferences saved!");
   });
-  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /settings, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
+  reg("event", "Run or check live server events (drop/double/status)", S1, (p, [sub]) => {
+    const s = (sub || "status").toLowerCase();
+    if (s === "status") {
+      const rem = getNum(world, "double_until", 0) - Date.now();
+      return p.sendMessage(rem > 0 ? `§6[Event] §e2X Economy Happy Hour §ais ACTIVE! (${Math.ceil(rem / 60000)}m left)` : "§7[Event] No active multiplier. Admins can run /event drop or /event double.");
+    }
+    if (!p.hasTag("op") && p.commandPermissionLevel < 1) return p.sendMessage("§cAdmin only.");
+    if (s === "double") {
+      setNum(world, "double_until", Date.now() + 600000);
+      world.sendMessage("§6§l[LIVE EVENT] §e2X SELL & KILL REWARDS §aactivated for 10 minutes!");
+      for (const pl of world.getAllPlayers()) pl.playSound("random.levelup");
+    } else if (s === "drop") {
+      const x = Math.floor(p.location.x + (Math.random() - 0.5) * 1200);
+      const z = Math.floor(p.location.z + (Math.random() - 0.5) * 1200);
+      p.dimension.runCommand(`tickingarea add circle ${x} 100 ${z} 2 supply_drop`);
+      system.runTimeout(() => {
+        try {
+          const top = p.dimension.getTopmostBlock({ x, z });
+          const y = top ? top.location.y + 1 : 90;
+          p.dimension.runCommand(`setblock ${x} ${y} ${z} chest`);
+          p.dimension.runCommand(`loot insert ${x} ${y} ${z} loot "chests/end_city_treasure"`);
+          world.sendMessage(`§d§l[SUPPLY DROP] §fAn End City Loot Chest landed at §eX: ${x}, Y: ${y}, Z: ${z}§f!`);
+          for (const pl of world.getAllPlayers()) pl.playSound("mob.enderdragon.growl");
+        } catch {}
+        p.dimension.runCommand("tickingarea remove supply_drop");
+      }, 20);
+    }
+  });
+  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /settings, /event, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
 });
