@@ -2,7 +2,10 @@ import gc, os, re, sys, time, platform, json, base64, shutil, zipfile, psutil, u
 from datetime import datetime
 from tkinter import scrolledtext, simpledialog, messagebox, ttk, filedialog
 
-DIR = os.path.expanduser("~/mcserver")
+ROOT_DIR = os.path.expanduser("~/mcserver")
+SERVERS_DIR = os.path.expanduser("~/bedrockforge_servers")
+os.makedirs(SERVERS_DIR, exist_ok=True)
+DIR = ROOT_DIR
 XDIR = os.path.expanduser("~/xbox")
 BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
@@ -73,8 +76,9 @@ class UltimatePanel:
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
         self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
         self.lang = tk.StringVar(value="EN")
+        self.srv_var = tk.StringVar(value="default")
         self.plain_mode = True
-        r.title("BedrockForge v12.0 // Universal Cross-Platform Edition")
+        r.title("BedrockForge v13.0 // Universal Cross-Platform Edition")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -89,6 +93,10 @@ class UltimatePanel:
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
         tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
         self.tpill = tk.Label(top, text="🌐 TUNNEL: ...", fg="#facc15", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")); self.tpill.pack(side=tk.LEFT, padx=(0, 8))
+        self.srv_menu = tk.OptionMenu(top, self.srv_var, *self.list_servers(), command=self.switch_server)
+        self.srv_menu.config(bg="#161922", fg="#00ff87", highlightthickness=0, bd=0, font=("Sans", 8, "bold"))
+        self.srv_menu.pack(side=tk.LEFT, padx=(0, 4))
+        PillButton(top, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
 
         om = tk.OptionMenu(top, self.lang, *LANGS.keys(), command=lambda _: self.apply_lang())
         om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
@@ -212,6 +220,56 @@ class UltimatePanel:
         self.show_tab("con")
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
         self.tick()
+
+    def list_servers(self):
+        extra = [d for d in sorted(os.listdir(SERVERS_DIR)) if os.path.isdir(os.path.join(SERVERS_DIR, d))]
+        return ["default"] + extra
+
+    def switch_server(self, name):
+        global DIR, BDIR
+        if self.p and self.p.poll() is None:
+            messagebox.showwarning("Stop First", "Click STOP ALL before switching server profiles!")
+            self.srv_var.set("default" if DIR == ROOT_DIR else os.path.basename(DIR))
+            return
+        DIR = ROOT_DIR if name == "default" else os.path.join(SERVERS_DIR, name)
+        BDIR = os.path.join(DIR, "backups")
+        os.makedirs(BDIR, exist_ok=True)
+        self.log(self.con, f"🗂️ Switched active profile to [{name}] ({DIR})\n", "join")
+        self.show_tab("con")
+
+    def new_server(self):
+        if self.p and self.p.poll() is None:
+            messagebox.showwarning("Stop First", "Click STOP ALL before creating a new server!"); return
+        raw = simpledialog.askstring("New Server Instance", "Instance name (letters/numbers, e.g. creative):")
+        if not raw: return
+        name = re.sub(r"[^a-zA-Z0-9_-]", "", raw.strip()).lower()
+        if not name or name == "default": return
+        dest = os.path.join(SERVERS_DIR, name)
+        if os.path.exists(dest): messagebox.showerror("Exists", "That server name already exists!"); return
+        os.makedirs(os.path.join(dest, "backups"), exist_ok=True)
+        port = 19132 + 2 * len(self.list_servers())
+        for item in os.listdir(ROOT_DIR):
+            if item in ("worlds", "backups", "gui.py", "launch.sh"): continue
+            src, dst = os.path.join(ROOT_DIR, item), os.path.join(dest, item)
+            if os.path.isdir(src): shutil.copytree(src, dst)
+            else: shutil.copy2(src, dst)
+        sp = os.path.join(dest, "server.properties")
+        if os.path.exists(sp):
+            lines = []
+            for l in open(sp).read().splitlines():
+                if l.startswith("level-name="): l = f"level-name={name}"
+                elif l.startswith("server-name="): l = f"server-name=BedrockForge - {name}"
+                elif l.startswith("server-port="): l = f"server-port={port}"
+                elif l.startswith("server-portv6="): l = f"server-portv6={port + 1}"
+                lines.append(l)
+            open(sp, "w").write("\n".join(lines) + "\n")
+        m = self.srv_menu["menu"]
+        m.delete(0, "end")
+        for s in self.list_servers():
+            m.add_command(label=s, command=lambda v=s: [self.srv_var.set(v), self.switch_server(v)])
+        self.srv_var.set(name)
+        self.switch_server(name)
+        messagebox.showinfo("Created", f"Server '{name}' ready on UDP port {port}!")
 
     def open_menu(self, w, k):
         m = tk.Menu(self.r, tearoff=0, bg="#161922", fg="white", activebackground="#0284c7", activeforeground="white", bd=0, font=("Sans", 9, "bold"))
