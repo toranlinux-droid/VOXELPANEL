@@ -11,6 +11,7 @@ All versions are kept in `versions/`:
 - `v5.py` — Add-on installer, seed switcher, allowlist controls, and scheduler
 - `v6.py` — Cyber-Ops dark theme with rounded pill buttons
 - `v7.py` — Multi-language UI (EN, ES, FR, DE, PT)
+- `v8.py` — Plain-English console translator with Raw Logs toggle
 
 ## Setup & Run
 ```bash

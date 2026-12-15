@@ -63,7 +63,8 @@ class UltimatePanel:
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
         self.last_bak = self.last_rst = self.last_tip = time.time()
         self.lang = tk.StringVar(value="EN")
-        r.title("ChromebookHost Ultimate v7.0 // Cyber-Ops Command Center")
+        self.plain_mode = True
+        r.title("ChromebookHost Ultimate v8.0 // Cyber-Ops Command Center")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -116,6 +117,8 @@ class UltimatePanel:
         xhdr = tk.Frame(self.f_con, bg="#161922"); xhdr.pack(fill=tk.X)
         tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")).pack(side=tk.LEFT)
         PillButton(xhdr, text="Toggle Xbox", command=self.toggle_xb, bg="#334155", padx=10, pady=3, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=8, pady=4)
+        self.b_plain = PillButton(xhdr, text="🗣️ Plain English: ON", command=self.toggle_plain, bg="#0d9488", padx=10, pady=3, font=("Sans", 8, "bold"))
+        self.b_plain.pack(side=tk.RIGHT, padx=4, pady=4)
         self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), padx=12, pady=8, state=tk.DISABLED, height=6)
         self.xcon.pack(fill=tk.X)
         for w in (self.con, self.xcon):
@@ -249,16 +252,52 @@ class UltimatePanel:
     def restart(self):
         self.backup(); self.stop_all(); self.r.after(2500, self.start_all)
 
+    def toggle_plain(self):
+        self.plain_mode = not self.plain_mode
+        self.b_plain.set_text("🗣️ Plain English: ON" if self.plain_mode else "📜 Raw Logs: ON")
+        self.b_plain.set_bg("#0d9488" if self.plain_mode else "#475569")
+
+    def humanize_srv(self, l):
+        if not self.plain_mode: return l, None
+        s = l.strip()
+        if not s or any(k in s for k in ("NO LOG FILE!", "setting up server logging", "Content logging", "json schema")): return "", None
+        m = re.search(r"Player connected:\s*([^,]+),", s)
+        if m: return f"🟢 {m.group(1).strip()} joined the server\n", "join"
+        m = re.search(r"Player disconnected:\s*([^,]+),", s)
+        if m: return f"🔴 {m.group(1).strip()} left the server\n", "warn"
+        if "Server started." in s: return "✅ Server is live and ready for players!\n", "join"
+        if "Version:" in s: return f"ℹ️ Bedrock Engine {s.split('Version:',1)[1].strip()}\n", "info"
+        if "Saving..." in s: return "💾 Saving world data...\n", "info"
+        if "Changes to the level are resumed" in s: return "✅ World backup complete!\n", "join"
+        if "Server stop requested" in s: return "🛑 Shutting down server safely...\n", "warn"
+        if "Quit correctly" in s: return "💤 Server stopped cleanly.\n", "info"
+        if "Address already in use" in s: return "⚠️ Port 19132 is busy! Click STOP ALL first.\n", "err"
+        if "ERROR" in s: return f"❌ Server Error: {s.split('ERROR]')[-1].strip()}\n", "err"
+        return "", None
+
+    def humanize_xb(self, l):
+        if not self.plain_mode: return l, None
+        s = l.strip()
+        if not s: return "", None
+        m = re.search(r"(https://\S+).*?([A-Z0-9]{6,10})", s)
+        if "microsoft.com" in s.lower() and m: return f"🔑 Xbox Login Required! Go to {m.group(1)} and enter code: {m.group(2)}\n", "warn"
+        if "Session" in s or "Announcing" in s or "ready" in s.lower(): return "🎮 Xbox Friends broadcast is active!\n", "join"
+        if "Exception" in s or "Error" in s: return f"❌ Xbox Bridge Error: {s[:90]}\n", "err"
+        return "", None
+
     def read_srv(self):
         for l in self.p.stdout:
             m1, m2 = re.search(r"Player connected:\s*([^,]+),", l), re.search(r"Player disconnected:\s*([^,]+),", l)
             if m1: self.players.add(m1.group(1).strip()); self.r.after(0, self.ref_pl)
             if m2: self.players.discard(m2.group(1).strip()); self.r.after(0, self.ref_pl)
-            self.r.after(0, self.log, self.con, l)
+            msg, tag = self.humanize_srv(l)
+            if msg: self.r.after(0, self.log, self.con, msg, tag)
         self.t0 = None; self.players.clear(); self.r.after(0, self.ref_pl)
 
     def read_xb(self):
-        for l in self.xp.stdout: self.r.after(0, self.log, self.xcon, l)
+        for l in self.xp.stdout:
+            msg, tag = self.humanize_xb(l)
+            if msg: self.r.after(0, self.log, self.xcon, msg, tag)
 
     def ref_pl(self):
         self.plist.delete(0, tk.END)
