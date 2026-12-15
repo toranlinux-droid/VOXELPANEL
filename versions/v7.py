@@ -1,3 +1,4 @@
+import tkinter as tk
 LANGS = {
     "EN": {
         "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP",
@@ -31,6 +32,7 @@ LANGS = {
     }
 }
 
+import tkinter as tk
 class PillButton(tk.Canvas):
     def __init__(self, parent, text, command, bg="#161922", fg="white", radius=16, padx=14, pady=7, font=("Sans", 9, "bold")):
         self.cmd, self.bg_col, self.fg_col, self.rad = command, bg, fg, radius
