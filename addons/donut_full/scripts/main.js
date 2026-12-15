@@ -2,6 +2,9 @@ import { world, system, ItemStack, CommandPermissionLevel, CustomCommandParamTyp
 import { ModalFormData } from "@minecraft/server-ui";
 const getBool = (t, k, d = true) => (typeof t.getDynamicProperty(k) === "boolean" ? t.getDynamicProperty(k) : d);
 const setBool = (t, k, v) => t.setDynamicProperty(k, v);
+import { ModalFormData } from "@minecraft/server-ui";
+const getBool = (t, k, d = true) => (typeof t.getDynamicProperty(k) === "boolean" ? t.getDynamicProperty(k) : d);
+const setBool = (t, k, v) => t.setDynamicProperty(k, v);
 
 const tpaReqs = new Map();
 const getNum = (t, k, d = 0) => (typeof t.getDynamicProperty(k) === "number" ? t.getDynamicProperty(k) : d);
@@ -11,6 +14,7 @@ const setJson = (t, k, o) => t.setDynamicProperty(k, JSON.stringify(o));
 
 world.afterEvents.entityDie.subscribe((ev) => {
   if (ev.deadEntity.typeId === "minecraft:player") setNum(ev.deadEntity, "deaths", getNum(ev.deadEntity, "deaths") + 1);
+  if (ev.deadEntity.typeId === "minecraft:player" && getBool(ev.deadEntity, "set_death", true)) { const l = ev.deadEntity.location; ev.deadEntity.sendMessage(`§c[Death Coords] §fX: ${Math.floor(l.x)}, Y: ${Math.floor(l.y)}, Z: ${Math.floor(l.z)} §7(${ev.deadEntity.dimension.id})`); }
   if (ev.deadEntity.typeId === "minecraft:player" && getBool(ev.deadEntity, "set_death", true)) { const l = ev.deadEntity.location; ev.deadEntity.sendMessage(`§c[Death Coords] §fX: ${Math.floor(l.x)}, Y: ${Math.floor(l.y)}, Z: ${Math.floor(l.z)} §7(${ev.deadEntity.dimension.id})`); }
   const k = ev.damageSource?.damagingEntity;
   if (k && k.typeId === "minecraft:player") {
@@ -28,6 +32,13 @@ system.runInterval(() => {
     }
   }
 }, 1200);
+
+
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    if (getBool(p, "set_hud", false)) p.onScreenDisplay.setActionBar(`§a$${getNum(p, "bal", 100)} §7| §d${getNum(p, "shards")} Shards §7| §c${getNum(p, "kills")}K/${getNum(p, "deaths")}D`);
+  }
+}, 20);
 
 
 system.runInterval(() => {
@@ -114,6 +125,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
   reg("tpdeny", "Deny TPA", [], (p) => { tpaReqs.delete(p.id); p.sendMessage("§cDenied."); });
   reg("bal", "Check balance", [], (p) => p.sendMessage(`§aMoney: §f$${getNum(p, "bal", 100)} §7| §dShards: §f${getNum(p, "shards")}`));
   reg("pay", "Pay player", S2, (p, [n, a]) => {
+    const _pt = findP(n); if (_pt && !getBool(_pt, "set_pay", true)) return p.sendMessage("§cThis player has direct payments disabled.");
     const _pt = findP(n); if (_pt && !getBool(_pt, "set_pay", true)) return p.sendMessage("§cThis player has direct payments disabled.");
     const t = findP(n), amt = parseInt(a), bal = getNum(p, "bal", 100);
     if (!t || isNaN(amt) || amt <= 0 || bal < amt) return p.sendMessage("§cUsage: /pay <player> <amt>");
@@ -215,5 +227,27 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
     if (snd) p.playSound("random.orb");
     p.sendMessage("§a[Settings] §fPreferences saved!");
   });
-  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
+  reg("settings", "Open DonutSMP personal settings menu", S1, async (p, [opt]) => {
+    const keys = { tpa: ["set_tpa", "Accept TPA Requests", true], pay: ["set_pay", "Accept Direct Payments", true], death: ["set_death", "Death Coordinates", true], hud: ["set_hud", "Live ActionBar HUD", false], sound: ["set_snd", "Command Sound Alerts", true] };
+    if (opt && keys[opt.toLowerCase()]) {
+      const [k, lbl, def] = keys[opt.toLowerCase()], nv = !getBool(p, k, def);
+      setBool(p, k, nv);
+      if (getBool(p, "set_snd", true)) p.playSound("random.orb");
+      return p.sendMessage(`§b[Settings] §f${lbl}: ${nv ? "§aENABLED" : "§cDISABLED"}`);
+    }
+    const form = new ModalFormData()
+      .title("§l§bDonutSMP Settings")
+      .toggle("Accept TPA Requests (/tpa)", { defaultValue: getBool(p, "set_tpa", true) })
+      .toggle("Accept Direct Payments (/pay)", { defaultValue: getBool(p, "set_pay", true) })
+      .toggle("Show Death Coordinates", { defaultValue: getBool(p, "set_death", true) })
+      .toggle("Live ActionBar HUD ($ / Shards / K-D)", { defaultValue: getBool(p, "set_hud", false) })
+      .toggle("Command Sound Alerts", { defaultValue: getBool(p, "set_snd", true) });
+    const res = await form.show(p);
+    if (res.canceled || !res.formValues) return;
+    const [tpa, pay, death, hud, snd] = res.formValues;
+    setBool(p, "set_tpa", tpa); setBool(p, "set_pay", pay); setBool(p, "set_death", death); setBool(p, "set_hud", hud); setBool(p, "set_snd", snd);
+    if (snd) p.playSound("random.orb");
+    p.sendMessage("§a[Settings] §fPreferences saved!");
+  });
+  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /settings, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
 });
