@@ -5,7 +5,7 @@ A lightweight Python/Tkinter desktop control panel for hosting a Minecraft Bedro
 ## Structure
 - `gui.py` — Latest (`v11.0`) cross-platform desktop panel
 - `addons/donut_full/` — Native `@minecraft/server` 2.0.0 slash commands pack
-- `versions/` — Sequential release archive (`v1.py` through `v11.0`)
+- `versions/` — Sequential release archive (`v01.py` through `v11.py`)
 - `install.sh` / `launch.sh` — Universal Linux installer & launcher (`pacman`, `apt`, `dnf`)
 - `install.ps1` / `launch.bat` — Windows 10/11 PowerShell installer & launcher
 
