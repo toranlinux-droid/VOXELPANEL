@@ -1,4 +1,4 @@
-import gc, os, re, time, json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
+import gc, os, re, sys, time, platform, json, base64, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
 from datetime import datetime
 from tkinter import scrolledtext, simpledialog, messagebox, ttk, filedialog
 
@@ -74,7 +74,7 @@ class UltimatePanel:
         self.last_bak = self.last_rst = self.last_tip = self.last_ram_guard = 0
         self.lang = tk.StringVar(value="EN")
         self.plain_mode = True
-        r.title("MC Server GUI Ultimate v9.0 // Cyber-Ops Command Center")
+        r.title("MC Server GUI v12.0 // Universal Cross-Platform Edition")
         r.geometry("1220x760")
         r.configure(bg="#050507")
 
@@ -86,11 +86,15 @@ class UltimatePanel:
         tk.Label(top, text="⬡ MC SERVER GUI", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
         self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold"))
         self.pill.pack(side=tk.LEFT, padx=14)
+        os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
+        tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        self.tpill = tk.Label(top, text="🌐 TUNNEL: ...", fg="#facc15", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")); self.tpill.pack(side=tk.LEFT, padx=(0, 8))
 
         om = tk.OptionMenu(top, self.lang, *LANGS.keys(), command=lambda _: self.apply_lang())
         om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
         om.pack(side=tk.RIGHT, padx=(6, 0))
 
+        PillButton(top, text="🌐 Fix Tunnel", command=self.fix_tunnel, bg="#334155", padx=12, pady=7).pack(side=tk.RIGHT, padx=4)
         self.top_btns = {}
         for k, c, fn in [("upd", "#0284c7", self.update_mc), ("ann", "#db2777", self.announce), ("ip", "#0d9488", self.copy_ip)]:
             b = PillButton(top, text=LANGS["EN"][k], command=fn, bg=c, padx=14, pady=7)
@@ -244,6 +248,17 @@ class UltimatePanel:
         elif key == "sch": self.f_sch.pack(fill=tk.BOTH, expand=True)
         elif key == "cmd": self.f_cmd.pack(fill=tk.BOTH, expand=True)
 
+    def fix_tunnel(self):
+        self.log(self.con, "🌐 Restarting Playit.gg tunnel...\n", "cmd")
+        def _t():
+            try:
+                if os.name == "nt": subprocess.run(["taskkill", "/F", "/IM", "playit.exe"], capture_output=True)
+                else: subprocess.run(["sudo", "systemctl", "restart", "playit"], check=True)
+                self.r.after(0, lambda: self.log(self.con, "✅ Playit.gg tunnel restarted!\n", "join"))
+            except Exception as e:
+                self.r.after(0, lambda: self.log(self.con, f"❌ Tunnel restart failed: {e}\n", "err"))
+        threading.Thread(target=_t, daemon=True).start()
+
     def copy_ip(self):
         self.r.clipboard_clear(); self.r.clipboard_append("your-tunnel.ply.gg:19132")
         self.log(self.con, "[PANEL] Copied your-tunnel.ply.gg:19132\n", "join")
@@ -310,7 +325,10 @@ class UltimatePanel:
         s = l.strip()
         if not s: return "", None
         m = re.search(r"(https://\S+).*?([A-Z0-9]{6,10})", s)
-        if "microsoft.com" in s.lower() and m: return f"🔑 Xbox Login Required! Go to {m.group(1)} and enter code: {m.group(2)}\n", "warn"
+        if "microsoft.com" in s.lower() and m:
+            url, code = m.group(1), m.group(2)
+            self.r.after(0, lambda u=url, c=code: [self.r.clipboard_clear(), self.r.clipboard_append(c), messagebox.showinfo("Xbox Login Required", f"Code {c} copied!\n\nOpen: {u}\nCode: {c}")])
+            return f"🔑 Xbox Login Required! Code {code} copied — open {url}\n", "warn"
         if "Session" in s or "Announcing" in s or "ready" in s.lower(): return "🎮 Xbox Friends broadcast is active!\n", "join"
         if "Exception" in s or "Error" in s: return f"❌ Xbox Bridge Error: {s[:90]}\n", "err"
         return "", None
@@ -455,6 +473,8 @@ class UltimatePanel:
                 self.send('tellraw @a {"rawtext":[{"text":"§e[RAM GUARD] §fHigh Chromebook memory — clearing ground items in 10 seconds!"}]}')
                 self.r.after(10000, lambda: [self.send("kill @e[type=item]"), gc.collect(), self.log(self.con, "✅ RAM Guard sweep complete!\n", "join")])
                 if ram >= 93: self.backup()
+        tun = any("playit" in (x.info.get("name") or "").lower() for x in psutil.process_iter(["name"]))
+        self.tpill.config(text="🌐 TUNNEL: ON" if tun else "❌ TUNNEL: OFF", fg="#00ff87" if tun else "#ff2a6d")
         self.r.after(1500, self.tick)
 
 
