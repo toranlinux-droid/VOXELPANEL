@@ -1,4 +1,7 @@
 import { world, system, ItemStack, CommandPermissionLevel, CustomCommandParamType } from "@minecraft/server";
+import { ModalFormData } from "@minecraft/server-ui";
+const getBool = (t, k, d = true) => (typeof t.getDynamicProperty(k) === "boolean" ? t.getDynamicProperty(k) : d);
+const setBool = (t, k, v) => t.setDynamicProperty(k, v);
 
 const tpaReqs = new Map();
 const getNum = (t, k, d = 0) => (typeof t.getDynamicProperty(k) === "number" ? t.getDynamicProperty(k) : d);
@@ -8,6 +11,7 @@ const setJson = (t, k, o) => t.setDynamicProperty(k, JSON.stringify(o));
 
 world.afterEvents.entityDie.subscribe((ev) => {
   if (ev.deadEntity.typeId === "minecraft:player") setNum(ev.deadEntity, "deaths", getNum(ev.deadEntity, "deaths") + 1);
+  if (ev.deadEntity.typeId === "minecraft:player" && getBool(ev.deadEntity, "set_death", true)) { const l = ev.deadEntity.location; ev.deadEntity.sendMessage(`§c[Death Coords] §fX: ${Math.floor(l.x)}, Y: ${Math.floor(l.y)}, Z: ${Math.floor(l.z)} §7(${ev.deadEntity.dimension.id})`); }
   const k = ev.damageSource?.damagingEntity;
   if (k && k.typeId === "minecraft:player") {
     setNum(k, "kills", getNum(k, "kills") + 1);
@@ -24,6 +28,13 @@ system.runInterval(() => {
     }
   }
 }, 1200);
+
+
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    if (getBool(p, "set_hud", false)) p.onScreenDisplay.setActionBar(`§a$${getNum(p, "bal", 100)} §7| §d${getNum(p, "shards")} Shards §7| §c${getNum(p, "kills")}K/${getNum(p, "deaths")}D`);
+  }
+}, 20);
 
 const SHOP = {
   diamond: { id: "minecraft:diamond", price: 100 }, netherite: { id: "minecraft:netherite_ingot", price: 500 },
@@ -85,7 +96,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
   });
   reg("tpa", "Teleport to player", S1, (p, [n]) => {
     const t = findP(n); if (!t || t.id === p.id) return p.sendMessage("§cNot found.");
-    if (getJson(t, "blocked", []).includes(p.name)) return p.sendMessage("§cYou are blocked by this player.");
+    if (!getBool(t, "set_tpa", true) || getJson(t, "blocked", []).includes(p.name)) return p.sendMessage("§cThis player has TPA requests disabled.");
     tpaReqs.set(t.id, { from: p, here: false, exp: Date.now() + 60000 });
     p.sendMessage(`§aSent /tpa to ${t.name}`); t.sendMessage(`§e${p.name} sent /tpa! Use §a/tpaccept §eor §c/tpdeny`);
   });
@@ -103,6 +114,7 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
   reg("tpdeny", "Deny TPA", [], (p) => { tpaReqs.delete(p.id); p.sendMessage("§cDenied."); });
   reg("bal", "Check balance", [], (p) => p.sendMessage(`§aMoney: §f$${getNum(p, "bal", 100)} §7| §dShards: §f${getNum(p, "shards")}`));
   reg("pay", "Pay player", S2, (p, [n, a]) => {
+    const _pt = findP(n); if (_pt && !getBool(_pt, "set_pay", true)) return p.sendMessage("§cThis player has direct payments disabled.");
     const t = findP(n), amt = parseInt(a), bal = getNum(p, "bal", 100);
     if (!t || isNaN(amt) || amt <= 0 || bal < amt) return p.sendMessage("§cUsage: /pay <player> <amt>");
     setNum(p, "bal", bal - amt); setNum(t, "bal", getNum(t, "bal", 100) + amt);
@@ -181,5 +193,27 @@ system.beforeEvents.startup.subscribe(({ customCommandRegistry }) => {
   reg("rules", "View server rules", [], (p) => p.sendMessage("§e1. No hacking/exploits  2. Be respectful  3. Have fun!"));
   reg("whereami", "Show coordinates & dimension", [], (p) => p.sendMessage(`§bDim: §f${p.dimension.id} §7| §bXYZ: §f${Math.floor(p.location.x)}, ${Math.floor(p.location.y)}, ${Math.floor(p.location.z)}`));
   reg("suicide", "Respawn if stuck", [], (p) => p.kill());
-  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
+  reg("settings", "Open DonutSMP personal settings menu", S1, async (p, [opt]) => {
+    const keys = { tpa: ["set_tpa", "Accept TPA Requests", true], pay: ["set_pay", "Accept Direct Payments", true], death: ["set_death", "Death Coordinates", true], hud: ["set_hud", "Live ActionBar HUD", false], sound: ["set_snd", "Command Sound Alerts", true] };
+    if (opt && keys[opt.toLowerCase()]) {
+      const [k, lbl, def] = keys[opt.toLowerCase()], nv = !getBool(p, k, def);
+      setBool(p, k, nv);
+      if (getBool(p, "set_snd", true)) p.playSound("random.orb");
+      return p.sendMessage(`§b[Settings] §f${lbl}: ${nv ? "§aENABLED" : "§cDISABLED"}`);
+    }
+    const form = new ModalFormData()
+      .title("§l§bDonutSMP Settings")
+      .toggle("Accept TPA Requests (/tpa)", { defaultValue: getBool(p, "set_tpa", true) })
+      .toggle("Accept Direct Payments (/pay)", { defaultValue: getBool(p, "set_pay", true) })
+      .toggle("Show Death Coordinates", { defaultValue: getBool(p, "set_death", true) })
+      .toggle("Live ActionBar HUD ($ / Shards / K-D)", { defaultValue: getBool(p, "set_hud", false) })
+      .toggle("Command Sound Alerts", { defaultValue: getBool(p, "set_snd", true) });
+    const res = await form.show(p);
+    if (res.canceled || !res.formValues) return;
+    const [tpa, pay, death, hud, snd] = res.formValues;
+    setBool(p, "set_tpa", tpa); setBool(p, "set_pay", pay); setBool(p, "set_death", death); setBool(p, "set_hud", hud); setBool(p, "set_snd", snd);
+    if (snd) p.playSound("random.orb");
+    p.sendMessage("§a[Settings] §fPreferences saved!");
+  });
+  reg("donuthelp", "List all DonutSMP commands", [], (p) => p.sendMessage("§bCommands: §f/settings, /rtp, /spawn, /sethome, /home, /delhome, /teamhome, /setteamhome, /tpa, /tpahere, /tpaccept, /tpdeny, /bal, /pay, /shop, /sell, /ah, /orders, /block, /unblock, /afk, /stats, /leaderboard, /ping, /rules, /whereami, /suicide"));
 });
