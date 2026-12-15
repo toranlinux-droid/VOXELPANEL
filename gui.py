@@ -9,15 +9,25 @@ os.makedirs(BDIR, exist_ok=True)
 
 LANGS = {
     "EN": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 World", "sch": "⏰ Auto", "cmd": "🎮 Commands",
-           "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "upd": "🔄 Update MC", "ann": "📢 Announce", "ip": "📋 Copy IP"},
+           "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "upd": "🔄 Update MC", "ann": "📢 Announce", "ip": "📋 Copy IP",
+           "m_coords": "📍 Coords ▾", "m_keep": "🎒 KeepInv ▾", "m_time": "☀️ Time ▾", "m_diff": "⚔️ Difficulty ▾", "m_sweep": "🧹 Sweep ▾",
+           "send": "🚀 Send", "xb": "🎮 Toggle Xbox", "plain_on": "🗣️ Plain English: ON", "plain_off": "📜 Raw Logs: ON"},
     "ES": {"con": "🖥️ Consolas", "bak": "📦 Copias", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
-           "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "upd": "🔄 Actualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP"},
+           "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "upd": "🔄 Actualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
+           "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventario ▾", "m_time": "☀️ Tiempo ▾", "m_diff": "⚔️ Dificultad ▾", "m_sweep": "🧹 Limpiar ▾",
+           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simple: ON", "plain_off": "📜 Logs Crudos: ON"},
     "FR": {"con": "🖥️ Consoles", "bak": "📦 Sauvegardes", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Monde", "sch": "⏰ Auto", "cmd": "🎮 Commandes",
-           "start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDER", "upd": "🔄 Mise à jour", "ann": "📢 Annoncer", "ip": "📋 Copier IP"},
+           "start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDER", "upd": "🔄 Mise à jour", "ann": "📢 Annoncer", "ip": "📋 Copier IP",
+           "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventaire ▾", "m_time": "☀️ Temps ▾", "m_diff": "⚔️ Difficulté ▾", "m_sweep": "🧹 Nettoyer ▾",
+           "send": "🚀 Envoyer", "xb": "🎮 Basculer Xbox", "plain_on": "🗣️ Texte Clair: ON", "plain_off": "📜 Logs Bruts: ON"},
     "DE": {"con": "🖥️ Konsolen", "bak": "📦 Backups", "cfg": "⚙️ Konfig", "add": "🧩 Add-Ons", "wld": "🌍 Welt", "sch": "⏰ Auto", "cmd": "🎮 Befehle",
-           "start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERN", "upd": "🔄 Update MC", "ann": "📢 Ansage", "ip": "📋 IP Kopieren"},
+           "start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERN", "upd": "🔄 Update MC", "ann": "📢 Ansage", "ip": "📋 IP Kopieren",
+           "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventar ▾", "m_time": "☀️ Zeit ▾", "m_diff": "⚔️ Schwierigkeit ▾", "m_sweep": "🧹 Bereinigen ▾",
+           "send": "🚀 Senden", "xb": "🎮 Xbox Umschalten", "plain_on": "🗣️ Klartext: AN", "plain_off": "📜 Roh-Logs: AN"},
     "PT": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
-           "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "upd": "🔄 Atualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP"},
+           "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "upd": "🔄 Atualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
+           "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventário ▾", "m_time": "☀️ Tempo ▾", "m_diff": "⚔️ Dificuldade ▾", "m_sweep": "🧹 Limpar ▾",
+           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simples: ON", "plain_off": "📜 Logs Brutos: ON"},
 }
 
 class PillButton(tk.Canvas):
@@ -105,10 +115,12 @@ class UltimatePanel:
             "⚔️ Difficulty ▾": [("🕊️ Peaceful", "difficulty peaceful"), ("😊 Easy", "difficulty easy"), ("🛡️ Normal", "difficulty normal"), ("💀 Hard", "difficulty hard")],
             "🧹 Sweep ▾": [("🗑️ Clear Ground Items", "kill @e[type=item]"), ("🧟 Clear Hostile Mobs", "kill @e[family=monster]"), ("✨ Clear XP Orbs", "kill @e[type=xp_orb]")],
         }
-        for title in self.menus:
+        self.menu_btns = {}
+        for mkey, title in zip(("m_coords", "m_keep", "m_time", "m_diff", "m_sweep"), self.menus):
             b = PillButton(deck, text=title, command=None, bg="#161922", padx=12, pady=8)
             b.cmd = lambda w=b, k=title: self.open_menu(w, k)
             b.pack(side=tk.LEFT, padx=(0, 5))
+            self.menu_btns[mkey] = b
 
         body = tk.Frame(r, bg="#050507", padx=18); body.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
         self.left = tk.Frame(body, bg="#050507"); self.left.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 14))
@@ -121,11 +133,11 @@ class UltimatePanel:
         tk.Label(cbot, text="❯", fg="#00f5d4", bg="#161922", font=("Monospace", 10, "bold")).pack(side=tk.LEFT, padx=(2, 6))
         self.ent = tk.Entry(cbot, bg="#161922", fg="white", insertbackground="white", font=("Monospace", 10), bd=0)
         self.ent.pack(side=tk.LEFT, fill=tk.X, expand=True); self.ent.bind("<Return>", lambda e: self.send_ent())
-        PillButton(cbot, text="🚀 Send", command=self.send_ent, bg="#0284c7", padx=12, pady=5).pack(side=tk.RIGHT)
+        self.b_send = PillButton(cbot, text="🚀 Send", command=self.send_ent, bg="#0284c7", padx=12, pady=5); self.b_send.pack(side=tk.RIGHT)
 
         xhdr = tk.Frame(self.f_con, bg="#161922"); xhdr.pack(fill=tk.X)
         tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")).pack(side=tk.LEFT)
-        PillButton(xhdr, text="🎮 Toggle Xbox", command=self.toggle_xb, bg="#334155", padx=10, pady=3, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=8, pady=4)
+        self.b_xb = PillButton(xhdr, text="🎮 Toggle Xbox", command=self.toggle_xb, bg="#334155", padx=10, pady=3, font=("Sans", 8, "bold")); self.b_xb.pack(side=tk.RIGHT, padx=8, pady=4)
         self.b_plain = PillButton(xhdr, text="🗣️ Plain English: ON", command=self.toggle_plain, bg="#0d9488", padx=10, pady=3, font=("Sans", 8, "bold"))
         self.b_plain.pack(side=tk.RIGHT, padx=4, pady=4)
         self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), padx=12, pady=8, state=tk.DISABLED, height=6)
@@ -207,6 +219,10 @@ class UltimatePanel:
         for k, b in self.tabs.items(): b.set_text(L[k])
         for k, b in self.top_btns.items(): b.set_text(L[k])
         for k, b in self.pwr_btns.items(): b.set_text(L[k])
+        for k, b in self.menu_btns.items(): b.set_text(L[k])
+        self.b_send.set_text(L["send"])
+        self.b_xb.set_text(L["xb"])
+        self.b_plain.set_text(L["plain_on"] if self.plain_mode else L["plain_off"])
 
     def on_close(self):
         try: self.stop_all()
@@ -268,7 +284,7 @@ class UltimatePanel:
 
     def toggle_plain(self):
         self.plain_mode = not self.plain_mode
-        self.b_plain.set_text("🗣️ Plain English: ON" if self.plain_mode else "📜 Raw Logs: ON")
+        self.b_plain.set_text(LANGS.get(self.lang.get(), LANGS["EN"])["plain_on" if self.plain_mode else "plain_off"])
         self.b_plain.set_bg("#0d9488" if self.plain_mode else "#475569")
 
     def humanize_srv(self, l):
