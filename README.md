@@ -1,23 +1,17 @@
-# ChromebookHost
+# ChromebookHost Universal (`v10`)
 
-A lightweight Python/Tkinter desktop control panel for hosting a Minecraft Bedrock Dedicated Server on ChromeOS (Crostini) or Debian/Ubuntu Linux, with Playit.gg tunneling and Xbox Friends broadcasting.
+A lightweight Python/Tkinter desktop control panel for hosting a Minecraft Bedrock Dedicated Server on **ChromeOS (Crostini)**, **Arch Linux**, **Debian/Ubuntu**, **Fedora**, and **Windows 10/11**, with Playit.gg tunneling and Xbox Friends broadcasting.
 
-## Versions
-All versions are kept in `versions/`:
-- `v1.py` — Basic console, live CPU/RAM stats, and backups
-- `v2.py` — Split server/Xbox logs, resource bars, and player list
-- `v3.py` — Multi-tab layout, backup restore, and config editor
-- `v4.py` — Clean window close/reopen lifecycle (`launch.sh`)
-- `v5.py` — Add-on installer, seed switcher, allowlist controls, and scheduler
-- `v6.py` — Cyber-Ops dark theme with rounded pill buttons
-- `v7.py` — Multi-language UI (EN, ES, FR, DE, PT)
-- `v8.py` — Plain-English console translator with Raw Logs toggle
-- `v9.py` — Smart Crostini RAM Guard & one-click Sweep RAM
+## Structure
+- `gui.py` — Latest (`v10.0`) cross-platform desktop panel
+- `addons/donut_full/` — Native `@minecraft/server` 2.0.0 slash commands pack
+- `versions/` — Sequential release archive (`v1.py` through `v10.py`)
+- `install.sh` / `launch.sh` — Universal Linux installer & launcher (`pacman`, `apt`, `dnf`)
+- `install.ps1` / `launch.bat` — Windows 10/11 PowerShell installer & launcher
 
-## Setup & Run
-```bash
-git clone https://github.com
-cd chromebookhost-panel
-./install.sh
-./launch.sh
-```
+## Quick Setup
+**Linux / ChromeOS:**
+`./install.sh && ./launch.sh`
+
+**Windows (PowerShell):**
+`.\install.ps1; .\launch.bat`
