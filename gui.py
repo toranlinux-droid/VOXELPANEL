@@ -22,10 +22,10 @@ class UltimatePanel:
         st.configure("P.Horizontal.TProgressbar", troughcolor="#161922", background="#a855f7")
 
         # Top Navbar
-        top = tk.Frame(r, bg="#0d0f14", padx=18, pady=10)
+        top = tk.Frame(r, bg="#0d0f14", padx=22, pady=13)
         top.pack(fill=tk.X)
         tk.Label(top, text="⬡ CHROMEBOOKHOST ULTIMATE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
-        self.pill = tk.Label(top, text="● OFFLINE", fg="#f87171", bg="#161922", padx=10, pady=3, font=("Sans", 9, "bold"))
+        self.pill = tk.Label(top, text="● OFFLINE", fg="#f87171", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold"))
         self.pill.pack(side=tk.LEFT, padx=14)
 
         for t, c, fn in [
@@ -33,19 +33,19 @@ class UltimatePanel:
             ("📢 Announce", "#db2777", self.announce),
             ("📋 Copy IP", "#0d9488", self.copy_ip),
         ]:
-            tk.Button(top, text=t, command=fn, bg=c, fg="white", bd=0, padx=11, pady=5, font=("Sans", 9, "bold")).pack(side=tk.RIGHT, padx=4)
+            tk.Button(top, text=t, command=fn, bg=c, fg="white", bd=0, padx=15, pady=8, font=("Sans", 9, "bold")).pack(side=tk.RIGHT, padx=4)
 
         # Navigation Tabs
         nav = tk.Frame(r, bg="#161922", padx=18)
         nav.pack(fill=tk.X)
         self.tabs = {}
         for key, label in [("con", "🖥️ Consoles & Commands"), ("bak", "📦 Backups & Restore"), ("cfg", "⚙️ server.properties"), ("donut", "🎮 In-Game Commands")]:
-            b = tk.Button(nav, text=label, command=lambda k=key: self.show_tab(k), bg="#161922", fg="#e2e8f0", bd=0, padx=14, pady=8, font=("Sans", 9, "bold"))
+            b = tk.Button(nav, text=label, command=lambda k=key: self.show_tab(k), bg="#161922", fg="#e2e8f0", bd=0, padx=18, pady=11, font=("Sans", 9, "bold"))
             b.pack(side=tk.LEFT)
             self.tabs[key] = b
 
         # Power & Quick Actions Bar
-        deck = tk.Frame(r, bg="#050507", padx=18, pady=10)
+        deck = tk.Frame(r, bg="#050507", padx=22, pady=13)
         deck.pack(fill=tk.X)
         for t, c, fn in [
             ("▶ START ALL", "#16a34a", self.start_all),
@@ -58,7 +58,7 @@ class UltimatePanel:
             ("⚔️ Hard", "#161922", lambda: self.send("difficulty hard")),
             ("🕊️ Peaceful", "#161922", lambda: self.send("difficulty peaceful")),
         ]:
-            tk.Button(deck, text=t, command=fn, bg=c, fg="white", bd=0, padx=10, pady=6, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 5))
+            tk.Button(deck, text=t, command=fn, bg=c, fg="white", bd=0, padx=14, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 5))
 
         # Main Workspace + Right Sidebar
         body = tk.Frame(r, bg="#050507", padx=18)
@@ -72,9 +72,9 @@ class UltimatePanel:
 
         # Tab 1: Dual Consoles
         self.f_con = tk.Frame(self.left, bg="#050507")
-        self.con = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#e2e8f0", font=("Monospace", 9), bd=0, padx=10, pady=8, state=tk.DISABLED, height=16)
+        self.con = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#e2e8f0", font=("Monospace", 9), bd=0, padx=14, pady=11, state=tk.DISABLED, height=16)
         self.con.pack(fill=tk.BOTH, expand=True)
-        cbot = tk.Frame(self.f_con, bg="#161922", padx=8, pady=5)
+        cbot = tk.Frame(self.f_con, bg="#161922", padx=12, pady=8)
         cbot.pack(fill=tk.X, pady=(0, 8))
         tk.Label(cbot, text="❯", fg="#00f5d4", bg="#161922", font=("Monospace", 10, "bold")).pack(side=tk.LEFT, padx=(2, 6))
         self.ent = tk.Entry(cbot, bg="#161922", fg="white", insertbackground="white", bd=0, font=("Monospace", 10))
@@ -84,9 +84,9 @@ class UltimatePanel:
 
         xhdr = tk.Frame(self.f_con, bg="#161922")
         xhdr.pack(fill=tk.X)
-        tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=10, pady=3, font=("Sans", 8, "bold")).pack(side=tk.LEFT)
-        tk.Button(xhdr, text="Toggle Xbox Only", command=self.toggle_xb, bg="#334155", fg="white", bd=0, padx=8, pady=1, font=("Sans", 8)).pack(side=tk.RIGHT, padx=6, pady=2)
-        self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), bd=0, padx=10, pady=6, state=tk.DISABLED, height=6)
+        tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold")).pack(side=tk.LEFT)
+        tk.Button(xhdr, text="Toggle Xbox Only", command=self.toggle_xb, bg="#334155", fg="white", bd=0, padx=12, pady=4, font=("Sans", 8)).pack(side=tk.RIGHT, padx=10, pady=5)
+        self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), bd=0, padx=14, pady=9, state=tk.DISABLED, height=6)
         self.xcon.pack(fill=tk.X)
 
         for w in (self.con, self.xcon):
@@ -94,25 +94,25 @@ class UltimatePanel:
                 w.tag_config(tag, foreground=col)
 
         # Tab 2: Backups & Restore
-        self.f_bak = tk.Frame(self.left, bg="#0d0f14", padx=14, pady=14)
+        self.f_bak = tk.Frame(self.left, bg="#0d0f14", padx=18, pady=17)
         tk.Label(self.f_bak, text="📦 WORLD BACKUP & ONE-CLICK RESTORE MANAGER", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
         self.blist = tk.Listbox(self.f_bak, bg="#030305", fg="#e2e8f0", font=("Monospace", 10), bd=0, highlightthickness=0)
         self.blist.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
         bb = tk.Frame(self.f_bak, bg="#0d0f14")
         bb.pack(fill=tk.X)
-        tk.Button(bb, text="💾 Create Backup Now", command=self.backup, bg="#9b5de5", fg="white", bd=0, padx=12, pady=6, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        tk.Button(bb, text="⏪ Restore Selected Backup", command=self.restore_bak, bg="#d97706", fg="white", bd=0, padx=12, pady=6, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        tk.Button(bb, text="🗑️ Delete Selected", command=self.del_bak, bg="#ff2a6d", fg="white", bd=0, padx=12, pady=6, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
+        tk.Button(bb, text="💾 Create Backup Now", command=self.backup, bg="#9b5de5", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        tk.Button(bb, text="⏪ Restore Selected Backup", command=self.restore_bak, bg="#d97706", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        tk.Button(bb, text="🗑️ Delete Selected", command=self.del_bak, bg="#ff2a6d", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
 
         # Tab 3: Config Editor
-        self.f_cfg = tk.Frame(self.left, bg="#0d0f14", padx=14, pady=14)
+        self.f_cfg = tk.Frame(self.left, bg="#0d0f14", padx=18, pady=17)
         tk.Label(self.f_cfg, text="⚙️ SERVER.PROPERTIES EDITOR", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
         self.cfg_txt = scrolledtext.ScrolledText(self.f_cfg, bg="#030305", fg="#e2e8f0", font=("Monospace", 10), bd=0)
         self.cfg_txt.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
-        tk.Button(self.f_cfg, text="💾 Save & Restart Server", command=self.save_cfg, bg="#16a34a", fg="white", bd=0, padx=14, pady=8, font=("Sans", 9, "bold")).pack(fill=tk.X)
+        tk.Button(self.f_cfg, text="💾 Save & Restart Server", command=self.save_cfg, bg="#16a34a", fg="white", bd=0, padx=18, pady=11, font=("Sans", 9, "bold")).pack(fill=tk.X)
 
         # Tab 4: DonutCore Reference
-        self.f_donut = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=16)
+        self.f_donut = tk.Frame(self.left, bg="#0d0f14", padx=20, pady=19)
         tk.Label(self.f_donut, text="🎮 IN-GAME SLASH COMMANDS", fg="#f472b6", bg="#0d0f14", font=("Sans", 12, "bold")).pack(anchor="w", pady=(0, 10))
         guide = (
             "Players can type these slash commands directly in Minecraft chat:\n\n"
@@ -130,23 +130,23 @@ class UltimatePanel:
             "  /afk                     - Toggle AFK mode (+1 Shard every minute)\n"
             "  /stats | /ping           - View kills, deaths, money, and TPS"
         )
-        tk.Label(self.f_donut, text=guide, fg="#e2e8f0", bg="#030305", font=("Monospace", 10), justify=tk.LEFT, padx=14, pady=14, anchor="nw").pack(fill=tk.BOTH, expand=True)
+        tk.Label(self.f_donut, text=guide, fg="#e2e8f0", bg="#030305", font=("Monospace", 10), justify=tk.LEFT, padx=18, pady=17, anchor="nw").pack(fill=tk.BOTH, expand=True)
 
         # Right Sidebar Cards
-        net = tk.Frame(self.right, bg="#0d0f14", padx=12, pady=10)
+        net = tk.Frame(self.right, bg="#0d0f14", padx=16, pady=13)
         net.pack(fill=tk.X, pady=(0, 8))
-        tk.Label(net, text="🌐 NETWORK & TUNNELS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 8, "bold")).pack(anchor="w", pady=(0, 4))
-        tk.Label(net, text="your-tunnel.ply.gg:19132", fg="#f8fafc", bg="#0d0f14", font=("Sans", 8, "bold")).pack(anchor="w")
-        tk.Label(net, text="LAN: 127.0.0.1:19132", fg="#94a3b8", bg="#0d0f14", font=("Sans", 8)).pack(anchor="w", pady=(0, 4))
-        self.l_pt = tk.Label(net, text="● Playit: ...", fg="#facc15", bg="#0d0f14", font=("Sans", 8, "bold"))
+        tk.Label(net, text="🌐 NETWORK & TUNNELS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w", pady=(0, 4))
+        tk.Label(net, text="your-tunnel.ply.gg:19132", fg="#f8fafc", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w")
+        tk.Label(net, text="LAN: 192.168.68.59:19132", fg="#94a3b8", bg="#0d0f14", font=("Sans", 8)).pack(anchor="w", pady=(0, 4))
+        self.l_pt = tk.Label(net, text="● Playit: ...", fg="#facc15", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_pt.pack(anchor="w")
-        self.l_xb = tk.Label(net, text="● Xbox: Offline", fg="#f87171", bg="#0d0f14", font=("Sans", 8, "bold"))
+        self.l_xb = tk.Label(net, text="● Xbox: Offline", fg="#f87171", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_xb.pack(anchor="w")
 
-        hw = tk.Frame(self.right, bg="#0d0f14", padx=12, pady=10)
+        hw = tk.Frame(self.right, bg="#0d0f14", padx=16, pady=13)
         hw.pack(fill=tk.X, pady=(0, 8))
-        tk.Label(hw, text="📊 TELEMETRY", fg="#00f5d4", bg="#0d0f14", font=("Sans", 8, "bold")).pack(anchor="w", pady=(0, 4))
-        self.l_up = tk.Label(hw, text="Uptime: Offline", fg="white", bg="#0d0f14", font=("Sans", 8, "bold"))
+        tk.Label(hw, text="📊 TELEMETRY", fg="#00f5d4", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w", pady=(0, 4))
+        self.l_up = tk.Label(hw, text="Uptime: Offline", fg="white", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_up.pack(anchor="w")
         self.l_cpu = tk.Label(hw, text="CPU: 0%", fg="#94a3b8", bg="#0d0f14", font=("Sans", 8))
         self.l_cpu.pack(anchor="w")
@@ -161,9 +161,9 @@ class UltimatePanel:
         self.b_dsk = ttk.Progressbar(hw, style="P.Horizontal.TProgressbar", mode="determinate")
         self.b_dsk.pack(fill=tk.X, pady=2)
 
-        pl = tk.Frame(self.right, bg="#0d0f14", padx=12, pady=10)
+        pl = tk.Frame(self.right, bg="#0d0f14", padx=16, pady=13)
         pl.pack(fill=tk.BOTH, expand=True)
-        self.l_pl = tk.Label(pl, text="👥 PLAYERS (0)", fg="#00f5d4", bg="#0d0f14", font=("Sans", 8, "bold"))
+        self.l_pl = tk.Label(pl, text="👥 PLAYERS (0)", fg="#00f5d4", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_pl.pack(anchor="w")
         self.plist = tk.Listbox(pl, bg="#030305", fg="#4ade80", bd=0, highlightthickness=0, font=("Sans", 10, "bold"))
         self.plist.pack(fill=tk.BOTH, expand=True, pady=6)
