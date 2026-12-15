@@ -1,22 +1,14 @@
-# BedrockForge (`v20.0`)
+# BedrockForge (v22.0)
 
-![Python](https://shields.io)
-![Platform](https://shields.io)
-![License](https://shields.io)
+Cross-platform desktop, headless, and Docker control panel for Minecraft Bedrock Dedicated Servers—built for ChromeOS, Arch Linux, Debian/Ubuntu, Fedora, and Windows.
 
-A lightweight, standalone Python/Tkinter desktop control panel for hosting a **Minecraft Bedrock Dedicated Server** without browser bloat or Docker—built for **ChromeOS (Crostini)**, **Arch Linux**, **Debian/Ubuntu**, **Fedora**, and **Windows 10/11**.
+## Highlights
+- **Multi-Server & Docker Ready:** Manage isolated server instances with automatic port allocation, crash watchdog recovery, or deploy via `docker compose up -d --build`.
+- **Built-In Mod Hub & Add-On Importer:** One-click install for 8 server-side mods (Furniture, VeinMiner, TreeCapitator, Death Graves, Land Claims, Health Bar, 1-Player Sleep, Auto-Smelt) plus `.mcaddon` / `.mcpack` import.
+- **PIN-Protected Web Panel & Headless Mode:** Run `python3 gui.py --headless` or toggle the browser dashboard on port `8080`.
+- **Live Radar, Access Manager & 24 Languages:** Track player coordinates, manage allowlists/permissions, and switch across 24 languages and 10 themes.
 
-## Key Features
-- **Dual Live Consoles:** Side-by-side Bedrock Dedicated Server and Xbox Friends broadcast logs (`MCXboxBroadcastStandalone`) so console friends join directly under **Play → Friends**.
-- **Plain-English Log Translator:** Converts noisy Bedrock/Java terminal spam into clean, color-coded updates (with a one-click toggle back to raw logs).
-- **Live Playit.gg Tunnel Doctor:** Top-bar status pill (`TUNNEL: ON/OFF`), one-click tunnel restart, and automatic pop-up dialogs when Xbox re-authentication is needed.
-- **Smart RAM Guard & Backups:** Automatic ground-item sweeps at >85% RAM, live CPU/RAM telemetry, and safe `save hold` / `save resume` zipped backups.
-- **Multi-Language Cyber-Ops UI:** Instant switching across **English, Spanish, French, German, and Portuguese** with interactive dropdown controls.
-- **DonutSMP Behavior Pack (`addons/donut_full`):** Native `@minecraft/server` 2.0.0 slash commands (`/settings` popup UI, `/rtp`, `/tpa`, `/home`, `/shop`, `/sell`, `/ah`, `/orders`).
-
-## Quick Install
-**Linux / ChromeOS (`pacman`, `apt`, `dnf`):**
-`./install.sh && ./launch.sh`
-
-**Windows 10/11 (PowerShell):**
-`.\install.ps1; .\launch.bat`
+## Quick Start
+- **Linux / ChromeOS:** `./install.sh && ./launch.sh`
+- **Windows:** `.\install.ps1; .\launch.bat`
+- **Docker:** `docker compose up -d --build`
