@@ -107,45 +107,45 @@ class UltimatePanel:
         for n, c in [("G", "#00ff87"), ("B", "#00f5d4"), ("P", "#a855f7")]:
             st.configure(f"{n}.Horizontal.TProgressbar", troughcolor="#161922", background=c)
 
-        top = tk.Frame(r, bg="#0d0f14", padx=20, pady=12); top.pack(fill=tk.X)
-        self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
-        self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold"))
-        self.pill.pack(side=tk.LEFT, padx=14)
+        top = tk.Frame(r, bg="#0d0f14", padx=18, pady=10); top.pack(fill=tk.X)
+        self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")); self.logo_lbl.pack(side=tk.LEFT)
+        self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")); self.pill.pack(side=tk.LEFT, padx=(12, 6))
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
-        tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        self.tpill = tk.Label(top, text="🌐 TUNNEL: ...", fg="#facc15", bg="#161922", padx=10, pady=6, font=("Sans", 8, "bold")); self.tpill.pack(side=tk.LEFT, padx=(0, 8))
-        self.srv_menu = tk.OptionMenu(top, self.srv_var, *self.list_servers(), command=self.switch_server)
-        self.srv_menu.config(bg="#161922", fg="#00ff87", highlightthickness=0, bd=0, font=("Sans", 8, "bold"))
-        self.srv_menu.pack(side=tk.LEFT, padx=(0, 4))
-        PillButton(top, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 6))
+        self.tpill = tk.Label(top, text="🌐 TUNNEL: ...", fg="#facc15", bg="#161922", padx=10, pady=5, font=("Sans", 8, "bold")); self.tpill.pack(side=tk.LEFT)
 
         om = tk.OptionMenu(top, self.lang, *LANGS.keys(), command=lambda _: self.apply_lang())
-        om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
-        om.pack(side=tk.RIGHT, padx=(6, 0))
+        om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold")); om.pack(side=tk.RIGHT, padx=(6, 0))
         self.theme_var = tk.StringVar(value="Cyber Teal")
         tm = tk.OptionMenu(top, self.theme_var, *THEMES.keys(), command=lambda _: self.apply_theme())
-        tm.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
-        tm.pack(side=tk.RIGHT, padx=(6, 0))
+        tm.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold")); tm.pack(side=tk.RIGHT)
 
-        self.b_web = PillButton(top, text="🌐 Web Panel: OFF", command=self.toggle_web, bg="#334155", padx=12, pady=7)
-        self.b_web.pack(side=tk.RIGHT, padx=4)
-        PillButton(top, text="🌐 Fix Tunnel", command=self.fix_tunnel, bg="#334155", padx=12, pady=7).pack(side=tk.RIGHT, padx=4)
+        sub = tk.Frame(r, bg="#090b10", padx=18, pady=6); sub.pack(fill=tk.X)
+        tk.Label(sub, text="🗂️ INSTANCE:", fg="#94a3b8", bg="#090b10", font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 6))
+        self.srv_menu = tk.OptionMenu(sub, self.srv_var, *self.list_servers(), command=self.switch_server)
+        self.srv_menu.config(bg="#161922", fg="#00ff87", highlightthickness=0, bd=0, font=("Sans", 8, "bold")); self.srv_menu.pack(side=tk.LEFT, padx=(0, 6))
+        PillButton(sub, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 4))
+        PillButton(sub, text="🗑️ Del", command=self.del_server, bg="#991b1b", padx=9, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT)
+
         self.top_btns = {}
         for k, c, fn in [("upd", "#0284c7", self.update_mc), ("ann", "#db2777", self.announce), ("ip", "#0d9488", self.copy_ip)]:
-            b = PillButton(top, text=LANGS["EN"][k], command=fn, bg=c, padx=14, pady=7)
-            b.pack(side=tk.RIGHT, padx=4); self.top_btns[k] = b
+            b = PillButton(sub, text=LANGS["EN"][k], command=fn, bg=c, padx=11, pady=5, font=("Sans", 8, "bold"))
+            b.pack(side=tk.RIGHT, padx=(4, 0)); self.top_btns[k] = b
+        PillButton(sub, text="🌐 Tunnel", command=self.fix_tunnel, bg="#334155", padx=11, pady=5, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=(4, 0))
+        self.b_web = PillButton(sub, text="🌐 Web: OFF", command=self.toggle_web, bg="#334155", padx=11, pady=5, font=("Sans", 8, "bold"))
+        self.b_web.pack(side=tk.RIGHT, padx=(4, 0))
 
         nav = tk.Frame(r, bg="#161922", padx=16, pady=4); nav.pack(fill=tk.X)
         self.tabs = {}
         for k in ("con", "bak", "cfg", "add", "wld", "sch", "cmd"):
-            b = PillButton(nav, text=LANGS["EN"][k], command=lambda x=k: self.show_tab(x), bg="#161922", fg="#e2e8f0", padx=14, pady=8)
+            b = PillButton(nav, text=LANGS["EN"][k], command=lambda x=k: self.show_tab(x), bg="#161922", fg="#e2e8f0", padx=14, pady=7)
             b.pack(side=tk.LEFT, padx=2); self.tabs[k] = b
 
-        deck = tk.Frame(r, bg="#050507", padx=20, pady=10); deck.pack(fill=tk.X)
+        deck = tk.Frame(r, bg="#050507", padx=18, pady=9); deck.pack(fill=tk.X)
         self.pwr_btns = {}
         for k, c, fn in [("start", "#16a34a", self.start_all), ("restart", "#d97706", self.restart), ("stop", "#ff2a6d", self.stop_all), ("backup", "#9b5de5", self.backup)]:
-            b = PillButton(deck, text=LANGS["EN"][k], command=fn, bg=c, padx=14, pady=8)
-            b.pack(side=tk.LEFT, padx=(0, 6)); self.pwr_btns[k] = b
+            b = PillButton(deck, text=LANGS["EN"][k], command=fn, bg=c, padx=12, pady=7)
+            b.pack(side=tk.LEFT, padx=(0, 5)); self.pwr_btns[k] = b
 
         self.menus = {
             "📍 Coords ▾": [("✅ Show Coords (ON)", "gamerule showcoordinates true"), ("❌ Hide Coords (OFF)", "gamerule showcoordinates false")],
@@ -155,12 +155,10 @@ class UltimatePanel:
             "🧹 Sweep ▾": [("🗑️ Clear Ground Items", "kill @e[type=item]"), ("🧟 Clear Hostile Mobs", "kill @e[family=monster]"), ("✨ Clear XP Orbs", "kill @e[type=xp_orb]")],
         }
         self.menu_btns = {}
-        for mkey, title in zip(("m_coords", "m_keep", "m_time", "m_diff", "m_sweep"), self.menus):
-            b = PillButton(deck, text=title, command=None, bg="#161922", padx=12, pady=8)
+        for mkey, title in reversed(list(zip(("m_coords", "m_keep", "m_time", "m_diff", "m_sweep"), self.menus))):
+            b = PillButton(deck, text=title, command=None, bg="#161922", padx=11, pady=7)
             b.cmd = lambda w=b, k=title: self.open_menu(w, k)
-            b.pack(side=tk.LEFT, padx=(0, 5))
-            self.menu_btns[mkey] = b
-
+            b.pack(side=tk.RIGHT, padx=(4, 0)); self.menu_btns[mkey] = b
         body = tk.Frame(r, bg="#050507", padx=18); body.pack(fill=tk.BOTH, expand=True, pady=(0, 12))
         self.left = tk.Frame(body, bg="#050507"); self.left.pack(side=tk.LEFT, fill=tk.BOTH, expand=True, padx=(0, 14))
         self.right = tk.Frame(body, bg="#050507", width=290); self.right.pack(side=tk.RIGHT, fill=tk.Y); self.right.pack_propagate(False)
