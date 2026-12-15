@@ -1,5 +1,5 @@
 $ErrorActionPreference = "Stop"
-Write-Host "=== Installing ChromebookHost Universal (Windows) ===" -ForegroundColor Cyan
+Write-Host "=== Installing MC Server GUI (Windows) ===" -ForegroundColor Cyan
 New-Item -ItemType Directory -Force -Path "$HOME\mcserver", "$HOME\xbox" | Out-Null
 Copy-Item -Force "gui.py" "$HOME\mcserver\gui.py"
 Copy-Item -Force "launch.bat" "$HOME\mcserver\launch.bat"

@@ -1,4 +1,4 @@
-# ChromebookHost Universal (`v10`)
+# MC Server GUI (`v10.1`)
 
 A lightweight Python/Tkinter desktop control panel for hosting a Minecraft Bedrock Dedicated Server on **ChromeOS (Crostini)**, **Arch Linux**, **Debian/Ubuntu**, **Fedora**, and **Windows 10/11**, with Playit.gg tunneling and Xbox Friends broadcasting.
 
