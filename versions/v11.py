@@ -99,11 +99,11 @@ class UltimatePanel:
             b.pack(side=tk.LEFT, padx=(0, 6)); self.pwr_btns[k] = b
 
         self.menus = {
-            "Coords ▾": [("Show Coords (ON)", "gamerule showcoordinates true"), ("Hide Coords (OFF)", "gamerule showcoordinates false")],
-            "KeepInv ▾": [("Keep Inventory (ON)", "gamerule keepinventory true"), ("Keep Inventory (OFF)", "gamerule keepinventory false")],
-            "Time ▾": [("Day + Clear", "time set day"), ("Noon", "time set noon"), ("Sunset", "time set sunset"), ("Midnight", "time set midnight"), ("Clear Weather", "weather clear"), ("Rain", "weather rain"), ("Thunder", "weather thunder")],
-            "Difficulty ▾": [("Peaceful", "difficulty peaceful"), ("Easy", "difficulty easy"), ("Normal", "difficulty normal"), ("Hard", "difficulty hard")],
-            "Sweep ▾": [("Clear Ground Items", "kill @e[type=item]"), ("Clear Hostile Mobs", "kill @e[family=monster]"), ("Clear XP Orbs", "kill @e[type=xp_orb]")],
+            "📍 Coords ▾": [("✅ Show Coords (ON)", "gamerule showcoordinates true"), ("❌ Hide Coords (OFF)", "gamerule showcoordinates false")],
+            "🎒 KeepInv ▾": [("✅ Keep Inventory (ON)", "gamerule keepinventory true"), ("❌ Keep Inventory (OFF)", "gamerule keepinventory false")],
+            "☀️ Time ▾": [("🌅 Day + Clear", "time set day"), ("☀️ Noon", "time set noon"), ("🌇 Sunset", "time set sunset"), ("🌙 Midnight", "time set midnight"), ("🌤️ Clear Weather", "weather clear"), ("🌧️ Rain", "weather rain"), ("⛈️ Thunder", "weather thunder")],
+            "⚔️ Difficulty ▾": [("🕊️ Peaceful", "difficulty peaceful"), ("😊 Easy", "difficulty easy"), ("🛡️ Normal", "difficulty normal"), ("💀 Hard", "difficulty hard")],
+            "🧹 Sweep ▾": [("🗑️ Clear Ground Items", "kill @e[type=item]"), ("🧟 Clear Hostile Mobs", "kill @e[family=monster]"), ("✨ Clear XP Orbs", "kill @e[type=xp_orb]")],
         }
         for title in self.menus:
             b = PillButton(deck, text=title, command=None, bg="#161922", padx=12, pady=8)
@@ -121,11 +121,11 @@ class UltimatePanel:
         tk.Label(cbot, text="❯", fg="#00f5d4", bg="#161922", font=("Monospace", 10, "bold")).pack(side=tk.LEFT, padx=(2, 6))
         self.ent = tk.Entry(cbot, bg="#161922", fg="white", insertbackground="white", font=("Monospace", 10), bd=0)
         self.ent.pack(side=tk.LEFT, fill=tk.X, expand=True); self.ent.bind("<Return>", lambda e: self.send_ent())
-        PillButton(cbot, text="Send", command=self.send_ent, bg="#0284c7", padx=12, pady=5).pack(side=tk.RIGHT)
+        PillButton(cbot, text="🚀 Send", command=self.send_ent, bg="#0284c7", padx=12, pady=5).pack(side=tk.RIGHT)
 
         xhdr = tk.Frame(self.f_con, bg="#161922"); xhdr.pack(fill=tk.X)
         tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")).pack(side=tk.LEFT)
-        PillButton(xhdr, text="Toggle Xbox", command=self.toggle_xb, bg="#334155", padx=10, pady=3, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=8, pady=4)
+        PillButton(xhdr, text="🎮 Toggle Xbox", command=self.toggle_xb, bg="#334155", padx=10, pady=3, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=8, pady=4)
         self.b_plain = PillButton(xhdr, text="🗣️ Plain English: ON", command=self.toggle_plain, bg="#0d9488", padx=10, pady=3, font=("Sans", 8, "bold"))
         self.b_plain.pack(side=tk.RIGHT, padx=4, pady=4)
         self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), padx=12, pady=8, state=tk.DISABLED, height=6)
@@ -168,7 +168,7 @@ class UltimatePanel:
         self.f_sch = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
         tk.Label(self.f_sch, text="⏰ AUTOMATION & SCHEDULED TASKS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
         self.v_bak = tk.BooleanVar(value=True); self.v_rst = tk.BooleanVar(value=False); self.v_tip = tk.BooleanVar(value=True); self.v_ram = tk.BooleanVar(value=True)
-        for var, txt in [(self.v_bak, "Auto-Backup World every 30 minutes"), (self.v_rst, "Auto-Restart Server every 6 hours"), (self.v_tip, "Broadcast Server Tip every 15 minutes"), (self.v_ram, "Smart Crostini RAM Guard (clear ground items at >85% RAM)")]:
+        for var, txt in [(self.v_bak, "💾 Auto-Backup World every 30 minutes"), (self.v_rst, "🔄 Auto-Restart Server every 6 hours"), (self.v_tip, "💬 Broadcast Server Tip every 15 minutes"), (self.v_ram, "🛡️ Smart Crostini RAM Guard (clear ground items at >85% RAM)")]:
             tk.Checkbutton(self.f_sch, text=txt, variable=var, bg="#0d0f14", fg="#e2e8f0", selectcolor="#161922", activebackground="#0d0f14", font=("Sans", 10)).pack(anchor="w", pady=6)
 
         self.f_cmd = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
@@ -191,7 +191,7 @@ class UltimatePanel:
         self.plist = tk.Listbox(pl, bg="#030305", fg="#4ade80", highlightthickness=0, font=("Sans", 10, "bold")); self.plist.pack(fill=tk.BOTH, expand=True, pady=6)
         pb1 = tk.Frame(pl, bg="#0d0f14"); pb1.pack(fill=tk.X)
         for m, col in [("op", "#0284c7"), ("deop", "#475569"), ("kick", "#d97706"), ("ban", "#ff2a6d")]:
-            PillButton(pb1, text=m.upper(), command=lambda x=m: self.act(x), bg=col, padx=6, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
+            PillButton(pb1, text={"op":"👑 OP","deop":"⬇️ DEOP","kick":"👢 KICK","ban":"🔨 BAN"}[m], command=lambda x=m: self.act(x), bg=col, padx=6, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
 
         self.show_tab("con")
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
@@ -316,7 +316,7 @@ class UltimatePanel:
     def ref_pl(self):
         self.plist.delete(0, tk.END)
         for pl in sorted(self.players): self.plist.insert(tk.END, pl)
-        self.l_pl.config(text=f"PLAYERS ({len(self.players)})")
+        self.l_pl.config(text=f"👥 PLAYERS ({len(self.players)})")
 
     def act(self, m):
         sel = self.plist.curselection()
@@ -422,13 +422,13 @@ class UltimatePanel:
 
     def tick(self):
         cpu, ram = psutil.cpu_percent(), psutil.virtual_memory().percent
-        self.l_cpu.config(text=f"CPU: {cpu:.0f}%"); self.b_cpu["value"] = cpu
-        self.l_ram.config(text=f"RAM: {ram:.0f}%"); self.b_ram["value"] = ram
+        self.l_cpu.config(text=f"⚡ CPU: {cpu:.0f}%"); self.b_cpu["value"] = cpu
+        self.l_ram.config(text=f"🧠 RAM: {ram:.0f}%"); self.b_ram["value"] = ram
         on = self.p and self.p.poll() is None
         self.pill.config(text="\u25cf ONLINE" if on else "\u25cf OFFLINE", fg="#00ff87" if on else "#ff2a6d")
         if on and self.t0:
             s = int(time.time() - self.t0)
-            self.l_up.config(text=f"UPTIME: {s//3600:02d}:{(s%3600)//60:02d}:{s%60:02d}")
+            self.l_up.config(text=f"⏱️ UPTIME: {s//3600:02d}:{(s%3600)//60:02d}:{s%60:02d}")
             now = time.time()
             if self.v_bak.get() and now - self.last_bak > 1800: self.last_bak = now; self.backup()
             if self.v_rst.get() and now - self.last_rst > 21600: self.last_rst = now; self.restart()
@@ -464,13 +464,13 @@ class UltimatePanel:
 
     def tick(self):
         cpu, ram = psutil.cpu_percent(), psutil.virtual_memory().percent
-        self.l_cpu.config(text=f"CPU: {cpu:.0f}%"); self.b_cpu["value"] = cpu
-        self.l_ram.config(text=f"RAM: {ram:.0f}%"); self.b_ram["value"] = ram
+        self.l_cpu.config(text=f"⚡ CPU: {cpu:.0f}%"); self.b_cpu["value"] = cpu
+        self.l_ram.config(text=f"🧠 RAM: {ram:.0f}%"); self.b_ram["value"] = ram
         on = self.p and self.p.poll() is None
         self.pill.config(text="\u25cf ONLINE" if on else "\u25cf OFFLINE", fg="#00ff87" if on else "#ff2a6d")
         if on and self.t0:
             s = int(time.time() - self.t0)
-            self.l_up.config(text=f"UPTIME: {s//3600:02d}:{(s%3600)//60:02d}:{s%60:02d}")
+            self.l_up.config(text=f"⏱️ UPTIME: {s//3600:02d}:{(s%3600)//60:02d}:{s%60:02d}")
             now = time.time()
             if self.v_bak.get() and now - self.last_bak > 1800: self.last_bak = now; self.backup()
             if self.v_rst.get() and now - self.last_rst > 21600: self.last_rst = now; self.restart()
