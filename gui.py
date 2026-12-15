@@ -12,6 +12,13 @@ XDIR = os.path.expanduser("~/xbox")
 BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
 
+THEMES = {
+    "Cyber Teal": ("#00f5d4", "#0284c7", "#00ff87"),
+    "Redstone":   ("#ff4d6d", "#dc2626", "#ff758f"),
+    "Emerald":    ("#34d399", "#059669", "#6ee7b7"),
+    "Arch Blue":  ("#38bdf8", "#0284c7", "#7dd3fc"),
+}
+
 LANGS = {
     "EN": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 World", "sch": "⏰ Auto", "cmd": "🎮 Commands",
            "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "upd": "🔄 Update MC", "ann": "📢 Announce", "ip": "📋 Copy IP",
@@ -34,6 +41,17 @@ LANGS = {
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventário ▾", "m_time": "☀️ Tempo ▾", "m_diff": "⚔️ Dificuldade ▾", "m_sweep": "🧹 Limpar ▾",
            "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simples: ON", "plain_off": "📜 Logs Brutos: ON"},
 }
+
+def make_box(parent, height=10, font=("Monospace", 9), padx=14, pady=12, state=tk.NORMAL):
+    wrap = tk.Frame(parent, bg="#030305", highlightbackground="#1e293b", highlightthickness=1)
+    sb = ttk.Scrollbar(wrap, orient="vertical", style="Slim.Vertical.TScrollbar")
+    t = tk.Text(wrap, bg="#030305", fg="#e2e8f0", insertbackground="white", font=font, padx=padx, pady=pady, bd=0, highlightthickness=0, height=height, yscrollcommand=sb.set)
+    sb.config(command=t.yview)
+    sb.pack(side=tk.RIGHT, fill=tk.Y)
+    t.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
+    t.config(state=state)
+    t._wrap = wrap
+    return t
 
 class PillButton(tk.Canvas):
     def __init__(self, parent, text, command, bg="#161922", fg="white", radius=16, padx=14, pady=7, font=("Sans", 9, "bold")):
@@ -90,7 +108,7 @@ class UltimatePanel:
             st.configure(f"{n}.Horizontal.TProgressbar", troughcolor="#161922", background=c)
 
         top = tk.Frame(r, bg="#0d0f14", padx=20, pady=12); top.pack(fill=tk.X)
-        tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
+        self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")).pack(side=tk.LEFT)
         self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold"))
         self.pill.pack(side=tk.LEFT, padx=14)
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
@@ -104,6 +122,10 @@ class UltimatePanel:
         om = tk.OptionMenu(top, self.lang, *LANGS.keys(), command=lambda _: self.apply_lang())
         om.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
         om.pack(side=tk.RIGHT, padx=(6, 0))
+        self.theme_var = tk.StringVar(value="Cyber Teal")
+        tm = tk.OptionMenu(top, self.theme_var, *THEMES.keys(), command=lambda _: self.apply_theme())
+        tm.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold"))
+        tm.pack(side=tk.RIGHT, padx=(6, 0))
 
         self.b_web = PillButton(top, text="🌐 Web Panel: OFF", command=self.toggle_web, bg="#334155", padx=12, pady=7)
         self.b_web.pack(side=tk.RIGHT, padx=4)
@@ -174,8 +196,8 @@ class UltimatePanel:
 
         self.f_cfg = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
         tk.Label(self.f_cfg, text="⚙️ SERVER.PROPERTIES & SECURITY", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
-        self.cfg_txt = scrolledtext.ScrolledText(self.f_cfg, bg="#030305", fg="#e2e8f0", font=("Monospace", 10))
-        self.cfg_txt.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
+        self.cfg_txt = make_box(self.f_cfg, height=18, font=("Monospace", 10))
+        self.cfg_txt._wrap.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
         cb = tk.Frame(self.f_cfg, bg="#0d0f14"); cb.pack(fill=tk.X)
         PillButton(cb, text="💾 Save & Restart", command=self.save_cfg, bg="#16a34a").pack(side=tk.LEFT, padx=(0, 8))
         PillButton(cb, text="➕ Allowlist Player", command=self.add_allow, bg="#0284c7").pack(side=tk.LEFT)
@@ -280,6 +302,14 @@ class UltimatePanel:
         m = tk.Menu(self.r, tearoff=0, bg="#161922", fg="white", activebackground="#0284c7", activeforeground="white", bd=0, font=("Sans", 9, "bold"))
         for lbl, cmd in self.menus[k]: m.add_command(label=lbl, command=lambda c=cmd: self.send(c))
         m.tk_popup(w.winfo_rootx(), w.winfo_rooty() + w.winfo_height() + 2)
+
+    def apply_theme(self):
+        pri, sec, hi = THEMES.get(self.theme_var.get(), THEMES["Cyber Teal"])
+        self.logo_lbl.config(fg=pri)
+        self.l_srv_res.config(fg=pri)
+        self.l_pl.config(fg=pri)
+        for k, b in self.tabs.items():
+            if b.bg_col != "#161922": b.set_bg(sec)
 
     def apply_lang(self):
         L = LANGS.get(self.lang.get(), LANGS["EN"])
