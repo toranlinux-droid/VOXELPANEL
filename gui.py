@@ -491,7 +491,7 @@ class UltimatePanel:
             self.b_web.set_text("🌐 Web Panel: OFF"); self.b_web.set_bg("#334155")
             self.log(self.con, "🌐 Remote Web Panel stopped.\n", "warn")
             return
-        self.web_pin = f"{random.randint(100000, 999999)}"
+        self.web_pin = os.environ.get("BEDROCKFORGE_PIN") or f"{random.randint(100000, 999999)}"
         app = self
         HTML = """<!doctype html><html><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BedrockForge Web</title>
 <style>body{background:#050507;color:#e2e8f0;font-family:sans-serif;max-width:760px;margin:20px auto;padding:12px}
@@ -500,7 +500,7 @@ class UltimatePanel:
 input{background:#161922;color:#fff;border:0;padding:10px;border-radius:8px;width:70%}</style></head><body>
 <div class=card><h2 style="color:#00f5d4;margin:0">⬡ BEDROCKFORGE WEB PANEL</h2><p id=st>Loading...</p>
 <button class=g onclick="act('start')">▶ Start</button><button class=o onclick="act('restart')">↻ Restart</button>
-<button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button></div>
+<button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button><button onclick="act('xbox')">🎮 Xbox</button></div>
 <div class=card><pre id=lg></pre><input id=cm placeholder="Server command..."><button onclick="snd()">Send</button></div>
 <script>const pin=prompt("Enter 6-digit BedrockForge PIN:");
 async function api(u,b){const r=await fetch(u,{method:b?"POST":"GET",headers:{"X-Pin":pin,"Content-Type":"application/json"},body:b?JSON.stringify(b):null});if(r.status===403)document.body.innerHTML="<h2>Invalid PIN</h2>";return r.json()}
@@ -525,12 +525,13 @@ setInterval(ref,2000);ref();</script></body></html>"""
                 if self.headers.get("X-Pin") != app.web_pin: return self._json(403, {"err": "bad pin"})
                 data = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
                 if self.path == "/api/action":
-                    fn = {"start": app.start_all, "restart": app.restart, "stop": app.stop_all, "backup": app.backup}.get(data.get("action"))
+                    fn = {"start": app.start_all, "restart": app.restart, "stop": app.stop_all, "backup": app.backup, "xbox": app.toggle_xb}.get(data.get("action"))
                     if fn: app.r.after(0, fn)
                 elif self.path == "/api/cmd" and data.get("cmd"):
                     app.r.after(0, lambda c=data["cmd"]: app.send(c))
                 self._json(200, {"ok": True})
-        self.httpd = ThreadingHTTPServer(("0.0.0.0", 8080), Handler)
+        wport = int(os.environ.get("BEDROCKFORGE_PORT", "8080"))
+        self.httpd = ThreadingHTTPServer(("0.0.0.0", wport), Handler)
         threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
         self.b_web.set_text("🌐 Web Panel: ON"); self.b_web.set_bg("#16a34a")
         self.r.clipboard_clear(); self.r.clipboard_append(self.web_pin)
@@ -804,13 +805,15 @@ setInterval(ref,2000);ref();</script></body></html>"""
         self.r.after(1500, self.tick)
 
 def run_headless(srv_name="default", port=8080):
+    srv_name = os.environ.get("BEDROCKFORGE_SERVER", srv_name)
+    port = int(os.environ.get("BEDROCKFORGE_PORT", str(port)))
     global DIR, BDIR
     if srv_name != "default" and os.path.isdir(os.path.join(SERVERS_DIR, srv_name)):
         DIR = os.path.join(SERVERS_DIR, srv_name)
         BDIR = os.path.join(DIR, "backups")
         os.makedirs(BDIR, exist_ok=True)
-    pin = f"{random.randint(100000, 999999)}"
-    logs, players, proc = [], set(), [None]
+    pin = os.environ.get("BEDROCKFORGE_PIN") or f"{random.randint(100000, 999999)}"
+    logs, players, proc, xproc, want = [], set(), [None], [None], [True]
 
     def add_log(msg):
         print(msg, end="", flush=True)
@@ -829,6 +832,10 @@ def run_headless(srv_name="default", port=8080):
                 if m2: players.discard(m2.group(1).strip())
                 add_log(l)
             players.clear()
+            if want[0]:
+                add_log("[WATCHDOG] Server exited unexpectedly — restarting in 4s...\n")
+                time.sleep(4)
+                if want[0]: start_srv()
         threading.Thread(target=_r, daemon=True).start()
 
     def send_cmd(c):
@@ -850,7 +857,7 @@ def run_headless(srv_name="default", port=8080):
 .g{background:#16a34a}.r{background:#ff2a6d}.p{background:#9b5de5}pre{background:#030305;padding:12px;border-radius:8px;height:260px;overflow:auto;font-size:12px}
 input{background:#161922;color:#fff;border:0;padding:10px;border-radius:8px;width:70%}</style></head><body>
 <div class=card><h2 style="color:#00f5d4;margin:0">⬡ BEDROCKFORGE HEADLESS NODE</h2><p id=st>Loading...</p>
-<button class=g onclick="act('start')">▶ Start</button><button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button></div>
+<button class=g onclick="act('start')">▶ Start</button><button class=r onclick="act('stop')">■ Stop</button><button class=p onclick="act('backup')">💾 Backup</button><button onclick="act('xbox')">🎮 Xbox</button></div>
 <div class=card><pre id=lg></pre><input id=cm placeholder="Server command..."><button onclick="snd()">Send</button></div>
 <script>const pin=prompt("Enter 6-digit BedrockForge PIN:");
 async function api(u,b){const r=await fetch(u,{method:b?"POST":"GET",headers:{"X-Pin":pin,"Content-Type":"application/json"},body:b?JSON.stringify(b):null});if(r.status===403)document.body.innerHTML="<h2>Invalid PIN</h2>";return r.json()}
@@ -874,8 +881,8 @@ setInterval(ref,2000);ref();</script></body></html>"""
             d = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or "{}")
             if self.path == "/api/action":
                 a = d.get("action")
-                if a == "start": start_srv()
-                elif a == "stop": send_cmd("stop")
+                if a == "start": want[0] = True; start_srv()
+                elif a == "stop": want[0] = False; send_cmd("stop")
                 elif a == "backup": threading.Thread(target=do_backup, daemon=True).start()
             elif self.path == "/api/cmd" and d.get("cmd"): send_cmd(d["cmd"])
             self._j(200, {"ok": True})
