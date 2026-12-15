@@ -7,6 +7,32 @@ XDIR = os.path.expanduser("~/xbox")
 BDIR = os.path.join(DIR, "backups")
 os.makedirs(BDIR, exist_ok=True)
 
+class PillButton(tk.Canvas):
+    def __init__(self, parent, text, command, bg="#161922", fg="white", radius=16, padx=14, pady=7, font=("Sans", 9, "bold")):
+        self.cmd, self.bg_col, self.fg_col, self.rad = command, bg, fg, radius
+        tmp = tk.Label(parent, text=text, font=font)
+        w = tmp.winfo_reqwidth() + padx * 2
+        h = tmp.winfo_reqheight() + pady * 2
+        tmp.destroy()
+        pbg = parent.cget("bg") if "bg" in parent.keys() else "#050507"
+        super().__init__(parent, width=w, height=h, bg=pbg, highlightthickness=0, cursor="hand2")
+        self._draw(bg)
+        self.create_text(w // 2, h // 2, text=text, fill=fg, font=font)
+        self.bind("<Button-1>", lambda e: self.cmd() if self.cmd else None)
+        self.bind("<Enter>", lambda e: self._draw(self._lighten(bg)))
+        self.bind("<Leave>", lambda e: self._draw(bg))
+
+    def _lighten(self, hx):
+        c = [min(255, int(hx[i:i+2], 16) + 22) for i in (1, 3, 5)]
+        return f"#{c[0]:02x}{c[1]:02x}{c[2]:02x}"
+
+    def _draw(self, col):
+        self.delete("pill")
+        w, h, r = int(self["width"]), int(self["height"]), self.rad
+        pts = [r,0, w-r,0, w,0, w,r, w,h-r, w,h, w-r,h, r,h, 0,h, 0,h-r, 0,r, 0,0]
+        self.create_polygon(pts, smooth=True, fill=col, tags="pill")
+        self.tag_lower("pill")
+
 class UltimatePanel:
     def __init__(self, r):
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
@@ -33,14 +59,14 @@ class UltimatePanel:
             ("📢 Announce", "#db2777", self.announce),
             ("📋 Copy IP", "#0d9488", self.copy_ip),
         ]:
-            tk.Button(top, text=t, command=fn, bg=c, fg="white", bd=0, padx=15, pady=8, font=("Sans", 9, "bold")).pack(side=tk.RIGHT, padx=4)
+            PillButton(top, text=t, command=fn, bg=c, fg="white", padx=15, pady=8, font=("Sans", 9, "bold")).pack(side=tk.RIGHT, padx=4)
 
         # Navigation Tabs
         nav = tk.Frame(r, bg="#161922", padx=18)
         nav.pack(fill=tk.X)
         self.tabs = {}
         for key, label in [("con", "🖥️ Consoles & Commands"), ("bak", "📦 Backups & Restore"), ("cfg", "⚙️ server.properties"), ("donut", "🎮 In-Game Commands")]:
-            b = tk.Button(nav, text=label, command=lambda k=key: self.show_tab(k), bg="#161922", fg="#e2e8f0", bd=0, padx=18, pady=11, font=("Sans", 9, "bold"))
+            b = PillButton(nav, text=label, command=lambda k=key: self.show_tab(k), bg="#161922", fg="#e2e8f0", padx=18, pady=11, font=("Sans", 9, "bold"))
             b.pack(side=tk.LEFT)
             self.tabs[key] = b
 
@@ -58,7 +84,7 @@ class UltimatePanel:
             ("⚔️ Hard", "#161922", lambda: self.send("difficulty hard")),
             ("🕊️ Peaceful", "#161922", lambda: self.send("difficulty peaceful")),
         ]:
-            tk.Button(deck, text=t, command=fn, bg=c, fg="white", bd=0, padx=14, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 5))
+            PillButton(deck, text=t, command=fn, bg=c, fg="white", padx=14, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 5))
 
         # Main Workspace + Right Sidebar
         body = tk.Frame(r, bg="#050507", padx=18)
@@ -72,21 +98,21 @@ class UltimatePanel:
 
         # Tab 1: Dual Consoles
         self.f_con = tk.Frame(self.left, bg="#050507")
-        self.con = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#e2e8f0", font=("Monospace", 9), bd=0, padx=14, pady=11, state=tk.DISABLED, height=16)
+        self.con = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#e2e8f0", font=("Monospace", 9), padx=14, pady=11, state=tk.DISABLED, height=16)
         self.con.pack(fill=tk.BOTH, expand=True)
         cbot = tk.Frame(self.f_con, bg="#161922", padx=12, pady=8)
         cbot.pack(fill=tk.X, pady=(0, 8))
         tk.Label(cbot, text="❯", fg="#00f5d4", bg="#161922", font=("Monospace", 10, "bold")).pack(side=tk.LEFT, padx=(2, 6))
-        self.ent = tk.Entry(cbot, bg="#161922", fg="white", insertbackground="white", bd=0, font=("Monospace", 10))
+        self.ent = tk.Entry(cbot, bg="#161922", fg="white", insertbackground="white", font=("Monospace", 10))
         self.ent.pack(side=tk.LEFT, fill=tk.X, expand=True)
         self.ent.bind("<Return>", lambda e: self.send_ent())
-        tk.Button(cbot, text="Send", command=self.send_ent, bg="#0284c7", fg="white", bd=0, padx=12, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
+        PillButton(cbot, text="Send", command=self.send_ent, bg="#0284c7", fg="white", padx=12, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
 
         xhdr = tk.Frame(self.f_con, bg="#161922")
         xhdr.pack(fill=tk.X)
         tk.Label(xhdr, text="🎮 XBOX FRIENDS BROADCAST LOG", fg="#4ade80", bg="#161922", padx=14, pady=6, font=("Sans", 9, "bold")).pack(side=tk.LEFT)
-        tk.Button(xhdr, text="Toggle Xbox Only", command=self.toggle_xb, bg="#334155", fg="white", bd=0, padx=12, pady=4, font=("Sans", 8)).pack(side=tk.RIGHT, padx=10, pady=5)
-        self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), bd=0, padx=14, pady=9, state=tk.DISABLED, height=6)
+        PillButton(xhdr, text="Toggle Xbox Only", command=self.toggle_xb, bg="#334155", fg="white", padx=12, pady=4, font=("Sans", 8)).pack(side=tk.RIGHT, padx=10, pady=5)
+        self.xcon = scrolledtext.ScrolledText(self.f_con, bg="#030305", fg="#4ade80", font=("Monospace", 8), padx=14, pady=9, state=tk.DISABLED, height=6)
         self.xcon.pack(fill=tk.X)
 
         for w in (self.con, self.xcon):
@@ -96,20 +122,20 @@ class UltimatePanel:
         # Tab 2: Backups & Restore
         self.f_bak = tk.Frame(self.left, bg="#0d0f14", padx=18, pady=17)
         tk.Label(self.f_bak, text="📦 WORLD BACKUP & ONE-CLICK RESTORE MANAGER", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
-        self.blist = tk.Listbox(self.f_bak, bg="#030305", fg="#e2e8f0", font=("Monospace", 10), bd=0, highlightthickness=0)
+        self.blist = tk.Listbox(self.f_bak, bg="#030305", fg="#e2e8f0", font=("Monospace", 10), highlightthickness=0)
         self.blist.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
         bb = tk.Frame(self.f_bak, bg="#0d0f14")
         bb.pack(fill=tk.X)
-        tk.Button(bb, text="💾 Create Backup Now", command=self.backup, bg="#9b5de5", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        tk.Button(bb, text="⏪ Restore Selected Backup", command=self.restore_bak, bg="#d97706", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
-        tk.Button(bb, text="🗑️ Delete Selected", command=self.del_bak, bg="#ff2a6d", fg="white", bd=0, padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
+        PillButton(bb, text="💾 Create Backup Now", command=self.backup, bg="#9b5de5", fg="white", padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        PillButton(bb, text="⏪ Restore Selected Backup", command=self.restore_bak, bg="#d97706", fg="white", padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.LEFT, padx=(0, 8))
+        PillButton(bb, text="🗑️ Delete Selected", command=self.del_bak, bg="#ff2a6d", fg="white", padx=16, pady=9, font=("Sans", 9, "bold")).pack(side=tk.RIGHT)
 
         # Tab 3: Config Editor
         self.f_cfg = tk.Frame(self.left, bg="#0d0f14", padx=18, pady=17)
         tk.Label(self.f_cfg, text="⚙️ SERVER.PROPERTIES EDITOR", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
-        self.cfg_txt = scrolledtext.ScrolledText(self.f_cfg, bg="#030305", fg="#e2e8f0", font=("Monospace", 10), bd=0)
+        self.cfg_txt = scrolledtext.ScrolledText(self.f_cfg, bg="#030305", fg="#e2e8f0", font=("Monospace", 10))
         self.cfg_txt.pack(fill=tk.BOTH, expand=True, pady=(0, 10))
-        tk.Button(self.f_cfg, text="💾 Save & Restart Server", command=self.save_cfg, bg="#16a34a", fg="white", bd=0, padx=18, pady=11, font=("Sans", 9, "bold")).pack(fill=tk.X)
+        PillButton(self.f_cfg, text="💾 Save & Restart Server", command=self.save_cfg, bg="#16a34a", fg="white", padx=18, pady=11, font=("Sans", 9, "bold")).pack(fill=tk.X)
 
         # Tab 4: DonutCore Reference
         self.f_donut = tk.Frame(self.left, bg="#0d0f14", padx=20, pady=19)
@@ -165,12 +191,12 @@ class UltimatePanel:
         pl.pack(fill=tk.BOTH, expand=True)
         self.l_pl = tk.Label(pl, text="👥 PLAYERS (0)", fg="#00f5d4", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_pl.pack(anchor="w")
-        self.plist = tk.Listbox(pl, bg="#030305", fg="#4ade80", bd=0, highlightthickness=0, font=("Sans", 10, "bold"))
+        self.plist = tk.Listbox(pl, bg="#030305", fg="#4ade80", highlightthickness=0, font=("Sans", 10, "bold"))
         self.plist.pack(fill=tk.BOTH, expand=True, pady=6)
         pb1 = tk.Frame(pl, bg="#0d0f14")
         pb1.pack(fill=tk.X, pady=(0, 4))
         for m, col in [("op", "#0284c7"), ("deop", "#475569"), ("kick", "#d97706"), ("ban", "#ff2a6d")]:
-            tk.Button(pb1, text=m.upper(), command=lambda x=m: self.act(x), bg=col, fg="white", bd=0, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
+            PillButton(pb1, text=m.upper(), command=lambda x=m: self.act(x), bg=col, fg="white", pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
 
         self.show_tab("con")
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
