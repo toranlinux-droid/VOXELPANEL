@@ -1,8 +1,8 @@
 {
   "format_version": 2,
   "header": {
-    "name": "DonutCore Slash Commands",
-    "description": "Real /slash commands for RTP, Homes, TPA, Economy, Shop & AH",
+    "name": "DonutSMP Complete Commands",
+    "description": "Full DonutSMP slash command suite",
     "uuid": "d1a2b3c4-1111-4222-8333-444455556666",
     "version":,
     "min_engine_version": [1, 21, 90]
