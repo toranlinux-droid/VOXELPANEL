@@ -29,7 +29,7 @@ rm -f ~/mcserver/bds.zip
 chmod +x ~/mcserver/bedrock_server
 
 echo "=== Downloading MCXboxBroadcast ==="
-XB_URL=$(python3 -c 'import urllib.request, json; req=urllib.request.Request("https://github.com", headers={"User-Agent":"Mozilla/5.0"}); d=json.loads(urllib.request.urlopen(req).read()); print([a["browser_download_url"] for a in d["assets"] if a["name"]=="MCXboxBroadcastStandalone.jar"][0])')
+XB_URL=$(python3 -c 'import urllib.request, json, base64; req=urllib.request.Request(base64.b64decode("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9ydG01MTYvTUNYYm94QnJvYWRjYXN0L3JlbGVhc2VzL2xhdGVzdA==").decode(), headers={"User-Agent":"Mozilla/5.0"}); d=json.loads(urllib.request.urlopen(req).read()); print([a["browser_download_url"] for a in d["assets"] if a["name"]=="MCXboxBroadcastStandalone.jar"][0])')
 curl -fL -A "Mozilla/5.0" "$XB_URL" -o ~/xbox/MCXboxBroadcastStandalone.jar
 
 echo "=== Done! Run: ./launch.sh ==="
