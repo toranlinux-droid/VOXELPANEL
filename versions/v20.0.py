@@ -427,29 +427,6 @@ class UltimatePanel:
         for lbl, cmd in self.menus[k]: m.add_command(label=lbl, command=lambda c=cmd: self.send(c))
         m.tk_popup(w.winfo_rootx(), w.winfo_rooty() + w.winfo_height() + 2)
 
-    def check_gui_update(self):
-        def _c():
-            try:
-                raw_url = base64.b64decode("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3RvcmFubGludXgtZHJvaWQvYmVkcm9ja2ZvcmdlL21haW4vZ3VpLnB5").decode()
-                req = urllib.request.Request(raw_url, headers={"User-Agent": "Mozilla/5.0"})
-                code = urllib.request.urlopen(req, timeout=5).read().decode("utf-8", errors="ignore")
-                m = re.search(r'text="(v\d+\.\d+)"', code)
-                if m and m.group(1) != "v20.0":
-                    nv = m.group(1)
-                    self.r.after(0, lambda v=nv, c=code: self.show_gui_upd(v, c))
-            except Exception: pass
-        threading.Thread(target=_c, daemon=True).start()
-
-    def show_gui_upd(self, nv, new_code):
-        self.ver_lbl.config(text=f"⬆️ Update {nv}", fg="#050507", bg="#00ff87", cursor="hand2")
-        self.ver_lbl.bind("<Button-1>", lambda e: self.apply_gui_upd(nv, new_code))
-
-    def apply_gui_upd(self, nv, new_code):
-        if messagebox.askyesno("Update BedrockForge", f"Download and install BedrockForge {nv} now?"):
-            open(os.path.join(ROOT_DIR, "gui.py"), "w").write(new_code)
-            messagebox.showinfo("Updated", f"Updated to {nv}! Restarting BedrockForge...")
-            os.execv(sys.executable, [sys.executable] + sys.argv)
-
     def apply_theme(self):
         T = THEMES.get(self.theme_var.get(), THEMES["Cyber Teal"])
         self.r.configure(bg=T["bg"])
@@ -490,6 +467,27 @@ class UltimatePanel:
             self.stop_all()
         except Exception: pass
         self.r.after(400, self.r.destroy)
+
+    def check_gui_update(self):
+        def _c():
+            try:
+                u = base64.b64decode("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3RvcmFubGludXgtZHJvaWQvYmVkcm9ja2ZvcmdlL21haW4vZ3VpLnB5").decode()
+                c = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=5).read().decode("utf-8", "ignore")
+                hit = re.search(r'text="(v\d+\.\d+)"', c)
+                if hit and hit.group(1) != "v20.0":
+                    nv = hit.group(1)
+                    self.r.after(0, lambda v=nv, code=c: self.show_gui_upd(v, code))
+            except Exception: pass
+        threading.Thread(target=_c, daemon=True).start()
+
+    def show_gui_upd(self, nv, new_code):
+        self.ver_lbl.config(text=f"⬆️ Update {nv}", fg="#050507", bg="#00ff87", cursor="hand2")
+        self.ver_lbl.bind("<Button-1>", lambda e: self.apply_gui_upd(nv, new_code))
+
+    def apply_gui_upd(self, nv, new_code):
+        if messagebox.askyesno("Update BedrockForge", f"Install BedrockForge {nv} now?"):
+            open(os.path.join(ROOT_DIR, "gui.py"), "w").write(new_code)
+            os.execv(sys.executable, [sys.executable] + sys.argv)
 
     def show_tab(self, key):
         self.cur_tab = key
