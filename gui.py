@@ -23,23 +23,28 @@ LANGS = {
     "EN": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 World", "sch": "⏰ Auto", "cmd": "🎮 Commands",
            "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "upd": "🔄 Update MC", "ann": "📢 Announce", "ip": "📋 Copy IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 KeepInv ▾", "m_time": "☀️ Time ▾", "m_diff": "⚔️ Difficulty ▾", "m_sweep": "🧹 Sweep ▾",
-           "send": "🚀 Send", "xb": "🎮 Toggle Xbox", "plain_on": "🗣️ Plain English: ON", "plain_off": "📜 Raw Logs: ON"},
+           "send": "🚀 Send", "xb": "🎮 Toggle Xbox", "plain_on": "🗣️ Plain English: ON", "plain_off": "📜 Raw Logs: ON",
+           "inst": "🗂️ INSTANCE:", "new": "➕ New", "del": "🗑️ Del", "tun": "🌐 Tunnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
     "ES": {"con": "🖥️ Consolas", "bak": "📦 Copias", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
            "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "upd": "🔄 Actualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventario ▾", "m_time": "☀️ Tiempo ▾", "m_diff": "⚔️ Dificultad ▾", "m_sweep": "🧹 Limpiar ▾",
-           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simple: ON", "plain_off": "📜 Logs Crudos: ON"},
+           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simple: ON", "plain_off": "📜 Logs Crudos: ON",
+           "inst": "🗂️ INSTANCIA:", "new": "➕ Nuevo", "del": "🗑️ Borrar", "tun": "🌐 Túnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
     "FR": {"con": "🖥️ Consoles", "bak": "📦 Sauvegardes", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Monde", "sch": "⏰ Auto", "cmd": "🎮 Commandes",
            "start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDER", "upd": "🔄 Mise à jour", "ann": "📢 Annoncer", "ip": "📋 Copier IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventaire ▾", "m_time": "☀️ Temps ▾", "m_diff": "⚔️ Difficulté ▾", "m_sweep": "🧹 Nettoyer ▾",
-           "send": "🚀 Envoyer", "xb": "🎮 Basculer Xbox", "plain_on": "🗣️ Texte Clair: ON", "plain_off": "📜 Logs Bruts: ON"},
+           "send": "🚀 Envoyer", "xb": "🎮 Basculer Xbox", "plain_on": "🗣️ Texte Clair: ON", "plain_off": "📜 Logs Bruts: ON",
+           "inst": "🗂️ INSTANCE:", "new": "➕ Nouveau", "del": "🗑️ Suppr.", "tun": "🌐 Tunnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
     "DE": {"con": "🖥️ Konsolen", "bak": "📦 Backups", "cfg": "⚙️ Konfig", "add": "🧩 Add-Ons", "wld": "🌍 Welt", "sch": "⏰ Auto", "cmd": "🎮 Befehle",
            "start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERN", "upd": "🔄 Update MC", "ann": "📢 Ansage", "ip": "📋 IP Kopieren",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventar ▾", "m_time": "☀️ Zeit ▾", "m_diff": "⚔️ Schwierigkeit ▾", "m_sweep": "🧹 Bereinigen ▾",
-           "send": "🚀 Senden", "xb": "🎮 Xbox Umschalten", "plain_on": "🗣️ Klartext: AN", "plain_off": "📜 Roh-Logs: AN"},
+           "send": "🚀 Senden", "xb": "🎮 Xbox Umschalten", "plain_on": "🗣️ Klartext: AN", "plain_off": "📜 Roh-Logs: AN",
+           "inst": "🗂️ INSTANZ:", "new": "➕ Neu", "del": "🗑️ Löschen", "tun": "🌐 Tunnel", "web_on": "🌐 Web: AN", "web_off": "🌐 Web: AUS"},
     "PT": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
            "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "upd": "🔄 Atualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventário ▾", "m_time": "☀️ Tempo ▾", "m_diff": "⚔️ Dificuldade ▾", "m_sweep": "🧹 Limpar ▾",
-           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simples: ON", "plain_off": "📜 Logs Brutos: ON"},
+           "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simples: ON", "plain_off": "📜 Logs Brutos: ON",
+           "inst": "🗂️ INSTÂNCIA:", "new": "➕ Novo", "del": "🗑️ Excluir", "tun": "🌐 Túnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
 }
 
 def make_box(parent, height=10, font=("Monospace", 9), padx=14, pady=12, state=tk.NORMAL):
@@ -121,17 +126,17 @@ class UltimatePanel:
         tm.config(bg="#161922", fg="#00f5d4", highlightthickness=0, bd=0, font=("Sans", 9, "bold")); tm.pack(side=tk.RIGHT)
 
         sub = tk.Frame(r, bg="#090b10", padx=18, pady=6); sub.pack(fill=tk.X)
-        tk.Label(sub, text="🗂️ INSTANCE:", fg="#94a3b8", bg="#090b10", font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 6))
+        self.l_inst = tk.Label(sub, text="🗂️ INSTANCE:", fg="#94a3b8", bg="#090b10", font=("Sans", 8, "bold")); self.l_inst.pack(side=tk.LEFT, padx=(0, 6))
         self.srv_menu = tk.OptionMenu(sub, self.srv_var, *self.list_servers(), command=self.switch_server)
         self.srv_menu.config(bg="#161922", fg="#00ff87", highlightthickness=0, bd=0, font=("Sans", 8, "bold")); self.srv_menu.pack(side=tk.LEFT, padx=(0, 6))
-        PillButton(sub, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 4))
-        PillButton(sub, text="🗑️ Del", command=self.del_server, bg="#991b1b", padx=9, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT)
+        self.b_new = PillButton(sub, text="➕ New", command=self.new_server, bg="#16a34a", padx=10, pady=4, font=("Sans", 8, "bold")); self.b_new.pack(side=tk.LEFT, padx=(0, 4))
+        self.b_del = PillButton(sub, text="🗑️ Del", command=self.del_server, bg="#991b1b", padx=9, pady=4, font=("Sans", 8, "bold")); self.b_del.pack(side=tk.LEFT)
 
         self.top_btns = {}
         for k, c, fn in [("upd", "#0284c7", self.update_mc), ("ann", "#db2777", self.announce), ("ip", "#0d9488", self.copy_ip)]:
             b = PillButton(sub, text=LANGS["EN"][k], command=fn, bg=c, padx=11, pady=5, font=("Sans", 8, "bold"))
             b.pack(side=tk.RIGHT, padx=(4, 0)); self.top_btns[k] = b
-        PillButton(sub, text="🌐 Tunnel", command=self.fix_tunnel, bg="#334155", padx=11, pady=5, font=("Sans", 8, "bold")).pack(side=tk.RIGHT, padx=(4, 0))
+        self.b_tun = PillButton(sub, text="🌐 Tunnel", command=self.fix_tunnel, bg="#334155", padx=11, pady=5, font=("Sans", 8, "bold")); self.b_tun.pack(side=tk.RIGHT, padx=(4, 0))
         self.b_web = PillButton(sub, text="🌐 Web: OFF", command=self.toggle_web, bg="#334155", padx=11, pady=5, font=("Sans", 8, "bold"))
         self.b_web.pack(side=tk.RIGHT, padx=(4, 0))
 
@@ -346,6 +351,11 @@ class UltimatePanel:
         self.b_send.set_text(L["send"])
         self.b_xb.set_text(L["xb"])
         self.b_plain.set_text(L["plain_on"] if self.plain_mode else L["plain_off"])
+        self.l_inst.config(text=L["inst"])
+        self.b_new.set_text(L["new"])
+        self.b_del.set_text(L["del"])
+        self.b_tun.set_text(L["tun"])
+        self.b_web.set_text(L["web_on"] if self.httpd else L["web_off"])
 
     def on_close(self):
         try:
