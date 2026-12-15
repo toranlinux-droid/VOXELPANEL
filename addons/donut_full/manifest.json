@@ -4,7 +4,7 @@
     "name": "DonutSMP Complete Commands",
     "description": "Full DonutSMP slash command suite with /settings UI",
     "uuid": "d1a2b3c4-1111-4222-8333-444455556666",
-    "version":,
+    "version": [1, 0, 0],
     "min_engine_version": [1, 21, 90]
   },
   "modules": [
@@ -12,7 +12,7 @@
       "type": "script",
       "language": "javascript",
       "uuid": "d1a2b3c4-2222-4333-8444-555566667777",
-      "version":,
+      "version": [1, 0, 0],
       "entry": "scripts/main.js"
     }
   ],

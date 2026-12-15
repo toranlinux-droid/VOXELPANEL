@@ -18,4 +18,5 @@ if [ ! -f /root/xbox/MCXboxBroadcastStandalone.jar ]; then
     curl -fL -A "Mozilla/5.0" "$XB_URL" -o /root/xbox/MCXboxBroadcastStandalone.jar
 fi
 
+mkdir -p /root/mcserver/behavior_packs/donut_full && cp -rn /app/addons/donut_full/* /root/mcserver/behavior_packs/donut_full/
 exec python3 /app/gui.py --headless "$@"
