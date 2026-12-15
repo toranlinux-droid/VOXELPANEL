@@ -163,7 +163,7 @@ class UltimatePanel:
         net.pack(fill=tk.X, pady=(0, 8))
         tk.Label(net, text="🌐 NETWORK & TUNNELS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w", pady=(0, 4))
         tk.Label(net, text="your-tunnel.ply.gg:19132", fg="#f8fafc", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w")
-        tk.Label(net, text="LAN: 192.168.68.59:19132", fg="#94a3b8", bg="#0d0f14", font=("Sans", 8)).pack(anchor="w", pady=(0, 4))
+        tk.Label(net, text="LAN: 127.0.0.1:19132", fg="#94a3b8", bg="#0d0f14", font=("Sans", 8)).pack(anchor="w", pady=(0, 4))
         self.l_pt = tk.Label(net, text="● Playit: ...", fg="#facc15", bg="#0d0f14", font=("Sans", 9, "bold"))
         self.l_pt.pack(anchor="w")
         self.l_xb = tk.Label(net, text="● Xbox: Offline", fg="#f87171", bg="#0d0f14", font=("Sans", 9, "bold"))
