@@ -215,7 +215,8 @@ class UltimatePanel:
 
         top = tk.Frame(r, bg="#0d0f14", padx=18, pady=10); top.pack(fill=tk.X)
         self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")); self.logo_lbl.pack(side=tk.LEFT)
-        tk.Label(top, text="v19.1", fg="#94a3b8", bg="#161922", padx=7, pady=3, font=("Monospace", 8, "bold")).pack(side=tk.LEFT, padx=(6, 0))
+        self.ver_lbl = tk.Label(top, text="v19.2", fg="#94a3b8", bg="#161922", padx=7, pady=3, font=("Monospace", 8, "bold"))
+        self.ver_lbl.pack(side=tk.LEFT, padx=(6, 0))
         self.pill = tk.Label(top, text="● OFFLINE", fg="#ff2a6d", bg="#161922", padx=12, pady=5, font=("Sans", 9, "bold")); self.pill.pack(side=tk.LEFT, padx=(12, 6))
         os_tag = "🪟 WINDOWS" if os.name == "nt" else ("🐧 ARCH" if os.path.exists("/etc/arch-release") else f"🐧 {platform.system().upper()}")
         tk.Label(top, text=os_tag, fg="#00f5d4", bg="#161922", padx=10, pady=5, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0, 6))
@@ -350,6 +351,7 @@ class UltimatePanel:
             PillButton(pb1, text={"op":"👑 OP","deop":"⬇️ DEOP","kick":"👢 KICK","ban":"🔨 BAN"}[m], command=lambda x=m: self.act(x), bg=col, padx=6, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
 
         self.show_tab("con")
+        self.check_gui_update()
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
         self.tick()
 
