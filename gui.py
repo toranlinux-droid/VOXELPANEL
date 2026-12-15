@@ -748,6 +748,51 @@ setInterval(ref,2000);ref();</script></body></html>"""
         open(sp, "w").write("\n".join(out) + "\n")
         messagebox.showinfo("Saved", "World settings updated!")
 
+    def install_builtin_mod(self, mod_id):
+        src = os.path.join(ROOT_DIR, "builtin_mods", mod_id)
+        if not os.path.isdir(src): return
+        mf = json.load(open(os.path.join(src, "manifest.json")))
+        hdr = mf.get("header", {})
+        uid, v, title = hdr.get("uuid"), hdr.get("version", list((1, 0, 0))), hdr.get("name", mod_id)
+        dest = os.path.join(DIR, "behavior_packs", mod_id)
+        shutil.rmtree(dest, ignore_errors=True); shutil.copytree(src, dest)
+        wdir = os.path.join(DIR, "worlds")
+        if os.path.exists(wdir) and uid:
+            for w in os.listdir(wdir):
+                wp = os.path.join(wdir, w)
+                if not os.path.isdir(wp): continue
+                jp = os.path.join(wp, "world_behavior_packs.json")
+                try: arr = json.load(open(jp))
+                except Exception: arr = []
+                if not any(x.get("pack_id") == uid for x in arr):
+                    arr.append({"pack_id": uid, "version": v})
+                    json.dump(arr, open(jp, "w"), indent=2)
+        self.ref_ad()
+        messagebox.showinfo("Mod Installed", f"✅ {title} installed & activated!\nRestart your server to load it in-game.")
+
+    def open_mod_hub(self):
+        win = tk.Toplevel(self.r); win.title("BedrockForge // Popular Mods"); win.geometry("680x560"); win.configure(bg="#050507")
+        tk.Label(win, text="🧩 POPULAR BEDROCK SERVER MODS", fg="#00f5d4", bg="#050507", font=("Sans", 12, "bold")).pack(pady=(14, 2))
+        tk.Label(win, text="1-click built-in mods (zero client downloads) or import an external .mcaddon / .mcpack", fg="#94a3b8", bg="#050507", font=("Sans", 8)).pack(pady=(0, 10))
+        wrap = tk.Frame(win, bg="#050507"); wrap.pack(fill=tk.BOTH, expand=True, padx=16)
+        cv = tk.Canvas(wrap, bg="#050507", highlightthickness=0); sb = ttk.Scrollbar(wrap, orient="vertical", command=cv.yview)
+        inner = tk.Frame(cv, bg="#050507"); inner.bind("<Configure>", lambda e: cv.configure(scrollregion=cv.bbox("all")))
+        cv.create_window((0, 0), window=inner, anchor="nw", width=625); cv.configure(yscrollcommand=sb.set)
+        cv.pack(side=tk.LEFT, fill=tk.BOTH, expand=True); sb.pack(side=tk.RIGHT, fill=tk.Y)
+        bdir = os.path.join(ROOT_DIR, "builtin_mods")
+        for mid in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+            mp = os.path.join(bdir, mid, "manifest.json")
+            if not os.path.exists(mp): continue
+            hdr = json.load(open(mp)).get("header", {})
+            row = tk.Frame(inner, bg="#0d0f14", padx=14, pady=9, highlightbackground="#1e2433", highlightthickness=1); row.pack(fill=tk.X, pady=4)
+            info = tk.Frame(row, bg="#0d0f14"); info.pack(side=tk.LEFT, fill=tk.X, expand=True)
+            tk.Label(info, text=hdr.get("name", mid), fg="#00ff87", bg="#0d0f14", font=("Sans", 10, "bold")).pack(anchor="w")
+            tk.Label(info, text=hdr.get("description", ""), fg="#94a3b8", bg="#0d0f14", font=("Sans", 8)).pack(anchor="w")
+            PillButton(row, text="⬇ Install", command=lambda i=mid: self.install_builtin_mod(i), bg="#0284c7", padx=12, pady=6).pack(side=tk.RIGHT)
+        bot = tk.Frame(win, bg="#050507", pady=12); bot.pack(fill=tk.X, padx=18)
+        PillButton(bot, text="📂 External Mod (.mcaddon / .mcpack)", command=lambda: [win.destroy(), self.import_addon()], bg="#16a34a", padx=14, pady=8).pack(side=tk.LEFT)
+        PillButton(bot, text="🌐 Browse CurseForge", command=lambda: webbrowser.open("https://curseforge.com"), bg="#334155", padx=14, pady=8).pack(side=tk.RIGHT)
+
     def update_mc(self):
         if self.p and self.p.poll() is None: messagebox.showwarning("Stop First", "Stop server first!"); return
         self.log(self.con, "[UPDATE] Checking Mojang API...\n", "cmd")

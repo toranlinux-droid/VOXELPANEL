@@ -3,7 +3,7 @@
   "header": {
     "name": "TreeCapitator (Sneak + Chop)",
     "description": "Sneak while chopping base log to fell whole tree",
-    "uuid": "7c0f9168-ab32-4761-b29c-a245675bb84c",
+    "uuid": "419c7f00-3ab8-47d0-a8ab-4ad0bce54eec",
     "version": [
       1,
       0,
@@ -19,7 +19,7 @@
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "187416bb-3dc4-4277-b699-8d2a79b6ffa4",
+      "uuid": "e27e7785-8cff-455d-97d6-0e7645841dfa",
       "version": [
         1,
         0,

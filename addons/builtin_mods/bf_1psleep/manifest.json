@@ -3,7 +3,7 @@
   "header": {
     "name": "One-Player Multiplayer Sleep",
     "description": "Skips night to morning when 1 player sleeps",
-    "uuid": "6696a72a-db9c-4dd7-979e-3c5c82d6b65a",
+    "uuid": "b11ddd45-f0a2-4768-a8ec-3041c98e6443",
     "version": [
       1,
       0,
@@ -19,7 +19,7 @@
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "2b804a0c-55a2-4f97-9687-ec3f9a14d14d",
+      "uuid": "7718ecef-7758-4e7b-85b9-026c8daea0bf",
       "version": [
         1,
         0,

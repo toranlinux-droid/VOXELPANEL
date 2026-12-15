@@ -3,7 +3,7 @@
   "header": {
     "name": "Land Claim Protector (/claim)",
     "description": "Claim a 32x32 protected zone around your base",
-    "uuid": "37056c7d-554e-42fd-9e67-b3d130c79a57",
+    "uuid": "70203380-be87-4c1c-bd07-cacac92fc4a3",
     "version": [
       1,
       0,
@@ -19,7 +19,7 @@
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "6e6cf576-d417-42aa-bb46-da9cd636beb8",
+      "uuid": "fc0cfa7c-e6d8-4f4d-80b6-4e503303bfe1",
       "version": [
         1,
         0,

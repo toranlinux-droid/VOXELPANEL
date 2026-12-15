@@ -3,7 +3,7 @@
   "header": {
     "name": "VeinMiner (Sneak + Mine)",
     "description": "Sneak while mining ores to harvest the whole vein",
-    "uuid": "bbaf3dcc-15e9-4e7a-9d8a-b4622f6129d5",
+    "uuid": "236328fa-2938-439f-a5a1-23898bc55550",
     "version": [
       1,
       0,
@@ -19,7 +19,7 @@
     {
       "type": "script",
       "language": "javascript",
-      "uuid": "9ae0bd21-db8e-4fd3-b9d3-6cedbaa3dd2e",
+      "uuid": "38b234ca-f967-424f-a67f-9d662d8ba23d",
       "version": [
         1,
         0,
