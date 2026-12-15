@@ -1,4 +1,4 @@
-# BedrockForge (`v18.3`)
+# BedrockForge (`v19.0`)
 
 ![Python](https://shields.io)
 ![Platform](https://shields.io)
