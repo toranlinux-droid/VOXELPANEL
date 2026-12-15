@@ -1,3 +1,11 @@
+LANGS = {
+    "EN": {"start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "online": "● ONLINE", "offline": "● OFFLINE", "players": "ONLINE PLAYERS"},
+    "ES": {"start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "online": "● EN LÍNEA", "offline": "● DESCONECTADO", "players": "JUGADORES"},
+    "FR": {"start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDE", "online": "● EN LIGNE", "offline": "● HORS LIGNE", "players": "JOUEURS"},
+    "DE": {"start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERUNG", "online": "● ONLINE", "offline": "● OFFLINE", "players": "SPIELER"},
+    "PT": {"start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "online": "● ONLINE", "offline": "● OFFLINE", "players": "JOGADORES"},
+}
+
 import os, re, time, json, shutil, zipfile, psutil, urllib.request, subprocess, threading, tkinter as tk
 from datetime import datetime
 from tkinter import scrolledtext, simpledialog, messagebox, ttk
@@ -60,6 +68,12 @@ class UltimatePanel:
             ("📋 Copy IP", "#0d9488", self.copy_ip),
         ]:
             PillButton(top, text=t, command=fn, bg=c, fg="white", padx=15, pady=8, font=("Sans", 9, "bold")).pack(side=tk.RIGHT, padx=4)
+
+        self.cur_lang = tk.StringVar(value="EN")
+        lang_menu = tk.OptionMenu(top, self.cur_lang, *LANGS.keys(), command=self.set_lang)
+        lang_menu.config(bg="#161922", fg="#00f5d4", bd=0, highlightthickness=0, font=("Sans", 9, "bold"))
+        lang_menu["menu"].config(bg="#0d0f14", fg="white")
+        lang_menu.pack(side=tk.RIGHT, padx=6)
 
         # Navigation Tabs
         nav = tk.Frame(r, bg="#161922", padx=18)
@@ -350,6 +364,14 @@ class UltimatePanel:
             except Exception as e:
                 self.r.after(0, lambda: self.log(self.con, f"[UPDATE ERROR] {e}\n", "err"))
         threading.Thread(target=_u, daemon=True).start()
+
+    def set_lang(self, code):
+        d = LANGS.get(code, LANGS["EN"])
+        is_on = self.p is not None and self.p.poll() is None
+        self.pill.config(text=d["online"] if is_on else d["offline"])
+        if hasattr(self, "l_pl"):
+            self.l_pl.config(text=f"👥 {d['players']} ({len(self.players)})")
+        self.log(self.con, f"[LANG] Switched UI language to {code}\n", "cmd")
 
     def tick(self):
         pt = subprocess.call(["systemctl", "is-active", "--quiet", "playit"]) == 0
