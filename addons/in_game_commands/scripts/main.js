@@ -1,3 +1,4 @@
+import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
 import { world, system, CommandPermissionLevel, CustomCommandParamType, CustomCommandStatus, EquipmentSlot, ItemStack } from "@minecraft/server";
 
 const getW = (k, d = {}) => { try { const v = world.getDynamicProperty(k); return v ? JSON.parse(v) : d; } catch { return d; } };
@@ -141,4 +142,83 @@ world.afterEvents.entityDie.subscribe(({ deadEntity, damageSource }) => {
     delete b[deadEntity.name]; setW("bounties", b); setBal(killer, bal(killer) + amt);
     world.sendMessage(`§6⚔ §e${killer.name} §fclaimed the §a$${amt} §fbounty on §c${deadEntity.name}§f!`);
   }
+});
+
+// Interactive Controller-Friendly Pop-Up Menus (@minecraft/server-ui)
+const openWarpsUI = async (p) => {
+  const keys = Object.keys(getW("warps"));
+  if (!keys.length) return err(p, "No warps set yet (admins use /igc:setwarp <name>)");
+  const f = new ActionFormData().title("§l§bServer Warps").body("Select a destination:");
+  keys.forEach(k => f.button(`§l${k.toUpperCase()}`));
+  const res = await f.show(p);
+  if (!res.canceled && res.selection !== undefined) {
+    const w = getW("warps")[keys[res.selection]];
+    if (w) { saveBack(p); p.teleport({ x: w.x, y: w.y, z: w.z }, { dimension: world.getDimension(w.d) }); ok(p, `Warped to ${keys[res.selection]}`); }
+  }
+};
+
+const openKitsUI = async (p) => {
+  const names = ["starter", "food", "pvp"];
+  const f = new ActionFormData().title("§l§aServer Kits").body("Choose a kit (10m cooldown):");
+  f.button("§lStarter Kit\n§r§7Stone gear & bread");
+  f.button("§lFood Kit\n§r§7Steak & Golden Apples");
+  f.button("§lPvP Kit\n§r§7Iron sword, shield, bow & gaps");
+  const res = await f.show(p);
+  if (!res.canceled && res.selection !== undefined) p.runCommand(`igc:kit ${names[res.selection]}`);
+};
+
+const openTpaUI = async (p) => {
+  const others = world.getAllPlayers().filter(x => x.id !== p.id);
+  if (!others.length) return err(p, "No other players online");
+  const f = new ActionFormData().title("§l§eTeleport Request").body("Tap a player to send /igc:tpa:");
+  others.forEach(x => f.button(`§l${x.name}`));
+  const res = await f.show(p);
+  if (!res.canceled && res.selection !== undefined) p.runCommand(`igc:tpa "${others[res.selection].name}"`);
+};
+
+const openBountyUI = async (p) => {
+  const others = world.getAllPlayers().filter(x => x.id !== p.id);
+  if (!others.length) return err(p, "No other players online");
+  const f = new ModalFormData().title("§l§6Place Cash Bounty")
+    .dropdown("Target Player", others.map(x => x.name))
+    .slider("Bounty Amount ($)", 50, Math.max(50, Math.min(5000, bal(p))), 50);
+  const res = await f.show(p);
+  if (!res.canceled && res.formValues) {
+    const target = others[res.formValues[0]]?.name;
+    const amt = Number(res.formValues[1]);
+    if (target && amt >= 50) p.runCommand(`igc:bounty "${target}" ${amt}`);
+  }
+};
+
+const openMainMenu = async (p) => {
+  const f = new ActionFormData()
+    .title("§l§bBedrockForge Menu")
+    .body(`§aBalance: §f$${bal(p).toLocaleString()}  §7|  §eSelect an action:`);
+  f.button("§l§bServer Warps\n§r§7Browse public warps");
+  f.button("§l§aRandom Teleport (RTP)\n§r§7Wilderness exploration");
+  f.button("§l§ePlayer TPA\n§r§7Teleport to a friend");
+  f.button("§l§dClaim Kits\n§r§7Starter, Food & PvP gear");
+  f.button("§l§6Place Bounty\n§r§7Put a cash reward on a player");
+  f.button("§l§fHome & Spawn\n§r§7Teleport to Spawn or Home");
+  const res = await f.show(p);
+  if (res.canceled || res.selection === undefined) return;
+  if (res.selection === 0) openWarpsUI(p);
+  else if (res.selection === 1) p.runCommand("igc:rtp");
+  else if (res.selection === 2) openTpaUI(p);
+  else if (res.selection === 3) openKitsUI(p);
+  else if (res.selection === 4) openBountyUI(p);
+  else if (res.selection === 5) p.runCommand("igc:home");
+};
+
+system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => {
+  reg.registerCommand({ name: "igc:menu", description: "Open interactive server GUI menu", permissionLevel: CommandPermissionLevel.Any, mandatoryParameters: [], optionalParameters: [] }, (ev) => {
+    const p = ev.sourceEntity;
+    if (p?.typeId === "minecraft:player") system.run(() => openMainMenu(p));
+    return { status: CustomCommandStatus.Success };
+  });
+  reg.registerCommand({ name: "igc:warpsgui", description: "Open clickable warps menu", permissionLevel: CommandPermissionLevel.Any, mandatoryParameters: [], optionalParameters: [] }, (ev) => {
+    const p = ev.sourceEntity;
+    if (p?.typeId === "minecraft:player") system.run(() => openWarpsUI(p));
+    return { status: CustomCommandStatus.Success };
+  });
 });
