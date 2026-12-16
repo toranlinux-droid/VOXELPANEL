@@ -4,6 +4,8 @@
 
 Cross-platform desktop, headless, and Docker control panel for Minecraft Bedrock Dedicated Servers—built for ChromeOS, Arch Linux, Debian/Ubuntu, Fedora, and Windows.
 
+<p align="center"><img src="assets/preview.png" width="760" alt="BedrockForge v31.0 Dashboard"></p>
+
 ## Highlights
 - **Multi-Server & Docker Ready:** Manage isolated server instances with automatic port allocation, crash watchdog recovery, or deploy via `docker compose -f docker/docker-compose.yml up -d --build`.
 - **Built-In Mod Hub & Add-On Importer:** One-click install for 8 server-side mods (Furniture, VeinMiner, TreeCapitator, Death Graves, Land Claims, Health Bar, 1-Player Sleep, Auto-Smelt) plus `.mcaddon` / `.mcpack` import.
