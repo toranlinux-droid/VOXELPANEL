@@ -1,13 +1,14 @@
 services:
   bedrockforge:
-    image: ghcr.io/toranlinux-droid/bedrockforge:latest
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
     container_name: bedrockforge
     restart: unless-stopped
-    env_file: .env
+    env_file:
+      - .env
     ports:
       - "19132:19132/udp"
-      - "${BEDROCKFORGE_PORT:-8080}:8080/tcp"
+      - "8080:8080/tcp"
     volumes:
-      - ./data/mcserver:/root/mcserver
-      - ./data/xbox:/root/xbox
-      - ./data/servers:/root/bedrockforge_servers
+      - ./data:/opt/bedrockforge/data
