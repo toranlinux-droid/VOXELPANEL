@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "32.0"
+VERSION = "32.1"
 HEADLESS = "--headless" in sys.argv
 
 HAVE_TK = False
@@ -1143,10 +1143,10 @@ class BedrockForge:
         for i, (t, c, bg) in enumerate(acts): PillButton(ga, text=t, command=c, bg=bg, w=195, h=36, parent_bg=CARD).grid(row=i//2, column=i%2, padx=8, pady=8, sticky="w")
         tk.Label(p, text=self.tr("XBOX & LAN DIRECT CONNECT"), fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(14, 6))
         tk.Label(p, text="Best option: 'Xbox Friends Broadcast' (switch on the Sliders page) - your server shows up in the Xbox Friends tab.\n"
-                 "1. ChromeOS Settings -> Linux -> Port forwarding -> add UDP 19132   2. Enter your Chromebook's Wi-Fi IP below.", fg="#cbd5e1", bg=CARD, justify="left", font=("Monospace", 9)).pack(anchor="w", pady=(0, 6))
+                 "1. Ensure UDP 19132 is open/forwarded on your host Device   2. Enter your host Device's local IP below.", fg="#cbd5e1", bg=CARD, justify="left", font=("Monospace", 9)).pack(anchor="w", pady=(0, 6))
         ip_row = tk.Frame(p, bg=CARD); ip_row.pack(anchor="w", pady=4)
         f1 = tk.Frame(ip_row, bg=CARD); f1.pack(side=tk.LEFT, padx=(0, 10))
-        tk.Label(f1, text="Chromebook Wi-Fi IP:", fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w")
+        tk.Label(f1, text="Device Local IP:", fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w")
         RoundedEntry(f1, textvariable=self.lan_ip_v, w=230, h=32, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
         f2 = tk.Frame(ip_row, bg=CARD); f2.pack(side=tk.LEFT)
         tk.Label(f2, text="Xbox Local IP (Direct LAN Unicast):", fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w")
@@ -1276,7 +1276,7 @@ class BedrockForge:
         ip = self.lan_ip_v.get().strip(); update_pcfg(lan_ip=ip)
         if not ip:
             ip = local_ip()
-            if behind_chromeos_nat(ip): self.log("[LAN] Type your Chromebook's Wi-Fi IP (Settings > Network) - the container address is private"); return
+            if behind_chromeos_nat(ip): self.log("[LAN] Type your host Device's local IP (Network Settings) - the container address is private"); return
         self.copy_txt(ip)
     def check_udp(self):
         pong = raknet_pong(int(self.getp("server-port") or 19132))
