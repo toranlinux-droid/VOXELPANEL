@@ -14,7 +14,7 @@ const tpaMap = new Map(), replyMap = new Map(), frozen = new Set(), vanished = n
 
 system.beforeEvents.startup.subscribe(({ customCommandRegistry: reg }) => {
   const add = (name, description, perm, mandatoryParameters, optionalParameters, fn) => {
-    reg.registerCommand({ name: `donut:${name}`, description, permissionLevel: perm, mandatoryParameters, optionalParameters }, (ev, ...args) => {
+    reg.registerCommand({ name: `igc:${name}`, description, permissionLevel: perm, mandatoryParameters, optionalParameters }, (ev, ...args) => {
       const p = ev.sourceEntity;
       if (!p || p.typeId !== "minecraft:player") return { status: CustomCommandStatus.Failure };
       system.run(() => fn(p, args));
