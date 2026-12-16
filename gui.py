@@ -44,6 +44,33 @@ LANGS = {
     "RO": ("Consolă","Glisoare","Discord","Acces","Backup","Moduri","Lume","Config"),
 }
 
+UI_STR = {
+    "EN": ("Start","Stop","Online","Day","Clear","Save All","Players","SERVER AUTOMATION & PERFORMANCE","DISCORD WEBHOOK & REMOTE TERMINAL","PLAYER ACCESS & LIVE RADAR","WORLD SNAPSHOTS & BACKUPS","+ Create Backup","WORLD SEED, GAMEMODE & DIFFICULTY","SERVER PROPERTIES & SETTINGS","Save All Settings"),
+    "ES": ("Iniciar","Parar","En línea","Día","Despejar","Guardar","Jugadores","AUTOMATIZACIÓN Y RENDIMIENTO","WEBHOOK DE DISCORD Y TERMINAL !CMD","ACCESO DE JUGADORES Y RADAR","COPIAS DE SEGURIDAD DEL MUNDO","+ Crear Copia","SEMILLA, MODO Y DIFICULTAD","PROPIEDADES DEL SERVIDOR","Guardar Todo"),
+    "FR": ("Démarrer","Arrêter","En ligne","Jour","Clair","Sauver","Joueurs","AUTOMATISATION ET PERFORMANCES","WEBHOOK DISCORD ET TERMINAL !CMD","ACCÈS JOUEURS ET RADAR","SAUVEGARDES DU MONDE","+ Créer Backup","GRAINE, MODE ET DIFFICULTÉ","PROPRIÉTÉS DU SERVEUR","Tout Sauvegarder"),
+    "DE": ("Starten","Stopp","Online","Tag","Klar","Speichern","Spieler","SERVER-AUTOMATION & LEISTUNG","DISCORD-WEBHOOK & !CMD-TERMINAL","SPIELERZUGRIFF & LIVE-RADAR","WELT-BACKUPS & SNAPSHOTS","+ Backup erstellen","WELT-SEED, SPIELMODUS & SCHWIERIGKEIT","SERVER-EIGENSCHAFTEN","Alle Speichern"),
+    "PT": ("Iniciar","Parar","Online","Dia","Limpar","Salvar","Jogadores","AUTOMAÇÃO E DESEMPENHO","WEBHOOK DISCORD E TERMINAL !CMD","ACESSO E RADAR AO VIVO","BACKUPS DO MUNDO","+ Criar Backup","SEMENTE, MODO E DIFICULDADE","PROPRIEDADES DO SERVIDOR","Salvar Tudo"),
+    "IT": ("Avvia","Ferma","Online","Giorno","Sereno","Salva","Giocatori","AUTOMAZIONE E PRESTAZIONI","WEBHOOK DISCORD E TERMINALE !CMD","ACCESSO GIOCATORI E RADAR","BACKUP DEL MONDO","+ Crea Backup","SEME, MODALITÀ E DIFFICOLTÀ","PROPRIETÀ DEL SERVER","Salva Tutto"),
+    "NL": ("Start","Stop","Online","Dag","Helder","Opslaan","Spelers","AUTOMATISERING & PRESTATIES","DISCORD WEBHOOK & !CMD TERMINAL","SPELERSTOEGANG & LIVE RADAR","WERELD BACK-UPS","+ Nieuwe Back-up","WERELD SEED & SPELMODUS","SERVER EIGENSCHAPPEN","Alles Opslaan"),
+    "PL": ("Start","Stop","Online","Dzień","Pogoda","Zapisz","Gracze","AUTOMATYZACJA I WYDAJNOŚĆ","DISCORD WEBHOOK I TERMINAL !CMD","DOSTĘP GRACZY I RADAR","KOPIE ZAPASOWE ŚWIATA","+ Utwórz Kopię","ZIARNO ŚWIATA I TRYB GRY","USTAWIENIA SERWERA","Zapisz Wszystko"),
+    "SV": ("Starta","Stopp","Online","Dag","Klart","Spara","Spelare","AUTOMATION & PRESTANDA","DISCORD WEBHOOK & !CMD TERMINAL","SPELARÅTKOMST & RADAR","VÄRLDSBACKUPS","+ Skapa Backup","VÄRLDSFRÖ & SPELLÄGE","SERVERINSTÄLLNINGAR","Spara Allt"),
+    "NO": ("Start","Stopp","Pålogget","Dag","Klart","Lagre","Spillere","AUTOMATISERING OG YTELSE","DISCORD WEBHOOK & !CMD TERMINAL","SPILLERTILGANG OG RADAR","VERDENSBACKUPS","+ Lag Backup","VERDENSFRØ OG SPILLMODUS","SERVERINNSTILLINGER","Lagre Alt"),
+    "DA": ("Start","Stop","Online","Dag","Klart","Gem","Spillere","AUTOMATION OG YDEEVNE","DISCORD WEBHOOK & !CMD TERMINAL","SPILLERADGANG OG RADAR","VERDENSBACKUPS","+ Opret Backup","VERDENSFRØ OG SPILTILSTAND","SERVERINDSTILLINGER","Gem Alt"),
+    "FI": ("Käynnistä","Pysäytä","Paikalla","Päivä","Selkeä","Tallenna","Pelaajat","AUTOMAATIO JA SUORITUSKYKY","DISCORD WEBHOOK & !CMD PÄÄTE","PELAAJIEN PÄÄSY JA TUTKA","MAAILMAN VARMUUSKOPIOT","+ Luo Kopio","MAAILMAN SIEMEN JA PELITILA","PALVELIMEN ASETUKSET","Tallenna Kaikki"),
+    "TR": ("Başlat","Durdur","Çevrimiçi","Gündüz","Açık","Kaydet","Oyuncular","SUNUCU OTOMASYONU VE PERFORMANS","DISCORD WEBHOOK VE !CMD TERMİNALİ","OYUNCU ERİŞİMİ VE RADAR","DÜNYA YEDEKLERİ","+ Yedek Oluştur","DÜNYA TOHUMU VE OYUN MODU","SUNUCU ÖZELLİKLERİ","Tümünü Kaydet"),
+    "RU": ("Старт","Стоп","В сети","День","Ясно","Сохранить","Игроки","АВТОМАТИЗАЦИЯ И ПРОИЗВОДИТЕЛЬНОСТЬ","DISCORD WEBHOOK И ТЕРМИНАЛ !CMD","ДОСТУП ИГРОКОВ И РАДАР","РЕЗЕРВНЫЕ КОПИИ МИРА","+ Создать бэкап","СИД МИРА, РЕЖИМ И СЛОЖНОСТЬ","НАСТРОЙКИ СЕРВЕРА","Сохранить всё"),
+    "UK": ("Старт","Стоп","В мережі","День","Ясно","Зберегти","Гравці","АВТОМАТИЗАЦІЯ ТА ПРОДУКТИВНІСТЬ","DISCORD WEBHOOK ТА ТЕРМІНАЛ !CMD","ДОСТУП ГРАВЦІВ ТА РАДАР","РЕЗЕРВНІ КОПІЇ СВІТУ","+ Створити бекап","СІД СВІТУ, РЕЖИМ ТА СКЛАДНІСТЬ","НАЛАШТУВАННЯ СЕРВЕРА","Зберегти все"),
+    "JA": ("開始","停止","オンライン","昼","快晴","保存","プレイヤー","サーバー自動化とパフォーマンス","DISCORD 連携 & !CMD ターミナル","アクセス管理とライブレーダー","ワールドバックアップ","+ バックアップ作成","シード値・ゲームモード・難易度","サーバープロパティ設定","すべて保存"),
+    "KO": ("시작","중지","온라인","낮","맑음","저장","플레이어","서버 자동화 및 성능","DISCORD 웹훅 및 !CMD 터미널","플레이어 접근 및 레이더","월드 백업 및 스냅샷","+ 백업 생성","월드 시드, 게임모드 및 난이도","서버 속성 및 설정","모두 저장"),
+    "ZH": ("启动","停止","在线","白天","晴朗","保存","玩家","服务器自动化与性能","DISCORD 机器人与 !CMD 终端","玩家权限与实时雷达","世界快照与备份","+ 创建备份","世界种子、模式与难度","服务器属性与设置","保存全部设置"),
+    "HI": ("शुरू","रोकें","ऑनलाइन","दिन","साफ़","सहेजें","खिलाड़ी","सर्वर ऑटोमेशन और प्रदर्शन","DISCORD वेबहुक और !CMD टर्मिनल","खिलाड़ी एक्सेस और लाइव रडार","वर्ल्ड बैकअप","+ बैकअप बनाएं","वर्ल्ड सीड और गेममोड","सर्वर प्रॉपर्टीज","सभी सहेजें"),
+    "AR": ("تشغيل","إيقاف","متصل","نهار","صحو","حفظ","اللاعبون","أتمتة الخادم والأداء","ربط ديسكورد وطرفية !CMD","صلاحيات اللاعبين والرادار","النسخ الاحتياطية للعالم","+ إنشاء نسخة","بذرة العالم ووضع اللعب","إعدادات الخادم","حفظ الكل"),
+    "VI": ("Chạy","Dừng","Trực tuyến","Ngày","Quang đãng","Lưu","Người chơi","TỰ ĐỘNG HÓA & HIỆU NĂNG","DISCORD WEBHOOK & LỆNH !CMD","QUYỀN TRUY CẬP & RADAR","SAO LƯU THẾ GIỚI","+ Tạo bản sao lưu","HẠT GIỐNG & CHẾ ĐỘ CHƠI","CẤU HÌNH MÁY CHỦ","Lưu tất cả"),
+    "ID": ("Mulai","Stop","Online","Siang","Cerah","Simpan","Pemain","OTOMASI & PERFORMA SERVER","DISCORD WEBHOOK & TERMINAL !CMD","AKSES PEMAIN & RADAR","CADANGAN DUNIA","+ Buat Cadangan","SEED DUNIA & MODE GAME","PROPERTI SERVER","Simpan Semua"),
+    "CS": ("Start","Stop","Online","Den","Jasno","Uložit","Hráči","AUTOMATIZACE A VÝKON SERVERU","DISCORD WEBHOOK A !CMD TERMINÁL","PŘÍSTUP HRÁČŮ A RADAR","ZÁLOHY SVĚTA","+ Vytvořit zálohu","SEED SVĚTA A HERNÍ REŽIM","NASTAVENÍ SERVERU","Uložit vše"),
+    "RO": ("Start","Stop","Online","Zi","Senin","Salvează","Jucători","AUTOMATIZARE ȘI PERFORMANȚĂ","DISCORD WEBHOOK ȘI TERMINAL !CMD","ACCES JUCĂTORI ȘI RADAR","BACKUP-URI LUME","+ Creează Backup","SEED LUME ȘI MOD DE JOC","PROPRIETĂȚI SERVER","Salvează Tot"),
+}
+
 def make_rr(w, h, r, fill, bg, outline=None, ow=0):
     k = (w, h, r, fill, bg, outline, ow)
     if k in _CACHE: return _CACHE[k]
@@ -135,7 +162,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v27.6"); r.geometry("1140x685")
+        r.title("BedrockForge v27.7"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -149,13 +176,13 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v27.6 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v27.7 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
         self.nav_btns, self.pages = {}, {}
         icons = ["▸", "◈", "◉", "◈", "▣", "❖", "◎", "⚙"]
-        names = LANGS.get(self.lang_v.get(), LANGS["EN"])
+        names = LANGS.get(self.lang_v.get(), LANGS["EN"]); U = UI_STR.get(self.lang_v.get(), UI_STR["EN"])
         for i, (k, ic, nm) in enumerate(zip(("con","dash","dsc","acc","bak","add","wld","cfg"), icons, names)):
             b = tk.Label(self.side, text=f"  {ic}   {nm}", anchor="w", padx=14, pady=8, bg=SIDE, fg="#cbd5e1", font=("Sans", 9, "bold"), cursor="hand2")
             b.pack(fill=tk.X); b.bind("<Button-1>", lambda e, key=k, y=74+i*34: self.show_page(key, y)); self.nav_btns[k] = b
@@ -168,8 +195,8 @@ class BedrockForgeV27:
         PillSelect(top, self.theme_v, list(THEMES.keys()), lambda _: self.save_ui_pref(), w=136, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
         PillSelect(top, self.lang_v, list(LANGS.keys()), lambda _: self.save_ui_pref(), w=68, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
         self.stat_pill = tk.Label(top, text="0 Online", fg="#94a3b8", bg=BG, padx=9, pady=4, font=("Monospace", 8, "bold")); self.stat_pill.pack(side=tk.LEFT, padx=6)
-        PillButton(top, text="Stop", command=lambda: self.send("stop"), bg="#e11d48", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
-        PillButton(top, text="Start", command=self.start_srv, bg="#16a34a", w=72, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
+        PillButton(top, text=U[1], command=lambda: self.send("stop"), bg="#e11d48", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
+        PillButton(top, text=U[0], command=self.start_srv, bg="#16a34a", w=72, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text="Xbox", command=self.tog_xbox, bg="#4f46e5", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text="Web", command=self.open_web, bg="#0284c7", w=64, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         self.body = tk.Frame(main, bg=BG, padx=14, pady=12); self.body.pack(fill=tk.BOTH, expand=True)
@@ -177,7 +204,7 @@ class BedrockForgeV27:
         # 1. Console
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["con"] = w
         qb = tk.Frame(p, bg=CARD); qb.pack(fill=tk.X, pady=(0, 8))
-        for t, c in [("Day","time set day"),("Clear","weather clear"),("Save All","save hold"),("Players","list")]:
+        for t, c in [(U[3],"time set day"),(U[4],"weather clear"),(U[5],"save hold"),(U[6],"list")]:
             PillButton(qb, text=t, command=lambda x=c: self.send(x), bg="#1e293b", w=84, h=26, parent_bg=CARD).pack(side=tk.LEFT, padx=3)
         self.out = tk.Text(p, bg=BG, fg="#e2e8f0", font=("Monospace", 9), bd=0, padx=12, pady=10); self.out.pack(fill=tk.BOTH, expand=True)
         cb2 = tk.Frame(p, bg=CARD, pady=8); cb2.pack(fill=tk.X)
@@ -186,7 +213,7 @@ class BedrockForgeV27:
 
         # 2. Sliders & Toggles
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["dash"] = w
-        tk.Label(p, text="SERVER AUTOMATION & PERFORMANCE", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
+        tk.Label(p, text=U[7], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
         for lbl, init, fn in [("Auto-Crash Watchdog", True, lambda v: setattr(self,"watchdog_on",v)), ("Discord Live Bridge", self.dc_on, self.tog_dc), ("Allowlist Whitelist", False, lambda v: self.send("allowlist on" if v else "allowlist off")), ("Xbox Live Auth (online-mode)", True, lambda v: self.set_prop("online-mode", str(v).lower())), ("Allow Cheats", True, lambda v: self.set_prop("allow-cheats", str(v).lower()))]:
             rw = tk.Frame(p, bg=CARD); rw.pack(fill=tk.X, pady=7); tk.Label(rw, text=lbl, fg="#e2e8f0", bg=CARD, font=("Sans", 10)).pack(side=tk.LEFT); SlideSwitch(rw, initial=init, command=fn, on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
         self.mp_lbl = tk.Label(p, text="Max Players: 10", fg="#cbd5e1", bg=CARD, font=("Sans", 9, "bold")); self.mp_lbl.pack(anchor="w", pady=(14,2))
@@ -194,7 +221,7 @@ class BedrockForgeV27:
 
         # 3. Discord (Curved RoundedEntry Boxes)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["dsc"] = w
-        tk.Label(p, text="DISCORD WEBHOOK & REMOTE !CMD TERMINAL", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 10))
+        tk.Label(p, text=U[8], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 10))
         for t, v, s in [("Webhook URL:",self.dc_hook,""),("Bot Token (2-way chat):",self.dc_tok,"*"),("Channel ID:",self.dc_chan,""),("Admin Discord User IDs (comma-separated for !cmd):",self.dc_admins,"")]:
             tk.Label(p, text=t, fg="#cbd5e1", bg=CARD, font=("Sans", 9, "bold")).pack(anchor="w", pady=(6,3))
             RoundedEntry(p, textvariable=v, show=s, w=835, h=36, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
@@ -202,7 +229,7 @@ class BedrockForgeV27:
 
         # 4. Access & Radar (Balanced 2-Column)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["acc"] = w
-        tk.Label(p, text="PLAYER ACCESS & LIVE RADAR", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
+        tk.Label(p, text=U[9], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
         grid_a = tk.Frame(p, bg=CARD); grid_a.pack(fill=tk.X)
         for i, (t, c, bg) in enumerate([("Whitelist Player", lambda: [n := simpledialog.askstring("Allowlist","Gamertag:"), n and self.send(f"allowlist add \"{n}\"")], "#16a34a"), ("Op Player", lambda: [n := simpledialog.askstring("Op","Gamertag:"), n and self.send(f"op \"{n}\"")], "#0284c7"), ("Scan Coordinates", lambda: self.send("querytarget @a"), "#4f46e5"), ("TP All to Spawn", lambda: self.send("tp @a 0 100 0"), "#d97706")]):
             PillButton(grid_a, text=t, command=c, bg=bg, w=195, h=36, parent_bg=CARD).grid(row=i//2, column=i%2, padx=8, pady=8, sticky="w")
@@ -210,8 +237,8 @@ class BedrockForgeV27:
         # 5. Backups (Curved Cards — Zero Boxy Listbox)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["bak"] = w
         bhdr = tk.Frame(p, bg=CARD); bhdr.pack(fill=tk.X, pady=(0, 12))
-        tk.Label(bhdr, text="WORLD SNAPSHOTS & BACKUPS", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(side=tk.LEFT)
-        PillButton(bhdr, text="+ Create Backup", command=self.make_bak, bg="#16a34a", w=140, h=32, parent_bg=CARD).pack(side=tk.RIGHT)
+        tk.Label(bhdr, text=U[10], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(side=tk.LEFT)
+        PillButton(bhdr, text=U[11], command=self.make_bak, bg="#16a34a", w=140, h=32, parent_bg=CARD).pack(side=tk.RIGHT)
         self.bak_wrap = tk.Frame(p, bg=CARD); self.bak_wrap.pack(fill=tk.BOTH, expand=True)
         # 6. Mod Hub (Balanced 2-Column Grid)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["add"] = w
@@ -222,7 +249,7 @@ class BedrockForgeV27:
 
         # 7. World & Seed (Full Controls + Curved Seed Input)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["wld"] = w
-        tk.Label(p, text="WORLD SEED, GAMEMODE & DIFFICULTY", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 10))
+        tk.Label(p, text=U[12], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 10))
         self.seed_v = tk.StringVar(value=self.get_prop("level-seed"))
         RoundedEntry(p, textvariable=self.seed_v, w=520, h=36, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w", pady=4)
         PillButton(p, text="Save World Seed", command=lambda: self.set_prop("level-seed", self.seed_v.get().strip()), bg="#16a34a", w=160, h=34, parent_bg=CARD).pack(anchor="w", pady=(4, 14))
@@ -235,7 +262,7 @@ class BedrockForgeV27:
 
         # 8. Config (Structured Curved Controls — Zero Boxy Text)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["cfg"] = w
-        tk.Label(p, text="SERVER PROPERTIES & ENGINE SETTINGS", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
+        tk.Label(p, text=U[13], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
         g = tk.Frame(p, bg=CARD); g.pack(fill=tk.X)
         self.cfg_vars = {}
         for i, (k, lbl) in enumerate([("server-name","Server Name"),("server-port","IPv4 Port"),("tick-distance","Tick Distance (4-12)"),("max-threads","Server Threads")]):
@@ -251,7 +278,7 @@ class BedrockForgeV27:
             rw = tk.Frame(p, bg=CARD); rw.pack(fill=tk.X, pady=6, padx=8)
             tk.Label(rw, text=lbl, fg="#e2e8f0", bg=CARD, font=("Sans", 10)).pack(side=tk.LEFT)
             SlideSwitch(rw, initial=(self.get_prop(k).lower()=="true"), command=lambda v, key=k: self.set_prop(key, str(v).lower()), on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
-        PillButton(p, text="Save All Settings", command=self.save_all_cfg, bg="#16a34a", w=165, h=34, parent_bg=CARD).pack(anchor="w", padx=8, pady=(14, 0))
+        PillButton(p, text=U[14], command=self.save_all_cfg, bg="#16a34a", w=165, h=34, parent_bg=CARD).pack(anchor="w", padx=8, pady=(14, 0))
         self.show_page("con", 74)
     def save_ui_pref(self):
         pc = load_pcfg(); pc["theme"] = self.theme_v.get(); pc["lang"] = self.lang_v.get(); save_pcfg(pc); self._build_ui()
@@ -326,7 +353,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v27.6 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v27.7 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
@@ -345,7 +372,7 @@ class BedrockForgeV27:
             threading.Thread(target=_f, daemon=True).start()
         self.r.after(4000, self.poll_dc)
     def tick_stats(self):
-        self.stat_pill.config(text=f"{len(self.players)} Online"); self.r.after(3000, self.tick_stats)
+        self.stat_pill.config(text=f"{len(self.players)} {UI_STR.get(self.lang_v.get(), UI_STR['EN'])[2]}"); self.r.after(3000, self.tick_stats)
 
 if __name__ == "__main__":
     root = tk.Tk(className="BedrockForge"); BedrockForgeV27(root); root.mainloop()
