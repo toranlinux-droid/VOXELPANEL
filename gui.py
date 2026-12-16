@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "34.0"
+VERSION = "35.0"
 HEADLESS = "--headless" in sys.argv
 
 HAVE_TK = False
@@ -999,16 +999,32 @@ class RoundedEntry(tk.Canvas):
         self.ent = tk.Entry(self, textvariable=textvariable, show=show, bg=bg, fg=fg, insertbackground="white", font=("Monospace", 10), bd=0, highlightthickness=0)
         self.create_window(12, h//2, anchor="w", window=self.ent, width=w-24)
 
+def _hex_lerp(c1, c2, t):
+    a = [int(c1[i:i+2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i+2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{int(a[i]+(b[i]-a[i])*t):02x}" for i in range(3))
+
 class PillSelect(tk.Canvas):
     def __init__(self, master, var, values, cmd=None, w=118, h=30, bg="#161922", fg="#e2e8f0", parent_bg="#0d0f14", border="#1e2433"):
         super().__init__(master, width=w, height=h, bg=parent_bg, highlightthickness=0, bd=0, cursor="hand2")
         self.var, self.vals, self.cmd, self.w, self.h, self.bg, self.fg, self.pbg, self.brd = var, values, cmd, w, h, bg, fg, parent_bg, border
+        self._ht = 0.0
+        self.bind("<Enter>", lambda _: self._anim_h(1.0))
+        self.bind("<Leave>", lambda _: self._anim_h(0.0))
         self.bind("<Button-1>", self._pop); self._draw()
+    def _anim_h(self, target):
+        try:
+            if abs(self._ht - target) < 0.08: self._ht = target; self._draw(); return
+            self._ht += (target - self._ht) * 0.35; self._draw(); self.after(16, lambda: self._anim_h(target))
+        except tk.TclError: pass
     def _draw(self):
-        self.delete("all"); self.img = make_rr(self.w, self.h, self.h//2, self.bg, self.pbg, self.brd, 1)
+        self.delete("all")
+        cur_bg = _hex_lerp(self.bg, "#242b3d", self._ht)
+        cur_brd = _hex_lerp(self.brd, "#00f5d4", self._ht)
+        self.img = make_rr(self.w, self.h, self.h//2, cur_bg, self.pbg, cur_brd, 1)
         self.create_image(0, 0, anchor="nw", image=self.img)
         self.create_text(12, self.h//2, anchor="w", text=self.var.get(), fill=self.fg, font=("Sans", 8, "bold"))
-        self.create_text(self.w-12, self.h//2, anchor="e", text="▾", fill="#94a3b8", font=("Sans", 8, "bold"))
+        self.create_text(self.w-12, self.h//2, anchor="e", text="▾", fill="#00f5d4" if self._ht > 0.5 else "#94a3b8", font=("Sans", 8, "bold"))
     def _pick(self, val):
         self.var.set(val); self._draw()
         if self.cmd: self.cmd(val)
@@ -1021,9 +1037,31 @@ class PillSelect(tk.Canvas):
 class PillButton(tk.Canvas):
     def __init__(self, master, text="", command=None, bg="#1e293b", fg="#ffffff", w=120, h=30, parent_bg="#0d0f14"):
         super().__init__(master, width=w, height=h, bg=parent_bg, highlightthickness=0, bd=0, cursor="hand2")
-        self.img = make_rr(w, h, h//2, bg, parent_bg); self.create_image(0, 0, anchor="nw", image=self.img)
-        self.create_text(w//2, h//2, text=text, fill=fg, font=("Sans", 8, "bold"))
-        if command: self.bind("<Button-1>", lambda e: command())
+        self.txt, self.cmd, self.bg, self.fg, self.w, self.h, self.pbg = text, command, bg, fg, w, h, parent_bg
+        self._ht, self._pt = 0.0, 0.0
+        self.bind("<Enter>", lambda _: self._anim(1.0, self._pt))
+        self.bind("<Leave>", lambda _: self._anim(0.0, 0.0))
+        self.bind("<ButtonPress-1>", lambda _: self._anim(self._ht, 1.0))
+        self.bind("<ButtonRelease-1>", self._release)
+        self._draw()
+    def _release(self, _):
+        self._anim(self._ht, 0.0)
+        if self.cmd: self.cmd()
+    def _anim(self, th, tp):
+        try:
+            if abs(self._ht - th) < 0.08 and abs(self._pt - tp) < 0.08:
+                self._ht, self._pt = th, tp; self._draw(); return
+            self._ht += (th - self._ht) * 0.35; self._pt += (tp - self._pt) * 0.5; self._draw()
+            self.after(16, lambda: self._anim(th, tp))
+        except tk.TclError: pass
+    def _draw(self):
+        self.delete("all")
+        c = _hex_lerp(self.bg, "#ffffff", 0.16 * self._ht)
+        if self._pt > 0.1: c = _hex_lerp(c, "#050507", 0.25 * self._pt)
+        dy = int(round(self._pt * 1.5))
+        self.img = make_rr(self.w, self.h, self.h//2, c, self.pbg)
+        self.create_image(0, dy, anchor="nw", image=self.img)
+        self.create_text(self.w//2, self.h//2 + dy, text=self.txt, fill=self.fg, font=("Sans", 8, "bold"))
 
 class SlideSwitch(tk.Canvas):
     def __init__(self, master, initial=False, command=None, on_col="#00f5d4", bg_col="#0d0f14"):
@@ -1074,7 +1112,7 @@ class BedrockForge:
         self.inst = pc.get("instance", "default") if pc.get("instance", "default") in list_instances() else "default"
         self.core = ServerCore(resolve_dir(self.inst), emit=lambda k, t="": self.q.put((k, t)))
         self.core.watchdog = pc.get("watchdog", True)
-        self.lan_on, self.lan_state, self.web = pc.get("lan_on", True), None, None
+        self.lan_on, self.lan_state, self.web, self._pulse_ph = pc.get("lan_on", True), None, None, 0.0
         self.abak_v = tk.StringVar(value=pc.get("abak", "Off"))
         self.dc = {"hook": os.environ.get("BEDROCKFORGE_DISCORD_WEBHOOK", pc.get("dc_hook", "")), "tok": pc.get("dc_tok", ""), "chan": pc.get("dc_chan", ""),
                    "admins": pc.get("dc_admins", ""), "on": pc.get("dc_on", False)}
@@ -1085,9 +1123,22 @@ class BedrockForge:
         self.xbox = XboxBroadcast(lambda m: self.q.put(("log", m)))
         r.title(f"BedrockForge v{VERSION}"); r.geometry("1140x685")
         r.protocol("WM_DELETE_WINDOW", self.on_close)
-        self._build_ui(); self.discord.start(); self._pump(); self._tick(); self._lan_loop(); self._abak_loop()
+        self._build_ui(); self.discord.start(); self._pump(); self._tick(); self._lan_loop(); self._abak_loop(); self._pulse_loop()
 
     # -- plumbing
+    def _pulse_loop(self):
+        try:
+            self._pulse_ph += 0.25
+            import math
+            t = (math.sin(self._pulse_ph) + 1.0) * 0.5
+            c = self.core
+            if c.running and c.ready:
+                self.st_lbl.config(fg=_hex_lerp("#059669", "#00ff87", t))
+            elif c.running:
+                self.st_lbl.config(fg=_hex_lerp("#b45309", "#fbbf24", t))
+        except tk.TclError: pass
+        self.r.after(70, self._pulse_loop)
+
     def _pump(self):
         try:
             for _ in range(300):
@@ -1153,7 +1204,10 @@ class BedrockForge:
         self.nav_btns, self.pages = {}, {}
         for i, (k, ic, nm) in enumerate(zip(("con","dash","dsc","acc","bak","add","wld","cfg"), ["▸","◈","◉","◈","▣","❖","◎","⚙"], names)):
             b = tk.Label(self.side, text=f"  {ic}   {nm}", anchor="w", padx=14, pady=8, bg=SIDE, fg="#cbd5e1", font=("Sans", 9, "bold"), cursor="hand2")
-            b.pack(fill=tk.X); b.bind("<Button-1>", lambda e, key=k, y=74+i*34: self.show_page(key, y)); self.nav_btns[k] = b
+            b.pack(fill=tk.X); b.bind("<Button-1>", lambda e, key=k, y=74+i*34: self.show_page(key, y))
+            b.bind("<Enter>", lambda e, w=b, key=k: w.config(bg=CARD) if getattr(self, "cur_page", "") != key else None)
+            b.bind("<Leave>", lambda e, w=b, key=k: w.config(bg=SIDE) if getattr(self, "cur_page", "") != key else None)
+            self.nav_btns[k] = b
         main = tk.Frame(self.r, bg=BG); main.pack(side=tk.LEFT, fill=tk.BOTH, expand=True)
         top = tk.Frame(main, bg=CARD, height=54, padx=14); top.pack(fill=tk.X); top.pack_propagate(False)
         self.st_lbl = tk.Label(top, text="● OFFLINE", fg="#f43f5e", bg=CARD, font=("Sans", 9, "bold")); self.st_lbl.pack(side=tk.LEFT)
@@ -1291,13 +1345,21 @@ class BedrockForge:
 
     # -- navigation
     def show_page(self, key, ty):
+        self.cur_page = key
         BG, SIDE, CARD, ACC, BRD = self.C
         for pg in self.pages.values(): pg.pack_forget()
         for k, b in self.nav_btns.items(): b.config(bg=CARD if k == key else SIDE, fg=ACC if k == key else "#cbd5e1")
         if key == "cfg":
             for k, v in self.cfg_vars.items(): v.set(self.getp(k))
         if key == "bak": self.ref_bak()
-        self.pages[key].pack(fill=tk.BOTH, expand=True); self._slide_nav(ty)
+        pg = self.pages[key]; pg.pack(fill=tk.BOTH, expand=True, pady=(16, 0))
+        self._slide_page(pg, 16); self._slide_nav(ty)
+    def _slide_page(self, pg, pad):
+        try:
+            if pad <= 1: pg.pack_configure(pady=(0, 0)); return
+            nxt = int(pad * 0.55); pg.pack_configure(pady=(nxt, 0))
+            self.r.after(16, lambda: self._slide_page(pg, nxt))
+        except tk.TclError: pass
     def _slide_nav(self, ty):
         try:
             cy = self.nav_ind.winfo_y()
