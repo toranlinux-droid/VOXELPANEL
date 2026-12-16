@@ -2,7 +2,8 @@
 import os, sys, json, time, shutil, zipfile, base64, urllib.request, subprocess, threading
 import tkinter as tk
 from tkinter import messagebox, simpledialog
-from PIL import Image, ImageDraw, ImageTk
+import io
+from PIL import Image, ImageDraw
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DIR = ROOT_DIR
@@ -15,7 +16,7 @@ def make_rr(w, h, r, fill, bg, outline=None, ow=0):
     im = Image.new("RGBA", (w*S, h*S), bg)
     d = ImageDraw.Draw(im)
     d.rounded_rectangle([ow*S//2, ow*S//2, w*S - ow*S//2 - 1, h*S - ow*S//2 - 1], radius=r*S, fill=fill, outline=outline, width=ow*S)
-    photo = ImageTk.PhotoImage(im.resize((w, h), Image.LANCZOS))
+    buf = io.BytesIO(); im.resize((w, h), Image.LANCZOS).save(buf, format="PNG"); photo = tk.PhotoImage(data=buf.getvalue())
     _IMG_CACHE[key] = photo
     return photo
 
