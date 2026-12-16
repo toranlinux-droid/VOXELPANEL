@@ -17,10 +17,32 @@ THEMES = {
     "Crimson Nether": ("#090405", "#14080a", "#1c0c10", "#f43f5e", "#381820"),
     "Gold Bastion": ("#080704", "#120f08", "#1a160c", "#f59e0b", "#362d18"),
 }
-LANGS = {"EN": ("Console","Sliders","Discord","Access","Backups","Add-Ons","World","Config"),
-         "ES": ("Consola","Controles","Discord","Acceso","Copias","Mods","Mundo","Ajustes"),
-         "FR": ("Console","Réglages","Discord","Accès","Sauvegardes","Mods","Monde","Config"),
-         "DE": ("Konsole","Regler","Discord","Zugang","Backups","Mods","Welt","Config")}
+LANGS = {
+    "EN": ("Console","Sliders","Discord","Access","Backups","Add-Ons","World","Config"),
+    "ES": ("Consola","Controles","Discord","Acceso","Copias","Mods","Mundo","Ajustes"),
+    "FR": ("Console","Réglages","Discord","Accès","Sauvegardes","Mods","Monde","Config"),
+    "DE": ("Konsole","Regler","Discord","Zugang","Backups","Mods","Welt","Config"),
+    "PT": ("Console","Controles","Discord","Acesso","Backups","Mods","Mundo","Config"),
+    "IT": ("Console","Controlli","Discord","Accesso","Backup","Mod","Mondo","Config"),
+    "NL": ("Console","Regelaars","Discord","Toegang","Back-ups","Mods","Wereld","Config"),
+    "PL": ("Konsola","Suwaki","Discord","Dostęp","Kopie","Mody","Świat","Opcje"),
+    "SV": ("Konsol","Reglage","Discord","Åtkomst","Backuper","Moddar","Värld","Konfig"),
+    "NO": ("Konsoll","Brytere","Discord","Tilgang","Backups","Mods","Verden","Konfig"),
+    "DA": ("Konsol","Kontrol","Discord","Adgang","Backups","Mods","Verden","Konfig"),
+    "FI": ("Konsoli","Säätimet","Discord","Pääsy","Varmuusk.","Modit","Maailma","Asetukset"),
+    "TR": ("Konsol","Ayarlar","Discord","Erişim","Yedekler","Modlar","Dünya","Yapıland."),
+    "RU": ("Консоль","Слайдеры","Discord","Доступ","Бэкапы","Моды","Мир","Конфиг"),
+    "UK": ("Консоль","Слайдери","Discord","Доступ","Бекапи","Моди","Світ","Конфіг"),
+    "JA": ("コンソール","設定バー","Discord","アクセス","バックアップ","アドオン","ワールド","構成"),
+    "KO": ("콘솔","슬라이더","Discord","접근제어","백업","애드온","월드","설정"),
+    "ZH": ("控制台","滑块设置","Discord","权限雷达","备份","模组中心","世界","配置"),
+    "HI": ("कंसोल","स्लाइडर","Discord","एक्सेस","बैकअप","मॉड्स","वर्ल्ड","कॉन्फ़िग"),
+    "AR": ("الطرفية","التحكم","ديسكورد","الوصول","النسخ","الإضافات","العالم","الإعدادات"),
+    "VI": ("Bảng lệnh","Thanh trượt","Discord","Truy cập","Sao lưu","Mod","Thế giới","Cấu hình"),
+    "ID": ("Konsol","Kontrol","Discord","Akses","Cadangan","Mod","Dunia","Konfig"),
+    "CS": ("Konzole","Posuvníky","Discord","Přístup","Zálohy","Módy","Svět","Konfig"),
+    "RO": ("Consolă","Glisoare","Discord","Acces","Backup","Moduri","Lume","Config"),
+}
 
 def make_rr(w, h, r, fill, bg, outline=None, ow=0):
     k = (w, h, r, fill, bg, outline, ow)
@@ -113,7 +135,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v27.4"); r.geometry("1140x685")
+        r.title("BedrockForge v27.6"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -127,7 +149,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v27.4 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v27.6 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -144,7 +166,7 @@ class BedrockForgeV27:
         self.srv_var = tk.StringVar(value="default")
         PillSelect(top, self.srv_var, ["default"]+sorted(os.listdir(SERVERS_DIR)), self.switch_srv, w=104, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=6)
         PillSelect(top, self.theme_v, list(THEMES.keys()), lambda _: self.save_ui_pref(), w=136, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
-        PillSelect(top, self.lang_v, list(LANGS.keys()), lambda _: self.save_ui_pref(), w=58, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
+        PillSelect(top, self.lang_v, list(LANGS.keys()), lambda _: self.save_ui_pref(), w=68, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
         self.stat_pill = tk.Label(top, text="0 Online", fg="#94a3b8", bg=BG, padx=9, pady=4, font=("Monospace", 8, "bold")); self.stat_pill.pack(side=tk.LEFT, padx=6)
         PillButton(top, text="Stop", command=lambda: self.send("stop"), bg="#e11d48", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text="Start", command=self.start_srv, bg="#16a34a", w=72, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
@@ -304,7 +326,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v27.4 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v27.6 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
