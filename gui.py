@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "31.0"
+VERSION = "32.0"
 HEADLESS = "--headless" in sys.argv
 
 HAVE_TK = False
@@ -265,22 +265,41 @@ def pong_motd(data):
     except Exception:
         return ""
 
-def lan_announce(port):
-    """Re-broadcast the server's own (correct) pong on the local network. Returns (ok, message)."""
-    ip = local_ip()
-    if behind_chromeos_nat(ip):
-        return False, "ChromeOS Linux sits behind NAT, so LAN broadcasts can't reach your Xbox. Use Xbox Friends Broadcast instead."
+def all_bcast_targets(xbox_ip=""):
+    targets = {"255.255.255.255", "224.0.0.1"}
+    try:
+        out = subprocess.getoutput("ip -o -4 addr show")
+        for m in re.finditer(r"inet\s+(\d+\.\d+\.\d+\.\d+)/\d+(?:\s+brd\s+(\d+\.\d+\.\d+\.\d+))?", out):
+            ip, brd = m.group(1), m.group(2)
+            if not ip.startswith("127."):
+                targets.add(brd or (ip.rsplit(".", 1)[0] + ".255"))
+    except Exception: pass
+    for tip in (xbox_ip or "").replace(",", " ").split():
+        if re.match(r"^\d+\.\d+\.\d+\.\d+$", tip):
+            targets.add(tip)
+            targets.add(tip.rsplit(".", 1)[0] + ".255")
+    return sorted(targets)
+
+def lan_announce(port, xbox_ip=""):
+    """Multi-subnet broadcast + direct unicast RakNet LAN discovery to Xbox IP."""
+    set_prop(HOME_DIR, "enable-lan-visibility", "true")
     pong = raknet_pong(port)
     if not pong:
-        return False, "server did not answer a local ping"
+        return False, "waiting for server pong on localhost"
+    targets = all_bcast_targets(xbox_ip)
     s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    sent = 0
     try:
         s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
-        for target in ("255.255.255.255", ip.rsplit(".", 1)[0] + ".255"):
-            s.sendto(pong, (target, 19132))
-        return True, "broadcasting"
-    except OSError as e:
-        return False, str(e)
+        for t in targets:
+            try:
+                s.sendto(pong, (t, 19132))
+                sent += 1
+            except OSError: pass
+        ip = local_ip()
+        if behind_chromeos_nat(ip) and not xbox_ip.strip():
+            return True, f"relaying to {sent} targets (tip: enter Xbox IP on Access tab for direct LAN)"
+        return True, f"active on {sent} LAN targets ({', '.join(targets[:3])})"
     finally:
         s.close()
 
@@ -998,6 +1017,7 @@ class BedrockForge:
                    "admins": pc.get("dc_admins", ""), "on": pc.get("dc_on", False)}
         self.dc_vars = {k: tk.StringVar(value=self.dc[k]) for k in ("hook", "tok", "chan", "admins")}
         self.lan_ip_v = tk.StringVar(value=pc.get("lan_ip", ""))
+        self.xbox_ip_v = tk.StringVar(value=pc.get("xbox_ip", ""))
         self.discord = DiscordBridge(lambda: self.dc, lambda: self.core, lambda m: self.q.put(("log", m)))
         self.xbox = XboxBroadcast(lambda m: self.q.put(("log", m)))
         r.title(f"BedrockForge v{VERSION}"); r.geometry("1140x685")
@@ -1124,7 +1144,13 @@ class BedrockForge:
         tk.Label(p, text=self.tr("XBOX & LAN DIRECT CONNECT"), fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(14, 6))
         tk.Label(p, text="Best option: 'Xbox Friends Broadcast' (switch on the Sliders page) - your server shows up in the Xbox Friends tab.\n"
                  "1. ChromeOS Settings -> Linux -> Port forwarding -> add UDP 19132   2. Enter your Chromebook's Wi-Fi IP below.", fg="#cbd5e1", bg=CARD, justify="left", font=("Monospace", 9)).pack(anchor="w", pady=(0, 6))
-        RoundedEntry(p, textvariable=self.lan_ip_v, w=300, h=32, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w", pady=4)
+        ip_row = tk.Frame(p, bg=CARD); ip_row.pack(anchor="w", pady=4)
+        f1 = tk.Frame(ip_row, bg=CARD); f1.pack(side=tk.LEFT, padx=(0, 10))
+        tk.Label(f1, text="Chromebook Wi-Fi IP:", fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w")
+        RoundedEntry(f1, textvariable=self.lan_ip_v, w=230, h=32, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
+        f2 = tk.Frame(ip_row, bg=CARD); f2.pack(side=tk.LEFT)
+        tk.Label(f2, text="Xbox Local IP (Direct LAN Unicast):", fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w")
+        RoundedEntry(f2, textvariable=self.xbox_ip_v, w=230, h=32, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
         brow = tk.Frame(p, bg=CARD); brow.pack(anchor="w", pady=4)
         for t, fn, col, w in ((self.tr("Copy LAN IP"), self.copy_lan, "#0d9488", 140), (self.tr("Copy DNS"), lambda: self.copy_txt("104.238.130.180"), "#4f46e5", 130),
                               (self.tr("Check UDP 19132"), self.check_udp, "#1e293b", 160), ("Get Xbox Broadcast", self.get_xbox, "#0284c7", 170)):
@@ -1254,7 +1280,8 @@ class BedrockForge:
         self.copy_txt(ip)
     def check_udp(self):
         pong = raknet_pong(int(self.getp("server-port") or 19132))
-        self.log(f"[Port] server answered: {pong_motd(pong)}" if pong else "[Port] no answer - is the server running (and not still starting)?")
+        update_pcfg(lan_ip=self.lan_ip_v.get().strip(), xbox_ip=self.xbox_ip_v.get().strip())
+        self.log(f"[LAN Test] Pong OK: {pong_motd(pong)} -> targets: {all_bcast_targets(self.xbox_ip_v.get())}" if pong else "[Port] no answer - start the server first!")
     def get_xbox(self):
         self.log("[Xbox] downloading MCXboxBroadcast...")
         self.in_thread(lambda: self.q.put(("log", "[Xbox] " + self.xbox.download()[1])))
@@ -1262,7 +1289,7 @@ class BedrockForge:
         if self.lan_on and self.core.running and self.core.ready:
             port = int(self.getp("server-port") or 19132)
             def go():
-                ok, msg = lan_announce(port)
+                ok, msg = lan_announce(port, self.xbox_ip_v.get().strip())
                 if (ok, msg) != self.lan_state: self.lan_state = (ok, msg); self.q.put(("log", f"[LAN] {msg}"))
             self.in_thread(go)
         self.r.after(3000, self._lan_loop)
