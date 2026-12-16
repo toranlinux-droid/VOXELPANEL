@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="140" alt="BedrockForge Logo"></p>
+
 # BedrockForge (v22.1)
 
 Cross-platform desktop, headless, and Docker control panel for Minecraft Bedrock Dedicated Servers—built for ChromeOS, Arch Linux, Debian/Ubuntu, Fedora, and Windows.
