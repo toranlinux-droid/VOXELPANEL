@@ -71,6 +71,17 @@ UI_STR = {
     "RO": ("Start","Stop","Online","Zi","Senin","Salvează","Jucători","AUTOMATIZARE ȘI PERFORMANȚĂ","DISCORD WEBHOOK ȘI TERMINAL !CMD","ACCES JUCĂTORI ȘI RADAR","BACKUP-URI LUME","+ Creează Backup","SEED LUME ȘI MOD DE JOC","PROPRIETĂȚI SERVER","Salvează Tot"),
 }
 
+AUTO_TR = {
+    "ES": {"Server Name":"Nombre del Servidor","IPv4 Port":"Puerto IPv4","IPv6 Port":"Puerto IPv6","Tick Distance (4-12)":"Distancia Tick (4-12)","Server Threads":"Hilos del Servidor","Compression Bytes":"Bytes Compresión","Join Role:":"Rol Inicial:","Movement:":"Movimiento:","Chat:":"Chat:","Force Gamemode":"Forzar Modo de Juego","Player vs Player (PvP)":"Jugador contra Jugador (PvP)","Spawn Hostile Mobs":"Generar Mobs Hostiles","Spawn Passive Animals":"Generar Animales","Spawn Villagers / NPCs":"Generar Aldeanos / NPCs","Enable Command Blocks":"Bloques de Comandos","Enable Content Logs":"Registros de Contenido","Require Texture Packs":"Requerir Texturas"},
+    "FR": {"Server Name":"Nom du Serveur","IPv4 Port":"Port IPv4","IPv6 Port":"Port IPv6","Tick Distance (4-12)":"Distance Tick (4-12)","Server Threads":"Threads Serveur","Compression Bytes":"Octets Compression","Join Role:":"Rôle:","Movement:":"Mouvement:","Chat:":"Chat:","Force Gamemode":"Forcer Mode de Jeu","Player vs Player (PvP)":"Joueur contre Joueur (PvP)","Spawn Hostile Mobs":"Monstres Hostiles","Spawn Passive Animals":"Animaux Passifs","Spawn Villagers / NPCs":"Villageois / PNJ","Enable Command Blocks":"Blocs de Commande","Enable Content Logs":"Logs de Contenu","Require Texture Packs":"Packs de Textures Requis"},
+    "DE": {"Server Name":"Servername","IPv4 Port":"IPv4-Port","IPv6 Port":"IPv6-Port","Tick Distance (4-12)":"Tick-Distanz (4-12)","Server Threads":"Server-Threads","Compression Bytes":"Komprimierung Bytes","Join Role:":"Startrolle:","Movement:":"Bewegung:","Chat:":"Chat:","Force Gamemode":"Spielmodus erzwingen","Player vs Player (PvP)":"Spieler gegen Spieler (PvP)","Spawn Hostile Mobs":"Monster spawnen","Spawn Passive Animals":"Tiere spawnen","Spawn Villagers / NPCs":"Dorfbewohner / NPCs","Enable Command Blocks":"Befehlsblöcke aktivieren","Enable Content Logs":"Inhaltsprotokolle","Require Texture Packs":"Texturpakete erfordern"},
+    "PT": {"Server Name":"Nome do Servidor","IPv4 Port":"Porta IPv4","IPv6 Port":"Porta IPv6","Tick Distance (4-12)":"Distância Tick (4-12)","Server Threads":"Threads Servidor","Compression Bytes":"Bytes Compressão","Join Role:":"Cargo:","Movement:":"Movimento:","Chat:":"Chat:","Force Gamemode":"Forçar Modo de Jogo","Player vs Player (PvP)":"Jogador vs Jogador (PvP)","Spawn Hostile Mobs":"Gerar Monstros","Spawn Passive Animals":"Gerar Animais","Spawn Villagers / NPCs":"Gerar Aldeões / NPCs","Enable Command Blocks":"Blocos de Comando","Enable Content Logs":"Logs de Conteúdo","Require Texture Packs":"Exigir Texturas"},
+    "RU": {"Server Name":"Имя сервера","IPv4 Port":"Порт IPv4","IPv6 Port":"Порт IPv6","Tick Distance (4-12)":"Дистанция тиков (4-12)","Server Threads":"Потоки сервера","Compression Bytes":"Сжатие (байт)","Join Role:":"Роль:","Movement:":"Движение:","Chat:":"Чат:","Force Gamemode":"Принуд. режим игры","Player vs Player (PvP)":"Игрок против игрока (PvP)","Spawn Hostile Mobs":"Спавн враждебных мобов","Spawn Passive Animals":"Спавн животных","Spawn Villagers / NPCs":"Спавн жителей / NPC","Enable Command Blocks":"Командные блоки","Enable Content Logs":"Логи контента","Require Texture Packs":"Требовать текстуры"},
+    "JA": {"Server Name":"サーバー名","IPv4 Port":"IPv4 ポート","IPv6 Port":"IPv6 ポート","Tick Distance (4-12)":"ティック距離 (4-12)","Server Threads":"スレッド数","Compression Bytes":"圧縮バイト数","Join Role:":"初期権限:","Movement:":"移動同期:","Chat:":"チャット:","Force Gamemode":"ゲームモード強制","Player vs Player (PvP)":"対人戦 (PvP)","Spawn Hostile Mobs":"敵モブのスポーン","Spawn Passive Animals":"動物のスポーン","Spawn Villagers / NPCs":"村人 / NPC のスポーン","Enable Command Blocks":"コマンドブロック有効","Enable Content Logs":"コンテンツログ有効","Require Texture Packs":"テクスチャパック必須"},
+    "KO": {"Server Name":"서버 이름","IPv4 Port":"IPv4 포트","IPv6 Port":"IPv6 포트","Tick Distance (4-12)":"틱 거리 (4-12)","Server Threads":"서버 스레드","Compression Bytes":"압축 바이트","Join Role:":"기본 권한:","Movement:":"이동 동기화:","Chat:":"채팅:","Force Gamemode":"게임모드 강제","Player vs Player (PvP)":"플레이어 간 전투 (PvP)","Spawn Hostile Mobs":"적대적 몹 생성","Spawn Passive Animals":"동물 생성","Spawn Villagers / NPCs":"주민 / NPC 생성","Enable Command Blocks":"명령 블록 활성화","Enable Content Logs":"콘텐츠 로그 활성화","Require Texture Packs":"리소스 팩 필수"},
+    "ZH": {"Server Name":"服务器名称","IPv4 Port":"IPv4 端口","IPv6 Port":"IPv6 端口","Tick Distance (4-12)":"模拟距离 (4-12)","Server Threads":"服务器线程","Compression Bytes":"压缩阈值 (字节)","Join Role:":"默认权限:","Movement:":"移动验证:","Chat:":"聊天限制:","Force Gamemode":"强制默认模式","Player vs Player (PvP)":"玩家对战 (PvP)","Spawn Hostile Mobs":"生成敌对生物","Spawn Passive Animals":"生成动物","Spawn Villagers / NPCs":"生成村民 / NPC","Enable Command Blocks":"启用命令方块","Enable Content Logs":"启用内容日志","Require Texture Packs":"强制材质包"}
+}
+
 def make_rr(w, h, r, fill, bg, outline=None, ow=0):
     k = (w, h, r, fill, bg, outline, ow)
     if k in _CACHE: return _CACHE[k]
@@ -162,7 +173,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v28.0"); r.geometry("1140x685")
+        r.title("BedrockForge v28.1"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -176,7 +187,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v28.0 PRO CONFIG SUITE", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v28.1 PRO CONFIG SUITE", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -260,7 +271,7 @@ class BedrockForgeV27:
         for df in ("peaceful", "easy", "normal", "hard"):
             PillButton(dfrow, text=df.title(), command=lambda d=df: [self.set_prop("difficulty", d), self.send(f"difficulty {d}")], bg="#334155", w=110, h=32, parent_bg=CARD).pack(side=tk.LEFT, padx=4)
 
-        # 8. Config (Pro Settings Suite — v28.0)
+        # 8. Config (Pro Settings Suite — v28.1)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["cfg"] = w
         hdr = tk.Frame(p, bg=CARD); hdr.pack(fill=tk.X, pady=(0, 8))
         tk.Label(hdr, text=U[13], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(side=tk.LEFT)
@@ -272,7 +283,7 @@ class BedrockForgeV27:
                   ("tick-distance","Tick Distance (4-12)"),("max-threads","Server Threads"),("compression-threshold","Compression Bytes")]
         for i, (k, lbl) in enumerate(fields):
             f = tk.Frame(g, bg=CARD); f.grid(row=i//3, column=i%3, padx=6, pady=4, sticky="w")
-            tk.Label(f, text=lbl, fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w", pady=(0, 2))
+            tk.Label(f, text=self.tr(lbl), fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w", pady=(0, 2))
             v = tk.StringVar(value=self.get_prop(k)); self.cfg_vars[k] = v
             RoundedEntry(f, textvariable=v, w=265, h=32, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
 
@@ -282,7 +293,7 @@ class BedrockForgeV27:
             ("server-authoritative-movement", "Movement:", ["server-auth","server-auth-with-rewind","client-auth"], 165),
             ("chat-restriction", "Chat:", ["None","Dropped","Disabled"], 102)
         ]):
-            tk.Label(dd_row, text=lbl, fg="#cbd5e1", bg=CARD, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0 if idx==0 else 10, 4))
+            tk.Label(dd_row, text=self.tr(lbl), fg="#cbd5e1", bg=CARD, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(0 if idx==0 else 10, 4))
             pv = tk.StringVar(value=self.get_prop(k) or opts[0])
             PillSelect(dd_row, pv, opts, lambda val, key=k: self.set_prop(key, val), w=wd, h=28, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT)
 
@@ -293,9 +304,10 @@ class BedrockForgeV27:
                    ("content-log-file-enabled","Enable Content Logs"),("texturepack-required","Require Texture Packs")]
         for i, (k, lbl) in enumerate(toggles):
             cell = tk.Frame(sg, bg=CARD, width=410, height=34); cell.grid(row=i//2, column=i%2, padx=8, pady=4, sticky="w"); cell.pack_propagate(False)
-            tk.Label(cell, text=lbl, fg="#e2e8f0", bg=CARD, font=("Sans", 9)).pack(side=tk.LEFT)
+            tk.Label(cell, text=self.tr(lbl), fg="#e2e8f0", bg=CARD, font=("Sans", 9)).pack(side=tk.LEFT)
             SlideSwitch(cell, initial=(self.get_prop(k).lower()=="true"), command=lambda v, key=k: self.set_prop(key, str(v).lower()), on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
         self.show_page("con", 74)
+    def tr(self, s): return AUTO_TR.get(self.lang_v.get(), {}).get(s, s)
     def save_ui_pref(self):
         pc = load_pcfg(); pc["theme"] = self.theme_v.get(); pc["lang"] = self.lang_v.get(); save_pcfg(pc); self._build_ui()
     def save_all_cfg(self):
@@ -369,7 +381,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v28.0 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v28.1 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
