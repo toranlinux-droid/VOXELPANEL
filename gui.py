@@ -312,6 +312,13 @@ class UltimatePanel:
         PillButton(bb, text="⏪ Restore Selected", command=self.restore_bak, bg="#d97706").pack(side=tk.LEFT, padx=(0, 8))
         PillButton(bb, text="🗑️ Delete", command=self.del_bak, bg="#ff2a6d").pack(side=tk.RIGHT)
 
+        pc_dc = load_pcfg()
+        self.dc_hook = tk.StringVar(value=os.environ.get("BEDROCKFORGE_DISCORD_WEBHOOK", pc_dc.get("dc_hook", "")))
+        self.dc_tok = tk.StringVar(value=pc_dc.get("dc_tok", ""))
+        self.dc_chan = tk.StringVar(value=pc_dc.get("dc_chan", ""))
+        self.dc_admins = tk.StringVar(value=pc_dc.get("dc_admins", ""))
+        self.dc_on = pc_dc.get("dc_on", False)
+        self.dc_last_id = None
         self.f_acc = tk.Frame(self.left, bg="#050507")
         ac = tk.Frame(self.f_acc, bg="#0d0f14", padx=16, pady=14); ac.pack(fill=tk.BOTH, expand=True)
         tk.Label(ac, text="🛡️ ALLOWLIST & PERMISSIONS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 10, "bold")).pack(anchor="w", pady=(0, 8))
