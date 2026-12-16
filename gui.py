@@ -214,7 +214,12 @@ class UltimatePanel:
             st.configure(f"{n}.Horizontal.TProgressbar", troughcolor="#161922", background=c)
 
         top = tk.Frame(r, bg="#0d0f14", padx=18, pady=10); top.pack(fill=tk.X)
-        self.logo_lbl = tk.Label(top, text="⬡ BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")); self.logo_lbl.pack(side=tk.LEFT)
+        icon_path = os.path.join(ROOT_DIR, "icon.png")
+        if os.path.exists(icon_path):
+            self.logo_img = tk.PhotoImage(file=icon_path).subsample(2, 2)
+            r.iconphoto(True, tk.PhotoImage(file=icon_path))
+            tk.Label(top, image=self.logo_img, bg="#0d0f14").pack(side=tk.LEFT, padx=(0, 8))
+        self.logo_lbl = tk.Label(top, text="BEDROCKFORGE", fg="#00f5d4", bg="#0d0f14", font=("Sans", 13, "bold")); self.logo_lbl.pack(side=tk.LEFT)
         self.ver_lbl = tk.Label(top, text="v19.2", fg="#94a3b8", bg="#161922", padx=7, pady=3, font=("Monospace", 8, "bold"))
         self.ver_lbl.pack(side=tk.LEFT, padx=(6, 0))
         PillButton(top, text="🧩 Add Mods", command=self.open_mod_hub, bg="#9333ea", padx=10, pady=4, font=("Sans", 8, "bold")).pack(side=tk.LEFT, padx=(8, 0))
