@@ -45,6 +45,21 @@ class RoundedEntry(tk.Canvas):
         self.ent = tk.Entry(self, textvariable=textvariable, show=show, bg=bg, fg=fg, insertbackground="white", font=("Monospace", 10), bd=0, highlightthickness=0)
         self.create_window(12, h//2, anchor="w", window=self.ent, width=w-24)
 
+class PillSelect(tk.Canvas):
+    def __init__(self, master, var, values, cmd=None, w=118, h=30, bg="#161922", fg="#e2e8f0", parent_bg="#0d0f14", border="#1e2433"):
+        super().__init__(master, width=w, height=h, bg=parent_bg, highlightthickness=0, bd=0, cursor="hand2")
+        self.var, self.vals, self.cmd, self.w, self.h, self.bg, self.fg, self.pbg, self.brd = var, values, cmd, w, h, bg, fg, parent_bg, border
+        self.bind("<Button-1>", self._pop); self._draw()
+    def _draw(self):
+        self.delete("all"); self.img = make_rr(self.w, self.h, self.h//2, self.bg, self.pbg, self.brd, 1)
+        self.create_image(0, 0, anchor="nw", image=self.img)
+        self.create_text(12, self.h//2, anchor="w", text=self.var.get(), fill=self.fg, font=("Sans", 8, "bold"))
+        self.create_text(self.w-12, self.h//2, anchor="e", text="▾", fill="#94a3b8", font=("Sans", 8, "bold"))
+    def _pop(self, _):
+        m = tk.Menu(self, tearoff=0, bg="#0d0f14", fg="#e2e8f0", activebackground="#00f5d4", activeforeground="#050507", bd=0)
+        for v in self.vals: m.add_command(label=v, command=lambda val=v: [self.var.set(val), self._draw(), self.cmd and self.cmd(val)])
+        m.tk_popup(self.winfo_rootx(), self.winfo_rooty() + self.h + 4)
+
 class PillButton(tk.Canvas):
     def __init__(self, master, text="", command=None, bg="#1e293b", fg="#ffffff", w=120, h=30, parent_bg="#0d0f14"):
         super().__init__(master, width=w, height=h, bg=parent_bg, highlightthickness=0, bd=0, cursor="hand2")
@@ -98,7 +113,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v27.0"); r.geometry("1140x685")
+        r.title("BedrockForge v27.1"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -112,7 +127,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v27.0 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v27.1 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -127,9 +142,9 @@ class BedrockForgeV27:
         top = tk.Frame(main, bg=CARD, height=54, padx=14); top.pack(fill=tk.X); top.pack_propagate(False)
         self.st_lbl = tk.Label(top, text="● OFFLINE", fg="#f43f5e", bg=CARD, font=("Sans", 9, "bold")); self.st_lbl.pack(side=tk.LEFT)
         self.srv_var = tk.StringVar(value="default")
-        cb = ttk.Combobox(top, textvariable=self.srv_var, values=["default"]+sorted(os.listdir(SERVERS_DIR)), width=9, state="readonly"); cb.pack(side=tk.LEFT, padx=6); cb.bind("<<ComboboxSelected>>", self.switch_srv)
-        tcb = ttk.Combobox(top, textvariable=self.theme_v, values=list(THEMES.keys()), width=13, state="readonly"); tcb.pack(side=tk.LEFT, padx=4); tcb.bind("<<ComboboxSelected>>", lambda e: self.save_ui_pref())
-        lcb = ttk.Combobox(top, textvariable=self.lang_v, values=list(LANGS.keys()), width=4, state="readonly"); lcb.pack(side=tk.LEFT, padx=4); lcb.bind("<<ComboboxSelected>>", lambda e: self.save_ui_pref())
+        PillSelect(top, self.srv_var, ["default"]+sorted(os.listdir(SERVERS_DIR)), self.switch_srv, w=104, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=6)
+        PillSelect(top, self.theme_v, list(THEMES.keys()), lambda _: self.save_ui_pref(), w=136, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
+        PillSelect(top, self.lang_v, list(LANGS.keys()), lambda _: self.save_ui_pref(), w=58, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.LEFT, padx=4)
         self.stat_pill = tk.Label(top, text="0 Online", fg="#94a3b8", bg=BG, padx=9, pady=4, font=("Monospace", 8, "bold")); self.stat_pill.pack(side=tk.LEFT, padx=6)
         PillButton(top, text="Stop", command=lambda: self.send("stop"), bg="#e11d48", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text="Start", command=self.start_srv, bg="#16a34a", w=72, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
@@ -252,7 +267,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v27.0 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v27.1 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
