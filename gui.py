@@ -312,6 +312,26 @@ class UltimatePanel:
         PillButton(bb, text="⏪ Restore Selected", command=self.restore_bak, bg="#d97706").pack(side=tk.LEFT, padx=(0, 8))
         PillButton(bb, text="🗑️ Delete", command=self.del_bak, bg="#ff2a6d").pack(side=tk.RIGHT)
 
+        self.f_acc = tk.Frame(self.main, bg="#050507")
+        ac = tk.Frame(self.f_acc, bg="#0d0f14", padx=16, pady=14); ac.pack(fill=tk.BOTH, expand=True)
+        tk.Label(ac, text="🛡️ ALLOWLIST & PERMISSIONS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 10, "bold")).pack(anchor="w", pady=(0, 8))
+        PillButton(ac, text="➕ Whitelist Player", command=lambda: [n := simpledialog.askstring("Allowlist", "Gamertag:"), n and self.send(f"allowlist add \"{n}\"")][0], bg="#16a34a", padx=12, pady=6).pack(anchor="w", pady=4)
+        PillButton(ac, text="🔓 Allowlist OFF", command=lambda: self.send("allowlist off"), bg="#334155", padx=12, pady=6).pack(anchor="w", pady=4)
+
+        self.f_rad = tk.Frame(self.main, bg="#050507")
+        rd = tk.Frame(self.f_rad, bg="#0d0f14", padx=16, pady=14); rd.pack(fill=tk.BOTH, expand=True)
+        tk.Label(rd, text="🗺️ PLAYER RADAR & TELEPORTS", fg="#00f5d4", bg="#0d0f14", font=("Sans", 10, "bold")).pack(anchor="w", pady=(0, 8))
+        PillButton(rd, text="🔄 Scan Player Positions", command=lambda: self.send("querytarget @a"), bg="#0284c7", padx=12, pady=6).pack(anchor="w", pady=4)
+        PillButton(rd, text="🏠 TP All to Spawn", command=lambda: self.send("tp @a 0 100 0"), bg="#d97706", padx=12, pady=6).pack(anchor="w", pady=4)
+
+        self.f_dsc = tk.Frame(self.main, bg="#050507")
+        dc = tk.Frame(self.f_dsc, bg="#0d0f14", padx=18, pady=14); dc.pack(fill=tk.BOTH, expand=True)
+        self.b_dc_tog = PillButton(dc, text="🔴 Bridge: OFF", command=self.toggle_dc, bg="#334155", padx=12, pady=6); self.b_dc_tog.pack(anchor="e")
+        for t, v, s in [("Webhook URL:", self.dc_hook, ""), ("Bot Token:", self.dc_tok, "*"), ("Channel ID:", self.dc_chan, ""), ("Admin User IDs (!cmd):", self.dc_admins, "")]:
+            tk.Label(dc, text=t, fg="#cbd5e1", bg="#0d0f14", font=("Sans", 9, "bold")).pack(anchor="w", pady=(6, 2))
+            tk.Entry(dc, textvariable=v, show=s, bg="#030305", fg="#00f5d4", insertbackground="white").pack(fill=tk.X, ipady=5)
+        PillButton(dc, text="💾 Save & Test", command=self.save_dc_cfg, bg="#16a34a", padx=14, pady=7).pack(anchor="w", pady=10)
+
         self.f_cfg = tk.Frame(self.left, bg="#0d0f14", padx=16, pady=14)
         tk.Label(self.f_cfg, text="⚙️ SERVER.PROPERTIES & SECURITY", fg="#00f5d4", bg="#0d0f14", font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 8))
         self.cfg_txt = make_box(self.f_cfg, height=18, font=("Monospace", 10))
