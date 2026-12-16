@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "33.0"
+VERSION = "34.0"
 HEADLESS = "--headless" in sys.argv
 
 HAVE_TK = False
@@ -465,6 +465,32 @@ class ServerCore:
         for k, v in load_pcfg().get("gamerules", {}).items():
             if k in GAMERULES:
                 self.send(f"gamerule {k} {'true' if v else 'false'}")
+
+    def update_engine(self):
+        if self.running:
+            return False, "Stop the server before updating the Bedrock engine"
+        self.backup("pre_update")
+        plat = "serverBedrockWindows" if os.name == "nt" else "serverBedrockLinux"
+        try:
+            req = urllib.request.Request("https://minecraft-services.net", headers={"User-Agent": UA})
+            links = json.loads(urllib.request.urlopen(req, timeout=20).read()).get("result", {}).get("links", [])
+            url = next(x["downloadUrl"] for x in links if x.get("downloadType") == plat)
+            tmp = tempfile.mkdtemp(prefix="bf_upd_")
+            zp = os.path.join(tmp, "bds.zip")
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r, open(zp, "wb") as f:
+                shutil.copyfileobj(r, f)
+            ex = os.path.join(tmp, "ex"); os.makedirs(ex, exist_ok=True)
+            safe_extract(zp, ex)
+            keep = {"server.properties", "allowlist.json", "permissions.json", "panel_config.json", "gui.py", "icon.png", "launch.sh"}
+            for name in os.listdir(ex):
+                if name in keep or name.startswith("worlds") or name == "backups": continue
+                src, dst = os.path.join(ex, name), os.path.join(self.dir, name)
+                if os.path.isdir(src): shutil.copytree(src, dst, dirs_exist_ok=True)
+                else: shutil.copy2(src, dst)
+            shutil.rmtree(tmp, ignore_errors=True)
+            return True, f"Updated engine from {os.path.basename(url)}"
+        except Exception as e:
+            return False, f"Engine update failed: {e}"
 
     # -- backups
     @property
@@ -947,14 +973,14 @@ UI_STR = {
 }
 
 AUTO_TR = {
-    "ES": {"Generate New World":"Generar Mundo Nuevo","World Type:":"Tipo de Mundo:","Weather Cycle":"Ciclo del Clima","Daylight Cycle":"Ciclo Día/Noche","Show Coordinates":"Mostrar Coordenadas","Natural Regen":"Regeneración Natural","Fire Spread":"Propagación Fuego","Mob Griefing":"Daño de Mobs","Keep Inventory":"Mantener Inventario","Check UDP 19132":"Comprobar UDP 19132","Copy DNS":"Copiar DNS","Copy LAN IP":"Copiar IP LAN","XBOX & LAN DIRECT CONNECT":"CONEXIÓN DIRECTA XBOX Y LAN","LAN Broadcast":"Red LAN","Server Name":"Nombre del Servidor","IPv4 Port":"Puerto IPv4","IPv6 Port":"Puerto IPv6","Tick Distance (4-12)":"Distancia Tick (4-12)","Server Threads":"Hilos del Servidor","Compression Bytes":"Bytes Compresión","Join Role:":"Rol Inicial:","Movement:":"Movimiento:","Chat:":"Chat:","Force Gamemode":"Forzar Modo de Juego","Player vs Player (PvP)":"Jugador contra Jugador (PvP)","Spawn Hostile Mobs":"Generar Mobs Hostiles","Spawn Passive Animals":"Generar Animales","Spawn Villagers / NPCs":"Generar Aldeanos / NPCs","Enable Command Blocks":"Bloques de Comandos","Enable Content Logs":"Registros de Contenido","Require Texture Packs":"Requerir Texturas"},
-    "FR": {"Generate New World":"Générer Nouveau Monde","World Type:":"Type de Monde :","Weather Cycle":"Cycle Météo","Daylight Cycle":"Cycle Jour/Nuit","Show Coordinates":"Afficher Coordonnées","Natural Regen":"Régén. Naturelle","Fire Spread":"Propagation Feu","Mob Griefing":"Grief des Mobs","Keep Inventory":"Garder Inventaire","Check UDP 19132":"Vérifier UDP 19132","Copy DNS":"Copier DNS","Copy LAN IP":"Copier IP LAN","XBOX & LAN DIRECT CONNECT":"CONNEXION DIRECTE XBOX & LAN","LAN Broadcast":"Réseau LAN","Server Name":"Nom du Serveur","IPv4 Port":"Port IPv4","IPv6 Port":"Port IPv6","Tick Distance (4-12)":"Distance Tick (4-12)","Server Threads":"Threads Serveur","Compression Bytes":"Octets Compression","Join Role:":"Rôle:","Movement:":"Mouvement:","Chat:":"Chat:","Force Gamemode":"Forcer Mode de Jeu","Player vs Player (PvP)":"Joueur contre Joueur (PvP)","Spawn Hostile Mobs":"Monstres Hostiles","Spawn Passive Animals":"Animaux Passifs","Spawn Villagers / NPCs":"Villageois / PNJ","Enable Command Blocks":"Blocs de Commande","Enable Content Logs":"Logs de Contenu","Require Texture Packs":"Packs de Textures Requis"},
-    "DE": {"Generate New World":"Neue Welt erstellen","World Type:":"Welttyp:","Weather Cycle":"Wetterzyklus","Daylight Cycle":"Tag/Nacht-Zyklus","Show Coordinates":"Koordinaten zeigen","Natural Regen":"Natürliche Regen.","Fire Spread":"Feuerausbreitung","Mob Griefing":"Mob-Griefing","Keep Inventory":"Inventar behalten","Check UDP 19132":"UDP 19132 prüfen","Copy DNS":"DNS kopieren","Copy LAN IP":"LAN-IP kopieren","XBOX & LAN DIRECT CONNECT":"XBOX & LAN DIREKTVERBINDUNG","LAN Broadcast":"LAN-Modus","Server Name":"Servername","IPv4 Port":"IPv4-Port","IPv6 Port":"IPv6-Port","Tick Distance (4-12)":"Tick-Distanz (4-12)","Server Threads":"Server-Threads","Compression Bytes":"Komprimierung Bytes","Join Role:":"Startrolle:","Movement:":"Bewegung:","Chat:":"Chat:","Force Gamemode":"Spielmodus erzwingen","Player vs Player (PvP)":"Spieler gegen Spieler (PvP)","Spawn Hostile Mobs":"Monster spawnen","Spawn Passive Animals":"Tiere spawnen","Spawn Villagers / NPCs":"Dorfbewohner / NPCs","Enable Command Blocks":"Befehlsblöcke aktivieren","Enable Content Logs":"Inhaltsprotokolle","Require Texture Packs":"Texturpakete erfordern"},
-    "PT": {"Generate New World":"Gerar Novo Mundo","World Type:":"Tipo de Mundo:","Weather Cycle":"Ciclo do Clima","Daylight Cycle":"Ciclo Dia/Noite","Show Coordinates":"Mostrar Coordenadas","Natural Regen":"Regen. Natural","Fire Spread":"Propagação de Fogo","Mob Griefing":"Dano de Mobs","Keep Inventory":"Manter Inventário","Check UDP 19132":"Testar UDP 19132","Copy DNS":"Copiar DNS","Copy LAN IP":"Copiar IP LAN","XBOX & LAN DIRECT CONNECT":"CONEXÃO DIRETA XBOX E LAN","LAN Broadcast":"Rede LAN","Server Name":"Nome do Servidor","IPv4 Port":"Porta IPv4","IPv6 Port":"Porta IPv6","Tick Distance (4-12)":"Distância Tick (4-12)","Server Threads":"Threads Servidor","Compression Bytes":"Bytes Compressão","Join Role:":"Cargo:","Movement:":"Movimento:","Chat:":"Chat:","Force Gamemode":"Forçar Modo de Jogo","Player vs Player (PvP)":"Jogador vs Jogador (PvP)","Spawn Hostile Mobs":"Gerar Monstros","Spawn Passive Animals":"Gerar Animais","Spawn Villagers / NPCs":"Gerar Aldeões / NPCs","Enable Command Blocks":"Blocos de Comando","Enable Content Logs":"Logs de Conteúdo","Require Texture Packs":"Exigir Texturas"},
-    "RU": {"Generate New World":"Создать новый мир","World Type:":"Тип мира:","Weather Cycle":"Смена погоды","Daylight Cycle":"Смена дня и ночи","Show Coordinates":"Показ. координаты","Natural Regen":"Естеств. реген.","Fire Spread":"Распростр. огня","Mob Griefing":"Гриф мобов","Keep Inventory":"Сохранять инвентарь","Check UDP 19132":"Проверить UDP 19132","Copy DNS":"Копир. DNS","Copy LAN IP":"Копир. LAN IP","XBOX & LAN DIRECT CONNECT":"ПРЯМОЕ ПОДКЛЮЧЕНИЕ XBOX И LAN","LAN Broadcast":"Лок. сеть","Server Name":"Имя сервера","IPv4 Port":"Порт IPv4","IPv6 Port":"Порт IPv6","Tick Distance (4-12)":"Дистанция тиков (4-12)","Server Threads":"Потоки сервера","Compression Bytes":"Сжатие (байт)","Join Role:":"Роль:","Movement:":"Движение:","Chat:":"Чат:","Force Gamemode":"Принуд. режим игры","Player vs Player (PvP)":"Игрок против игрока (PvP)","Spawn Hostile Mobs":"Спавн враждебных мобов","Spawn Passive Animals":"Спавн животных","Spawn Villagers / NPCs":"Спавн жителей / NPC","Enable Command Blocks":"Командные блоки","Enable Content Logs":"Логи контента","Require Texture Packs":"Требовать текстуры"},
-    "JA": {"Generate New World":"新規ワールド生成","World Type:":"ワールド種類:","Weather Cycle":"天候サイクル","Daylight Cycle":"日照サイクル","Show Coordinates":"座標を表示","Natural Regen":"自然回復","Fire Spread":"延焼","Mob Griefing":"モブのブロック破壊","Keep Inventory":"インベントリ保持","Check UDP 19132":"UDP 19132確認","Copy DNS":"DNSをコピー","Copy LAN IP":"LAN IPをコピー","XBOX & LAN DIRECT CONNECT":"XBOX & LAN ダイレクト接続","LAN Broadcast":"LAN配信","Server Name":"サーバー名","IPv4 Port":"IPv4 ポート","IPv6 Port":"IPv6 ポート","Tick Distance (4-12)":"ティック距離 (4-12)","Server Threads":"スレッド数","Compression Bytes":"圧縮バイト数","Join Role:":"初期権限:","Movement:":"移動同期:","Chat:":"チャット:","Force Gamemode":"ゲームモード強制","Player vs Player (PvP)":"対人戦 (PvP)","Spawn Hostile Mobs":"敵モブのスポーン","Spawn Passive Animals":"動物のスポーン","Spawn Villagers / NPCs":"村人 / NPC のスポーン","Enable Command Blocks":"コマンドブロック有効","Enable Content Logs":"コンテンツログ有効","Require Texture Packs":"テクスチャパック必須"},
-    "KO": {"Generate New World":"새 월드 생성","World Type:":"월드 유형:","Weather Cycle":"날씨 변화","Daylight Cycle":"시간 흐름","Show Coordinates":"좌표 표시","Natural Regen":"자연 재생","Fire Spread":"불 번짐","Mob Griefing":"몹 파괴 허용","Keep Inventory":"인벤토리 유지","Check UDP 19132":"UDP 19132 확인","Copy DNS":"DNS 복사","Copy LAN IP":"LAN IP 복사","XBOX & LAN DIRECT CONNECT":"XBOX 및 LAN 직접 연결","LAN Broadcast":"LAN 방송","Server Name":"서버 이름","IPv4 Port":"IPv4 포트","IPv6 Port":"IPv6 포트","Tick Distance (4-12)":"틱 거리 (4-12)","Server Threads":"서버 스레드","Compression Bytes":"압축 바이트","Join Role:":"기본 권한:","Movement:":"이동 동기화:","Chat:":"채팅:","Force Gamemode":"게임모드 강제","Player vs Player (PvP)":"플레이어 간 전투 (PvP)","Spawn Hostile Mobs":"적대적 몹 생성","Spawn Passive Animals":"동물 생성","Spawn Villagers / NPCs":"주민 / NPC 생성","Enable Command Blocks":"명령 블록 활성화","Enable Content Logs":"콘텐츠 로그 활성화","Require Texture Packs":"리소스 팩 필수"},
-    "ZH": {"Generate New World":"生成全新世界","World Type:":"世界类型:","Weather Cycle":"天气更替","Daylight Cycle":"昼夜更替","Show Coordinates":"显示坐标","Natural Regen":"自然生命恢复","Fire Spread":"火焰蔓延","Mob Griefing":"生物破坏地形","Keep Inventory":"死亡不掉落","Check UDP 19132":"检测 UDP 19132","Copy DNS":"复制 DNS","Copy LAN IP":"复制局域网 IP","XBOX & LAN DIRECT CONNECT":"XBOX 与局域网直连","LAN Broadcast":"局域网广播","Server Name":"服务器名称","IPv4 Port":"IPv4 端口","IPv6 Port":"IPv6 端口","Tick Distance (4-12)":"模拟距离 (4-12)","Server Threads":"服务器线程","Compression Bytes":"压缩阈值 (字节)","Join Role:":"默认权限:","Movement:":"移动验证:","Chat:":"聊天限制:","Force Gamemode":"强制默认模式","Player vs Player (PvP)":"玩家对战 (PvP)","Spawn Hostile Mobs":"生成敌对生物","Spawn Passive Animals":"生成动物","Spawn Villagers / NPCs":"生成村民 / NPC","Enable Command Blocks":"启用命令方块","Enable Content Logs":"启用内容日志","Require Texture Packs":"强制材质包"}
+    "ES": {"Auto-Backup:":"Auto-Backup:","Update Engine":"Actualizar Motor","Generate New World":"Generar Mundo Nuevo","World Type:":"Tipo de Mundo:","Weather Cycle":"Ciclo del Clima","Daylight Cycle":"Ciclo Día/Noche","Show Coordinates":"Mostrar Coordenadas","Natural Regen":"Regeneración Natural","Fire Spread":"Propagación Fuego","Mob Griefing":"Daño de Mobs","Keep Inventory":"Mantener Inventario","Check UDP 19132":"Comprobar UDP 19132","Copy DNS":"Copiar DNS","Copy LAN IP":"Copiar IP LAN","XBOX & LAN DIRECT CONNECT":"CONEXIÓN DIRECTA XBOX Y LAN","LAN Broadcast":"Red LAN","Server Name":"Nombre del Servidor","IPv4 Port":"Puerto IPv4","IPv6 Port":"Puerto IPv6","Tick Distance (4-12)":"Distancia Tick (4-12)","Server Threads":"Hilos del Servidor","Compression Bytes":"Bytes Compresión","Join Role:":"Rol Inicial:","Movement:":"Movimiento:","Chat:":"Chat:","Force Gamemode":"Forzar Modo de Juego","Player vs Player (PvP)":"Jugador contra Jugador (PvP)","Spawn Hostile Mobs":"Generar Mobs Hostiles","Spawn Passive Animals":"Generar Animales","Spawn Villagers / NPCs":"Generar Aldeanos / NPCs","Enable Command Blocks":"Bloques de Comandos","Enable Content Logs":"Registros de Contenido","Require Texture Packs":"Requerir Texturas"},
+    "FR": {"Auto-Backup:":"Sauvegarde auto :","Update Engine":"Mettre à jour","Generate New World":"Générer Nouveau Monde","World Type:":"Type de Monde :","Weather Cycle":"Cycle Météo","Daylight Cycle":"Cycle Jour/Nuit","Show Coordinates":"Afficher Coordonnées","Natural Regen":"Régén. Naturelle","Fire Spread":"Propagation Feu","Mob Griefing":"Grief des Mobs","Keep Inventory":"Garder Inventaire","Check UDP 19132":"Vérifier UDP 19132","Copy DNS":"Copier DNS","Copy LAN IP":"Copier IP LAN","XBOX & LAN DIRECT CONNECT":"CONNEXION DIRECTE XBOX & LAN","LAN Broadcast":"Réseau LAN","Server Name":"Nom du Serveur","IPv4 Port":"Port IPv4","IPv6 Port":"Port IPv6","Tick Distance (4-12)":"Distance Tick (4-12)","Server Threads":"Threads Serveur","Compression Bytes":"Octets Compression","Join Role:":"Rôle:","Movement:":"Mouvement:","Chat:":"Chat:","Force Gamemode":"Forcer Mode de Jeu","Player vs Player (PvP)":"Joueur contre Joueur (PvP)","Spawn Hostile Mobs":"Monstres Hostiles","Spawn Passive Animals":"Animaux Passifs","Spawn Villagers / NPCs":"Villageois / PNJ","Enable Command Blocks":"Blocs de Commande","Enable Content Logs":"Logs de Contenu","Require Texture Packs":"Packs de Textures Requis"},
+    "DE": {"Auto-Backup:":"Auto-Backup:","Update Engine":"Engine-Update","Generate New World":"Neue Welt erstellen","World Type:":"Welttyp:","Weather Cycle":"Wetterzyklus","Daylight Cycle":"Tag/Nacht-Zyklus","Show Coordinates":"Koordinaten zeigen","Natural Regen":"Natürliche Regen.","Fire Spread":"Feuerausbreitung","Mob Griefing":"Mob-Griefing","Keep Inventory":"Inventar behalten","Check UDP 19132":"UDP 19132 prüfen","Copy DNS":"DNS kopieren","Copy LAN IP":"LAN-IP kopieren","XBOX & LAN DIRECT CONNECT":"XBOX & LAN DIREKTVERBINDUNG","LAN Broadcast":"LAN-Modus","Server Name":"Servername","IPv4 Port":"IPv4-Port","IPv6 Port":"IPv6-Port","Tick Distance (4-12)":"Tick-Distanz (4-12)","Server Threads":"Server-Threads","Compression Bytes":"Komprimierung Bytes","Join Role:":"Startrolle:","Movement:":"Bewegung:","Chat:":"Chat:","Force Gamemode":"Spielmodus erzwingen","Player vs Player (PvP)":"Spieler gegen Spieler (PvP)","Spawn Hostile Mobs":"Monster spawnen","Spawn Passive Animals":"Tiere spawnen","Spawn Villagers / NPCs":"Dorfbewohner / NPCs","Enable Command Blocks":"Befehlsblöcke aktivieren","Enable Content Logs":"Inhaltsprotokolle","Require Texture Packs":"Texturpakete erfordern"},
+    "PT": {"Auto-Backup:":"Auto-Backup:","Update Engine":"Atualizar Motor","Generate New World":"Gerar Novo Mundo","World Type:":"Tipo de Mundo:","Weather Cycle":"Ciclo do Clima","Daylight Cycle":"Ciclo Dia/Noite","Show Coordinates":"Mostrar Coordenadas","Natural Regen":"Regen. Natural","Fire Spread":"Propagação de Fogo","Mob Griefing":"Dano de Mobs","Keep Inventory":"Manter Inventário","Check UDP 19132":"Testar UDP 19132","Copy DNS":"Copiar DNS","Copy LAN IP":"Copiar IP LAN","XBOX & LAN DIRECT CONNECT":"CONEXÃO DIRETA XBOX E LAN","LAN Broadcast":"Rede LAN","Server Name":"Nome do Servidor","IPv4 Port":"Porta IPv4","IPv6 Port":"Porta IPv6","Tick Distance (4-12)":"Distância Tick (4-12)","Server Threads":"Threads Servidor","Compression Bytes":"Bytes Compressão","Join Role:":"Cargo:","Movement:":"Movimento:","Chat:":"Chat:","Force Gamemode":"Forçar Modo de Jogo","Player vs Player (PvP)":"Jogador vs Jogador (PvP)","Spawn Hostile Mobs":"Gerar Monstros","Spawn Passive Animals":"Gerar Animais","Spawn Villagers / NPCs":"Gerar Aldeões / NPCs","Enable Command Blocks":"Blocos de Comando","Enable Content Logs":"Logs de Conteúdo","Require Texture Packs":"Exigir Texturas"},
+    "RU": {"Auto-Backup:":"Авто-бэкап:","Update Engine":"Обновить ядро","Generate New World":"Создать новый мир","World Type:":"Тип мира:","Weather Cycle":"Смена погоды","Daylight Cycle":"Смена дня и ночи","Show Coordinates":"Показ. координаты","Natural Regen":"Естеств. реген.","Fire Spread":"Распростр. огня","Mob Griefing":"Гриф мобов","Keep Inventory":"Сохранять инвентарь","Check UDP 19132":"Проверить UDP 19132","Copy DNS":"Копир. DNS","Copy LAN IP":"Копир. LAN IP","XBOX & LAN DIRECT CONNECT":"ПРЯМОЕ ПОДКЛЮЧЕНИЕ XBOX И LAN","LAN Broadcast":"Лок. сеть","Server Name":"Имя сервера","IPv4 Port":"Порт IPv4","IPv6 Port":"Порт IPv6","Tick Distance (4-12)":"Дистанция тиков (4-12)","Server Threads":"Потоки сервера","Compression Bytes":"Сжатие (байт)","Join Role:":"Роль:","Movement:":"Движение:","Chat:":"Чат:","Force Gamemode":"Принуд. режим игры","Player vs Player (PvP)":"Игрок против игрока (PvP)","Spawn Hostile Mobs":"Спавн враждебных мобов","Spawn Passive Animals":"Спавн животных","Spawn Villagers / NPCs":"Спавн жителей / NPC","Enable Command Blocks":"Командные блоки","Enable Content Logs":"Логи контента","Require Texture Packs":"Требовать текстуры"},
+    "JA": {"Auto-Backup:":"自動バックアップ:","Update Engine":"サーバー更新","Generate New World":"新規ワールド生成","World Type:":"ワールド種類:","Weather Cycle":"天候サイクル","Daylight Cycle":"日照サイクル","Show Coordinates":"座標を表示","Natural Regen":"自然回復","Fire Spread":"延焼","Mob Griefing":"モブのブロック破壊","Keep Inventory":"インベントリ保持","Check UDP 19132":"UDP 19132確認","Copy DNS":"DNSをコピー","Copy LAN IP":"LAN IPをコピー","XBOX & LAN DIRECT CONNECT":"XBOX & LAN ダイレクト接続","LAN Broadcast":"LAN配信","Server Name":"サーバー名","IPv4 Port":"IPv4 ポート","IPv6 Port":"IPv6 ポート","Tick Distance (4-12)":"ティック距離 (4-12)","Server Threads":"スレッド数","Compression Bytes":"圧縮バイト数","Join Role:":"初期権限:","Movement:":"移動同期:","Chat:":"チャット:","Force Gamemode":"ゲームモード強制","Player vs Player (PvP)":"対人戦 (PvP)","Spawn Hostile Mobs":"敵モブのスポーン","Spawn Passive Animals":"動物のスポーン","Spawn Villagers / NPCs":"村人 / NPC のスポーン","Enable Command Blocks":"コマンドブロック有効","Enable Content Logs":"コンテンツログ有効","Require Texture Packs":"テクスチャパック必須"},
+    "KO": {"Auto-Backup:":"자동 백업:","Update Engine":"엔진 업데이트","Generate New World":"새 월드 생성","World Type:":"월드 유형:","Weather Cycle":"날씨 변화","Daylight Cycle":"시간 흐름","Show Coordinates":"좌표 표시","Natural Regen":"자연 재생","Fire Spread":"불 번짐","Mob Griefing":"몹 파괴 허용","Keep Inventory":"인벤토리 유지","Check UDP 19132":"UDP 19132 확인","Copy DNS":"DNS 복사","Copy LAN IP":"LAN IP 복사","XBOX & LAN DIRECT CONNECT":"XBOX 및 LAN 직접 연결","LAN Broadcast":"LAN 방송","Server Name":"서버 이름","IPv4 Port":"IPv4 포트","IPv6 Port":"IPv6 포트","Tick Distance (4-12)":"틱 거리 (4-12)","Server Threads":"서버 스레드","Compression Bytes":"압축 바이트","Join Role:":"기본 권한:","Movement:":"이동 동기화:","Chat:":"채팅:","Force Gamemode":"게임모드 강제","Player vs Player (PvP)":"플레이어 간 전투 (PvP)","Spawn Hostile Mobs":"적대적 몹 생성","Spawn Passive Animals":"동물 생성","Spawn Villagers / NPCs":"주민 / NPC 생성","Enable Command Blocks":"명령 블록 활성화","Enable Content Logs":"콘텐츠 로그 활성화","Require Texture Packs":"리소스 팩 필수"},
+    "ZH": {"Auto-Backup:":"自动备份:","Update Engine":"更新服务端","Generate New World":"生成全新世界","World Type:":"世界类型:","Weather Cycle":"天气更替","Daylight Cycle":"昼夜更替","Show Coordinates":"显示坐标","Natural Regen":"自然生命恢复","Fire Spread":"火焰蔓延","Mob Griefing":"生物破坏地形","Keep Inventory":"死亡不掉落","Check UDP 19132":"检测 UDP 19132","Copy DNS":"复制 DNS","Copy LAN IP":"复制局域网 IP","XBOX & LAN DIRECT CONNECT":"XBOX 与局域网直连","LAN Broadcast":"局域网广播","Server Name":"服务器名称","IPv4 Port":"IPv4 端口","IPv6 Port":"IPv6 端口","Tick Distance (4-12)":"模拟距离 (4-12)","Server Threads":"服务器线程","Compression Bytes":"压缩阈值 (字节)","Join Role:":"默认权限:","Movement:":"移动验证:","Chat:":"聊天限制:","Force Gamemode":"强制默认模式","Player vs Player (PvP)":"玩家对战 (PvP)","Spawn Hostile Mobs":"生成敌对生物","Spawn Passive Animals":"生成动物","Spawn Villagers / NPCs":"生成村民 / NPC","Enable Command Blocks":"启用命令方块","Enable Content Logs":"启用内容日志","Require Texture Packs":"强制材质包"}
 }
 
 # ----------------------------------------------------------------------------- Tk widgets
@@ -1049,6 +1075,7 @@ class BedrockForge:
         self.core = ServerCore(resolve_dir(self.inst), emit=lambda k, t="": self.q.put((k, t)))
         self.core.watchdog = pc.get("watchdog", True)
         self.lan_on, self.lan_state, self.web = pc.get("lan_on", True), None, None
+        self.abak_v = tk.StringVar(value=pc.get("abak", "Off"))
         self.dc = {"hook": os.environ.get("BEDROCKFORGE_DISCORD_WEBHOOK", pc.get("dc_hook", "")), "tok": pc.get("dc_tok", ""), "chan": pc.get("dc_chan", ""),
                    "admins": pc.get("dc_admins", ""), "on": pc.get("dc_on", False)}
         self.dc_vars = {k: tk.StringVar(value=self.dc[k]) for k in ("hook", "tok", "chan", "admins")}
@@ -1058,7 +1085,7 @@ class BedrockForge:
         self.xbox = XboxBroadcast(lambda m: self.q.put(("log", m)))
         r.title(f"BedrockForge v{VERSION}"); r.geometry("1140x685")
         r.protocol("WM_DELETE_WINDOW", self.on_close)
-        self._build_ui(); self.discord.start(); self._pump(); self._tick(); self._lan_loop()
+        self._build_ui(); self.discord.start(); self._pump(); self._tick(); self._lan_loop(); self._abak_loop()
 
     # -- plumbing
     def _pump(self):
@@ -1070,7 +1097,16 @@ class BedrockForge:
                 elif kind == "event": self.discord.notify(event_message(text))
         except queue.Empty: pass
         self.r.after(100, self._pump)
-    def _tick(self): self.refresh_status(); self.r.after(1500, self._tick)
+    def _tick(self):
+        self.refresh_status()
+        try:
+            free_gb = shutil.disk_usage(self.core.dir).free / (1024**3)
+            mem = open("/proc/meminfo").read() if os.path.exists("/proc/meminfo") else ""
+            mt = int(re.search(r"MemTotal:\s+(\d+)", mem).group(1)) // 1024 if "MemTotal:" in mem else 0
+            ma = int(re.search(r"MemAvailable:\s+(\d+)", mem).group(1)) // 1024 if "MemAvailable:" in mem else 0
+            self.sys_lbl.config(text=f"RAM: {max(0, mt-ma)}/{mt} MB used   •   Disk Free: {free_gb:.1f} GB")
+        except Exception: pass
+        self.r.after(1500, self._tick)
     def tr(self, s): return AUTO_TR.get(self.lang_v.get(), {}).get(s, s)
     def U(self): return UI_STR.get(self.lang_v.get(), UI_STR["EN"])
     def log(self, m):
@@ -1164,6 +1200,8 @@ class BedrockForge:
         except ValueError: vd = 16
         self.vd_lbl = tk.Label(p, text=f"View Distance: {vd}", fg="#cbd5e1", bg=CARD, font=("Sans", 9, "bold")); self.vd_lbl.pack(anchor="w", pady=(10, 2))
         SlideSlider(p, 6, 32, vd, on_change=lambda v: self.vd_lbl.config(text=f"View Distance: {v}"), on_done=lambda v: self.setp("view-distance", str(v)), col=ACC, bg_col=CARD).pack(anchor="w")
+        self.sys_lbl = tk.Label(p, text="Host Telemetry: checking...", fg=ACC, bg=BG, padx=12, pady=6, font=("Monospace", 9, "bold"))
+        self.sys_lbl.pack(anchor="w", pady=(14, 0))
 
         # 3 discord
         p = page("dsc"); head(p, U[8])
@@ -1196,6 +1234,8 @@ class BedrockForge:
         p = page("bak"); bh = tk.Frame(p, bg=CARD); bh.pack(fill=tk.X, pady=(0, 12))
         tk.Label(bh, text=U[10], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(side=tk.LEFT)
         PillButton(bh, text=U[11], command=self.make_bak, bg="#16a34a", w=140, h=32, parent_bg=CARD).pack(side=tk.RIGHT)
+        PillButton(bh, text=self.tr("Update Engine"), command=self.run_upd_engine, bg="#4f46e5", w=135, h=32, parent_bg=CARD).pack(side=tk.RIGHT, padx=6)
+        PillSelect(bh, self.abak_v, ["Off", "Every 1h", "Every 3h", "Every 6h", "Every 24h"], lambda v: update_pcfg(abak=v), w=108, h=32, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.RIGHT, padx=4)
         self.bak_wrap = tk.Frame(p, bg=CARD); self.bak_wrap.pack(fill=tk.BOTH, expand=True)
 
         # 6 mod hub
@@ -1346,6 +1386,21 @@ class BedrockForge:
     def save_seed(self):
         s = self.seed_v.get().strip()
         if self.setp("level-seed", s): self.log("[World] seed applies to NEW worlds only (rename/delete 'worlds' to generate one)")
+    def run_upd_engine(self):
+        if self.core.running: self.log("[Update] Stop the server before updating the Bedrock engine"); return
+        if not messagebox.askyesno("Update Bedrock Engine", "Create a backup and download the latest Bedrock Dedicated Server?"): return
+        self.log("[Update] Checking Mojang servers & downloading latest engine...")
+        self.in_thread(lambda: self.q.put(("log", "[Update] " + self.core.update_engine()[1])))
+
+    def _abak_loop(self):
+        hrs = {"Every 1h": 1, "Every 3h": 3, "Every 6h": 6, "Every 24h": 24}.get(self.abak_v.get(), 0)
+        if hrs and self.core.running and self.core.ready:
+            def go():
+                p, msg = self.core.backup("auto"); self.q.put(("log", f"[Auto-Backup] {msg}"))
+                if p: self.core.prune("auto", 10)
+            self.in_thread(go)
+        self.r.after(max(1, hrs) * 3600 * 1000 if hrs else 60000, self._abak_loop)
+
     def make_bak(self):
         def go():
             p, msg = self.core.backup(); self.q.put(("log", f"[Backup] {msg}")); self.r.after(0, self.ref_bak)
