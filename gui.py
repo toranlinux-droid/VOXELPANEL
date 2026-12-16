@@ -197,14 +197,6 @@ class PillButton(tk.Canvas):
         self.tag_lower("pill")
 
 
-def load_pcfg():
-    try: return json.load(open(os.path.join(ROOT_DIR, "panel_config.json")))
-    except Exception: return {}
-
-def save_pcfg(d):
-    try: json.dump(d, open(os.path.join(ROOT_DIR, "panel_config.json"), "w"), indent=2)
-    except Exception: pass
-
 class UltimatePanel:
     def __init__(self, r):
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
@@ -494,12 +486,15 @@ class UltimatePanel:
         def _c():
             try:
                 u = base64.b64decode("aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL3RvcmFubGludXgtZHJvaWQvYmVkcm9ja2ZvcmdlL21haW4vZ3VpLnB5").decode()
-                c = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=5).read().decode("utf-8", "ignore")
-                hit = re.search(r'text="(v\d+\.\d+)"', c)
-                if hit and hit.group(1) != "v20.0":
+                req = urllib.request.Request(u, headers={"User-Agent": "BedrockForge-Updater"})
+                code = urllib.request.urlopen(req, timeout=6).read().decode("utf-8", errors="ignore")
+                hit = re.search(r'text="(v\d+\.\d+)"', code)
+                cur = self.ver_lbl.cget("text").replace("⬆️ Update ", "").strip()
+                if hit and hit.group(1) != cur:
                     nv = hit.group(1)
-                    self.r.after(0, lambda v=nv, code=c: self.show_gui_upd(v, code))
-            except Exception: pass
+                    self.r.after(0, lambda v=nv, c=code: self.show_gui_upd(v, c))
+            except Exception:
+                pass
         threading.Thread(target=_c, daemon=True).start()
 
     def show_gui_upd(self, nv, new_code):
@@ -507,41 +502,15 @@ class UltimatePanel:
         self.ver_lbl.bind("<Button-1>", lambda e: self.apply_gui_upd(nv, new_code))
 
     def apply_gui_upd(self, nv, new_code):
-        if messagebox.askyesno("Update BedrockForge", f"Install BedrockForge {nv} now?"):
-            open(os.path.join(ROOT_DIR, "gui.py"), "w").write(new_code)
-            os.execv(sys.executable, [sys.executable] + sys.argv)
-
-    def save_dc_cfg(self):
-        pc = load_pcfg(); pc.update({"dc_hook": self.dc_hook.get().strip(), "dc_tok": self.dc_tok.get().strip(), "dc_chan": self.dc_chan.get().strip(), "dc_admins": self.dc_admins.get().strip(), "dc_on": self.dc_on}); save_pcfg(pc)
-        self.b_dc_tog.set_text("🟢 Bridge: ON" if self.dc_on else "🔴 Bridge: OFF"); self.b_dc_tog.set_bg("#16a34a" if self.dc_on else "#334155")
-        self.send_dc("BedrockForge v24.1 Discord Bridge Active!", force=True)
-
-    def toggle_dc(self):
-        self.dc_on = not self.dc_on; self.save_dc_cfg()
-
-    def send_dc(self, msg, force=False):
-        u = self.dc_hook.get().strip()
-        if (force or self.dc_on) and u.startswith("http"):
-            threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u, data=json.dumps({"content": msg}).encode(), headers={"Content-Type": "application/json"}), timeout=5), daemon=True).start()
-
-    def poll_dc(self):
-        if self.dc_on and self.dc_tok.get().strip() and self.dc_chan.get().strip():
-            def _f():
-                try:
-                    base = base64.b64decode("aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvdjEwL2NoYW5uZWxzLw==").decode()
-                    u = f"{base}{self.dc_chan.get().strip()}/messages?limit=1"
-                    arr = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bot {self.dc_tok.get().strip()}"}), timeout=5).read())
-                    if arr and self.dc_last_id and arr[0]["id"] != self.dc_last_id and not arr[0]["author"].get("bot"):
-                        m = arr[0]; t = m["content"].strip(); uid = str(m["author"]["id"])
-                        if t.startswith("!cmd ") and uid in [x.strip() for x in self.dc_admins.get().split(",")]:
-                            self.r.after(0, lambda c=t[5:]: self.send(c)); self.send_dc(f"⚡ Executed: `{t[5:]}`")
-                        elif t:
-                            raw = json.dumps({"rawtext": [{"text": f"§9[Discord] §b{m['author']['username']}: §f{t[:120]}"}]})
-                            self.r.after(0, lambda r=raw: self.send(f"tellraw @a {r}"))
-                    if arr: self.dc_last_id = arr[0]["id"]
-                except Exception: pass
-            threading.Thread(target=_f, daemon=True).start()
-        self.r.after(4000, self.poll_dc)
+        if messagebox.askyesno("Update BedrockForge", f"Download and install BedrockForge {nv} now?"):
+            try:
+                compile(new_code, "gui.py", "exec")
+                open(os.path.join(ROOT_DIR, "gui.py"), "w").write(new_code)
+                messagebox.showinfo("Updated", f"Updated to {nv}! Restarting BedrockForge...")
+                subprocess.Popen(["bash", os.path.join(ROOT_DIR, "launch.sh")])
+                self.r.after(400, self.r.destroy)
+            except Exception as err:
+                messagebox.showerror("Update Failed", f"Invalid update file: {err}")
 
     def show_tab(self, key):
         self.cur_tab = key
