@@ -113,7 +113,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v27.1"); r.geometry("1140x685")
+        r.title("BedrockForge v27.2"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -127,7 +127,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v27.1 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v27.2 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -210,18 +210,36 @@ class BedrockForgeV27:
         for df in ("peaceful", "easy", "normal", "hard"):
             PillButton(dfrow, text=df.title(), command=lambda d=df: [self.set_prop("difficulty", d), self.send(f"difficulty {d}")], bg="#334155", w=110, h=32, parent_bg=CARD).pack(side=tk.LEFT, padx=4)
 
-        # 8. Config
+        # 8. Config (Structured Curved Controls — Zero Boxy Text)
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["cfg"] = w
-        self.cfg_t = tk.Text(p, bg=BG, fg=ACC, font=("Monospace", 9), bd=0, padx=10, pady=8); self.cfg_t.pack(fill=tk.BOTH, expand=True)
-        PillButton(p, text="Save server.properties", command=lambda: open(os.path.join(DIR,"server.properties"),"w").write(self.cfg_t.get("1.0",tk.END)), bg="#16a34a", w=185, h=34, parent_bg=CARD).pack(anchor="w", pady=(8,0))
+        tk.Label(p, text="SERVER PROPERTIES & ENGINE SETTINGS", fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
+        g = tk.Frame(p, bg=CARD); g.pack(fill=tk.X)
+        self.cfg_vars = {}
+        for i, (k, lbl) in enumerate([("server-name","Server Name"),("server-port","IPv4 Port"),("tick-distance","Tick Distance (4-12)"),("max-threads","Server Threads")]):
+            f = tk.Frame(g, bg=CARD); f.grid(row=i//2, column=i%2, padx=8, pady=6, sticky="w")
+            tk.Label(f, text=lbl, fg="#94a3b8", bg=CARD, font=("Sans", 8, "bold")).pack(anchor="w", pady=(0, 3))
+            v = tk.StringVar(value=self.get_prop(k)); self.cfg_vars[k] = v
+            RoundedEntry(f, textvariable=v, w=395, h=34, bg=BG, parent_bg=CARD, fg=ACC, border=BRD).pack(anchor="w")
+        perm_r = tk.Frame(p, bg=CARD); perm_r.pack(fill=tk.X, pady=(12, 6), padx=8)
+        tk.Label(perm_r, text="Default Join Permission", fg="#e2e8f0", bg=CARD, font=("Sans", 10)).pack(side=tk.LEFT)
+        self.perm_v = tk.StringVar(value=self.get_prop("default-player-permission-level") or "member")
+        PillSelect(perm_r, self.perm_v, ["visitor","member","operator"], lambda v: self.set_prop("default-player-permission-level", v), w=130, bg=BG, parent_bg=CARD, border=BRD).pack(side=tk.RIGHT)
+        for k, lbl in [("force-gamemode","Force Default Gamemode"),("pvp","Player vs Player (PvP)"),("spawn-monsters","Spawn Hostile Mobs"),("enable-command-block","Enable Command Blocks")]:
+            rw = tk.Frame(p, bg=CARD); rw.pack(fill=tk.X, pady=6, padx=8)
+            tk.Label(rw, text=lbl, fg="#e2e8f0", bg=CARD, font=("Sans", 10)).pack(side=tk.LEFT)
+            SlideSwitch(rw, initial=(self.get_prop(k).lower()=="true"), command=lambda v, key=k: self.set_prop(key, str(v).lower()), on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
+        PillButton(p, text="Save All Settings", command=self.save_all_cfg, bg="#16a34a", w=165, h=34, parent_bg=CARD).pack(anchor="w", padx=8, pady=(14, 0))
         self.show_page("con", 74)
     def save_ui_pref(self):
         pc = load_pcfg(); pc["theme"] = self.theme_v.get(); pc["lang"] = self.lang_v.get(); save_pcfg(pc); self._build_ui()
+    def save_all_cfg(self):
+        for k, v in self.cfg_vars.items(): self.set_prop(k, v.get().strip())
+        messagebox.showinfo("Saved", "All server.properties settings saved!")
     def show_page(self, key, ty):
         BG, SIDE, CARD, ACC, BRD = self.C
         for p in self.pages.values(): p.pack_forget()
         for k, b in self.nav_btns.items(): b.config(bg=CARD if k==key else SIDE, fg=ACC if k==key else "#cbd5e1")
-        if key=="cfg" and os.path.exists(os.path.join(DIR,"server.properties")): self.cfg_t.delete("1.0",tk.END); self.cfg_t.insert("1.0",open(os.path.join(DIR,"server.properties")).read())
+        if key=="cfg": [v.set(self.get_prop(k)) for k, v in self.cfg_vars.items()]
         if key=="bak": self.ref_bak()
         self.pages[key].pack(fill=tk.BOTH, expand=True); self._slide_nav(ty)
     def _slide_nav(self, ty):
@@ -267,7 +285,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v27.1 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v27.2 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
