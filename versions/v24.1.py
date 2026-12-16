@@ -546,10 +546,14 @@ class UltimatePanel:
         self.r.after(4000, self.poll_dc)
     def show_tab(self, key):
         self.cur_tab = key
-        for f in (self.f_con, self.f_bak, self.f_cfg, self.f_add, self.f_wld, self.f_sch, self.f_cmd): f.pack_forget()
+        for k in ("con", "bak", "acc", "rad", "dsc", "cfg", "add", "wld", "sch", "cmd"):
+            fr = getattr(self, f"f_{k}", None)
+            if fr: fr.pack_forget()
         T = THEMES.get(getattr(self, "theme_var", None).get() if hasattr(self, "theme_var") else "Cyber Teal", THEMES["Cyber Teal"])
         for k, b in self.tabs.items(): b.set_bg(T["sec"] if k == key else T["nav"])
-        if key == "con": self.f_con.pack(fill=tk.BOTH, expand=True)
+        if key in ("con", "acc", "rad", "dsc"):
+            fr = getattr(self, f"f_{key}", None)
+            if fr: fr.pack(fill=tk.BOTH, expand=True)
         elif key == "bak": self.ref_bak(); self.f_bak.pack(fill=tk.BOTH, expand=True)
         elif key == "cfg":
             self.cfg_txt.delete("1.0", tk.END)
