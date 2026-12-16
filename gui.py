@@ -113,7 +113,7 @@ class BedrockForgeV27:
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
         self.watchdog_on, self.dc_last_id = True, None
-        r.title("BedrockForge v27.3"); r.geometry("1140x685")
+        r.title("BedrockForge v27.4"); r.geometry("1140x685")
         self._build_ui(); self.poll_dc(); self.tick_stats()
 
     def _build_ui(self):
@@ -127,7 +127,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v27.3 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v27.4 CLEAN EDITION", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -268,13 +268,13 @@ class BedrockForgeV27:
         if not files:
             tk.Label(self.bak_wrap, text="No backups yet — click + Create Backup above.", fg="#64748b", bg=CARD, font=("Sans", 9)).pack(pady=30); return
         for f in files:
-            fp = os.path.join(bd, f); sz = f"{os.path.getsize(fp)/1048576:.1f} MB"
+            fp = os.path.join(bd, f); b = os.path.getsize(fp); sz = f"{b/1048576:.1f} MB" if b >= 1048576 else f"{max(1, b//1024)} KB"
             row = tk.Canvas(self.bak_wrap, width=835, height=48, bg=CARD, highlightthickness=0, bd=0); row.pack(pady=4)
             row.bg_img = make_rr(835, 48, 12, BG, CARD, BRD, 1); row.create_image(0, 0, anchor="nw", image=row.bg_img)
             row.create_text(16, 24, anchor="w", text=f"{f}   ({sz})", fill="#e2e8f0", font=("Monospace", 9, "bold"))
             rb = PillButton(row, text="Restore", command=lambda x=fp, n=f: self.rest_bak(x, n), bg="#0284c7", w=82, h=28, parent_bg=BG)
             db = PillButton(row, text="Delete", command=lambda x=fp: [os.remove(x), self.ref_bak()], bg="#e11d48", w=74, h=28, parent_bg=BG)
-            row.create_window(735, 24, window=rb); row.create_window(818, 24, anchor="e", window=db)
+            row.create_window(736, 24, anchor="e", window=rb); row.create_window(818, 24, anchor="e", window=db)
 
     def rest_bak(self, fp, name):
         if messagebox.askyesno("Restore World", f"Replace current world with {name}?"):
@@ -304,7 +304,7 @@ class BedrockForgeV27:
     def tog_dc(self, v): self.dc_on = v; self.save_dc(silent=True)
     def save_dc(self, silent=False):
         pc = load_pcfg(); pc.update({"dc_hook":self.dc_hook.get().strip(),"dc_tok":self.dc_tok.get().strip(),"dc_chan":self.dc_chan.get().strip(),"dc_admins":self.dc_admins.get().strip(),"dc_on":self.dc_on}); save_pcfg(pc)
-        if not silent: self.send_dc("BedrockForge v27.3 Connected!", force=True)
+        if not silent: self.send_dc("BedrockForge v27.4 Connected!", force=True)
     def send_dc(self, msg, force=False):
         u = self.dc_hook.get().strip()
         if (force or self.dc_on) and u.startswith("http"): threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u,data=json.dumps({"content":msg}).encode(),headers={"Content-Type":"application/json"}),timeout=5),daemon=True).start()
