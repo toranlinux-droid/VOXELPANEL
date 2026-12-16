@@ -72,14 +72,14 @@ UI_STR = {
 }
 
 AUTO_TR = {
-    "ES": {"Server Name":"Nombre del Servidor","IPv4 Port":"Puerto IPv4","IPv6 Port":"Puerto IPv6","Tick Distance (4-12)":"Distancia Tick (4-12)","Server Threads":"Hilos del Servidor","Compression Bytes":"Bytes Compresión","Join Role:":"Rol Inicial:","Movement:":"Movimiento:","Chat:":"Chat:","Force Gamemode":"Forzar Modo de Juego","Player vs Player (PvP)":"Jugador contra Jugador (PvP)","Spawn Hostile Mobs":"Generar Mobs Hostiles","Spawn Passive Animals":"Generar Animales","Spawn Villagers / NPCs":"Generar Aldeanos / NPCs","Enable Command Blocks":"Bloques de Comandos","Enable Content Logs":"Registros de Contenido","Require Texture Packs":"Requerir Texturas"},
-    "FR": {"Server Name":"Nom du Serveur","IPv4 Port":"Port IPv4","IPv6 Port":"Port IPv6","Tick Distance (4-12)":"Distance Tick (4-12)","Server Threads":"Threads Serveur","Compression Bytes":"Octets Compression","Join Role:":"Rôle:","Movement:":"Mouvement:","Chat:":"Chat:","Force Gamemode":"Forcer Mode de Jeu","Player vs Player (PvP)":"Joueur contre Joueur (PvP)","Spawn Hostile Mobs":"Monstres Hostiles","Spawn Passive Animals":"Animaux Passifs","Spawn Villagers / NPCs":"Villageois / PNJ","Enable Command Blocks":"Blocs de Commande","Enable Content Logs":"Logs de Contenu","Require Texture Packs":"Packs de Textures Requis"},
-    "DE": {"Server Name":"Servername","IPv4 Port":"IPv4-Port","IPv6 Port":"IPv6-Port","Tick Distance (4-12)":"Tick-Distanz (4-12)","Server Threads":"Server-Threads","Compression Bytes":"Komprimierung Bytes","Join Role:":"Startrolle:","Movement:":"Bewegung:","Chat:":"Chat:","Force Gamemode":"Spielmodus erzwingen","Player vs Player (PvP)":"Spieler gegen Spieler (PvP)","Spawn Hostile Mobs":"Monster spawnen","Spawn Passive Animals":"Tiere spawnen","Spawn Villagers / NPCs":"Dorfbewohner / NPCs","Enable Command Blocks":"Befehlsblöcke aktivieren","Enable Content Logs":"Inhaltsprotokolle","Require Texture Packs":"Texturpakete erfordern"},
-    "PT": {"Server Name":"Nome do Servidor","IPv4 Port":"Porta IPv4","IPv6 Port":"Porta IPv6","Tick Distance (4-12)":"Distância Tick (4-12)","Server Threads":"Threads Servidor","Compression Bytes":"Bytes Compressão","Join Role:":"Cargo:","Movement:":"Movimento:","Chat:":"Chat:","Force Gamemode":"Forçar Modo de Jogo","Player vs Player (PvP)":"Jogador vs Jogador (PvP)","Spawn Hostile Mobs":"Gerar Monstros","Spawn Passive Animals":"Gerar Animais","Spawn Villagers / NPCs":"Gerar Aldeões / NPCs","Enable Command Blocks":"Blocos de Comando","Enable Content Logs":"Logs de Conteúdo","Require Texture Packs":"Exigir Texturas"},
-    "RU": {"Server Name":"Имя сервера","IPv4 Port":"Порт IPv4","IPv6 Port":"Порт IPv6","Tick Distance (4-12)":"Дистанция тиков (4-12)","Server Threads":"Потоки сервера","Compression Bytes":"Сжатие (байт)","Join Role:":"Роль:","Movement:":"Движение:","Chat:":"Чат:","Force Gamemode":"Принуд. режим игры","Player vs Player (PvP)":"Игрок против игрока (PvP)","Spawn Hostile Mobs":"Спавн враждебных мобов","Spawn Passive Animals":"Спавн животных","Spawn Villagers / NPCs":"Спавн жителей / NPC","Enable Command Blocks":"Командные блоки","Enable Content Logs":"Логи контента","Require Texture Packs":"Требовать текстуры"},
-    "JA": {"Server Name":"サーバー名","IPv4 Port":"IPv4 ポート","IPv6 Port":"IPv6 ポート","Tick Distance (4-12)":"ティック距離 (4-12)","Server Threads":"スレッド数","Compression Bytes":"圧縮バイト数","Join Role:":"初期権限:","Movement:":"移動同期:","Chat:":"チャット:","Force Gamemode":"ゲームモード強制","Player vs Player (PvP)":"対人戦 (PvP)","Spawn Hostile Mobs":"敵モブのスポーン","Spawn Passive Animals":"動物のスポーン","Spawn Villagers / NPCs":"村人 / NPC のスポーン","Enable Command Blocks":"コマンドブロック有効","Enable Content Logs":"コンテンツログ有効","Require Texture Packs":"テクスチャパック必須"},
-    "KO": {"Server Name":"서버 이름","IPv4 Port":"IPv4 포트","IPv6 Port":"IPv6 포트","Tick Distance (4-12)":"틱 거리 (4-12)","Server Threads":"서버 스레드","Compression Bytes":"압축 바이트","Join Role:":"기본 권한:","Movement:":"이동 동기화:","Chat:":"채팅:","Force Gamemode":"게임모드 강제","Player vs Player (PvP)":"플레이어 간 전투 (PvP)","Spawn Hostile Mobs":"적대적 몹 생성","Spawn Passive Animals":"동물 생성","Spawn Villagers / NPCs":"주민 / NPC 생성","Enable Command Blocks":"명령 블록 활성화","Enable Content Logs":"콘텐츠 로그 활성화","Require Texture Packs":"리소스 팩 필수"},
-    "ZH": {"Server Name":"服务器名称","IPv4 Port":"IPv4 端口","IPv6 Port":"IPv6 端口","Tick Distance (4-12)":"模拟距离 (4-12)","Server Threads":"服务器线程","Compression Bytes":"压缩阈值 (字节)","Join Role:":"默认权限:","Movement:":"移动验证:","Chat:":"聊天限制:","Force Gamemode":"强制默认模式","Player vs Player (PvP)":"玩家对战 (PvP)","Spawn Hostile Mobs":"生成敌对生物","Spawn Passive Animals":"生成动物","Spawn Villagers / NPCs":"生成村民 / NPC","Enable Command Blocks":"启用命令方块","Enable Content Logs":"启用内容日志","Require Texture Packs":"强制材质包"}
+    "ES": {"LAN Broadcast":"Red LAN","Server Name":"Nombre del Servidor","IPv4 Port":"Puerto IPv4","IPv6 Port":"Puerto IPv6","Tick Distance (4-12)":"Distancia Tick (4-12)","Server Threads":"Hilos del Servidor","Compression Bytes":"Bytes Compresión","Join Role:":"Rol Inicial:","Movement:":"Movimiento:","Chat:":"Chat:","Force Gamemode":"Forzar Modo de Juego","Player vs Player (PvP)":"Jugador contra Jugador (PvP)","Spawn Hostile Mobs":"Generar Mobs Hostiles","Spawn Passive Animals":"Generar Animales","Spawn Villagers / NPCs":"Generar Aldeanos / NPCs","Enable Command Blocks":"Bloques de Comandos","Enable Content Logs":"Registros de Contenido","Require Texture Packs":"Requerir Texturas"},
+    "FR": {"LAN Broadcast":"Réseau LAN","Server Name":"Nom du Serveur","IPv4 Port":"Port IPv4","IPv6 Port":"Port IPv6","Tick Distance (4-12)":"Distance Tick (4-12)","Server Threads":"Threads Serveur","Compression Bytes":"Octets Compression","Join Role:":"Rôle:","Movement:":"Mouvement:","Chat:":"Chat:","Force Gamemode":"Forcer Mode de Jeu","Player vs Player (PvP)":"Joueur contre Joueur (PvP)","Spawn Hostile Mobs":"Monstres Hostiles","Spawn Passive Animals":"Animaux Passifs","Spawn Villagers / NPCs":"Villageois / PNJ","Enable Command Blocks":"Blocs de Commande","Enable Content Logs":"Logs de Contenu","Require Texture Packs":"Packs de Textures Requis"},
+    "DE": {"LAN Broadcast":"LAN-Modus","Server Name":"Servername","IPv4 Port":"IPv4-Port","IPv6 Port":"IPv6-Port","Tick Distance (4-12)":"Tick-Distanz (4-12)","Server Threads":"Server-Threads","Compression Bytes":"Komprimierung Bytes","Join Role:":"Startrolle:","Movement:":"Bewegung:","Chat:":"Chat:","Force Gamemode":"Spielmodus erzwingen","Player vs Player (PvP)":"Spieler gegen Spieler (PvP)","Spawn Hostile Mobs":"Monster spawnen","Spawn Passive Animals":"Tiere spawnen","Spawn Villagers / NPCs":"Dorfbewohner / NPCs","Enable Command Blocks":"Befehlsblöcke aktivieren","Enable Content Logs":"Inhaltsprotokolle","Require Texture Packs":"Texturpakete erfordern"},
+    "PT": {"LAN Broadcast":"Rede LAN","Server Name":"Nome do Servidor","IPv4 Port":"Porta IPv4","IPv6 Port":"Porta IPv6","Tick Distance (4-12)":"Distância Tick (4-12)","Server Threads":"Threads Servidor","Compression Bytes":"Bytes Compressão","Join Role:":"Cargo:","Movement:":"Movimento:","Chat:":"Chat:","Force Gamemode":"Forçar Modo de Jogo","Player vs Player (PvP)":"Jogador vs Jogador (PvP)","Spawn Hostile Mobs":"Gerar Monstros","Spawn Passive Animals":"Gerar Animais","Spawn Villagers / NPCs":"Gerar Aldeões / NPCs","Enable Command Blocks":"Blocos de Comando","Enable Content Logs":"Logs de Conteúdo","Require Texture Packs":"Exigir Texturas"},
+    "RU": {"LAN Broadcast":"Лок. сеть","Server Name":"Имя сервера","IPv4 Port":"Порт IPv4","IPv6 Port":"Порт IPv6","Tick Distance (4-12)":"Дистанция тиков (4-12)","Server Threads":"Потоки сервера","Compression Bytes":"Сжатие (байт)","Join Role:":"Роль:","Movement:":"Движение:","Chat:":"Чат:","Force Gamemode":"Принуд. режим игры","Player vs Player (PvP)":"Игрок против игрока (PvP)","Spawn Hostile Mobs":"Спавн враждебных мобов","Spawn Passive Animals":"Спавн животных","Spawn Villagers / NPCs":"Спавн жителей / NPC","Enable Command Blocks":"Командные блоки","Enable Content Logs":"Логи контента","Require Texture Packs":"Требовать текстуры"},
+    "JA": {"LAN Broadcast":"LAN配信","Server Name":"サーバー名","IPv4 Port":"IPv4 ポート","IPv6 Port":"IPv6 ポート","Tick Distance (4-12)":"ティック距離 (4-12)","Server Threads":"スレッド数","Compression Bytes":"圧縮バイト数","Join Role:":"初期権限:","Movement:":"移動同期:","Chat:":"チャット:","Force Gamemode":"ゲームモード強制","Player vs Player (PvP)":"対人戦 (PvP)","Spawn Hostile Mobs":"敵モブのスポーン","Spawn Passive Animals":"動物のスポーン","Spawn Villagers / NPCs":"村人 / NPC のスポーン","Enable Command Blocks":"コマンドブロック有効","Enable Content Logs":"コンテンツログ有効","Require Texture Packs":"テクスチャパック必須"},
+    "KO": {"LAN Broadcast":"LAN 방송","Server Name":"서버 이름","IPv4 Port":"IPv4 포트","IPv6 Port":"IPv6 포트","Tick Distance (4-12)":"틱 거리 (4-12)","Server Threads":"서버 스레드","Compression Bytes":"압축 바이트","Join Role:":"기본 권한:","Movement:":"이동 동기화:","Chat:":"채팅:","Force Gamemode":"게임모드 강제","Player vs Player (PvP)":"플레이어 간 전투 (PvP)","Spawn Hostile Mobs":"적대적 몹 생성","Spawn Passive Animals":"동물 생성","Spawn Villagers / NPCs":"주민 / NPC 생성","Enable Command Blocks":"명령 블록 활성화","Enable Content Logs":"콘텐츠 로그 활성화","Require Texture Packs":"리소스 팩 필수"},
+    "ZH": {"LAN Broadcast":"局域网广播","Server Name":"服务器名称","IPv4 Port":"IPv4 端口","IPv6 Port":"IPv6 端口","Tick Distance (4-12)":"模拟距离 (4-12)","Server Threads":"服务器线程","Compression Bytes":"压缩阈值 (字节)","Join Role:":"默认权限:","Movement:":"移动验证:","Chat:":"聊天限制:","Force Gamemode":"强制默认模式","Player vs Player (PvP)":"玩家对战 (PvP)","Spawn Hostile Mobs":"生成敌对生物","Spawn Passive Animals":"生成动物","Spawn Villagers / NPCs":"生成村民 / NPC","Enable Command Blocks":"启用命令方块","Enable Content Logs":"启用内容日志","Require Texture Packs":"强制材质包"}
 }
 
 def make_rr(w, h, r, fill, bg, outline=None, ow=0):
@@ -172,9 +172,9 @@ class BedrockForgeV27:
         self.dc_hook = tk.StringVar(value=os.environ.get("BEDROCKFORGE_DISCORD_WEBHOOK", pc.get("dc_hook", "")))
         self.dc_tok = tk.StringVar(value=pc.get("dc_tok", "")); self.dc_chan = tk.StringVar(value=pc.get("dc_chan", ""))
         self.dc_admins = tk.StringVar(value=pc.get("dc_admins", "")); self.dc_on = pc.get("dc_on", False)
-        self.watchdog_on, self.dc_last_id = True, None
+        self.watchdog_on, self.dc_last_id, self.lan_on = True, None, True
         r.title("BedrockForge v28.1"); r.geometry("1140x685")
-        self._build_ui(); self.poll_dc(); self.tick_stats()
+        self._build_ui(); self.poll_dc(); self.tick_stats(); self.lan_loop()
 
     def _build_ui(self):
         for w in self.r.winfo_children(): w.destroy()
@@ -187,7 +187,7 @@ class BedrockForgeV27:
             self.logo_img = tk.PhotoImage(file=ip).subsample(2, 2); self.r.iconphoto(True, tk.PhotoImage(file=ip))
             tk.Label(brand, image=self.logo_img, bg=SIDE).pack(side=tk.LEFT, padx=(0, 8))
         tk.Label(brand, text="BEDROCKFORGE", fg=ACC, bg=SIDE, font=("Sans", 10, "bold")).pack(side=tk.LEFT)
-        tk.Label(self.side, text="  v28.1 PRO CONFIG SUITE", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
+        tk.Label(self.side, text="  v28.1 LAN + PRO SUITE", fg="#64748b", bg=SIDE, font=("Monospace", 8, "bold")).pack(anchor="w", padx=12, pady=(0, 10))
 
         self.nav_ind = tk.Canvas(self.side, width=5, height=26, bg=SIDE, highlightthickness=0, bd=0)
         self.nav_ind.ind = make_rr(5, 26, 2, ACC, SIDE); self.nav_ind.create_image(0, 0, anchor="nw", image=self.nav_ind.ind); self.nav_ind.place(x=4, y=74)
@@ -208,7 +208,7 @@ class BedrockForgeV27:
         self.stat_pill = tk.Label(top, text="0 Online", fg="#94a3b8", bg=BG, padx=9, pady=4, font=("Monospace", 8, "bold")); self.stat_pill.pack(side=tk.LEFT, padx=6)
         PillButton(top, text=U[1], command=lambda: self.send("stop"), bg="#e11d48", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text=U[0], command=self.start_srv, bg="#16a34a", w=72, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
-        PillButton(top, text="Xbox", command=self.tog_xbox, bg="#4f46e5", w=66, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
+        PillButton(top, text="LAN", command=lambda: self.tog_lan(not self.lan_on), bg="#0d9488", w=64, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         PillButton(top, text="Web", command=self.open_web, bg="#0284c7", w=64, parent_bg=CARD).pack(side=tk.RIGHT, padx=3, pady=12)
         self.body = tk.Frame(main, bg=BG, padx=14, pady=12); self.body.pack(fill=tk.BOTH, expand=True)
         BG, SIDE, CARD, ACC, BRD = self.C
@@ -225,7 +225,7 @@ class BedrockForgeV27:
         # 2. Sliders & Toggles
         w, p = make_card(self.body, 885, 595, CARD, BG, BRD); self.pages["dash"] = w
         tk.Label(p, text=U[7], fg=ACC, bg=CARD, font=("Sans", 11, "bold")).pack(anchor="w", pady=(0, 12))
-        for lbl, init, fn in [("Auto-Crash Watchdog", True, lambda v: setattr(self,"watchdog_on",v)), ("Discord Live Bridge", self.dc_on, self.tog_dc), ("Allowlist Whitelist", False, lambda v: self.send("allowlist on" if v else "allowlist off")), ("Xbox Live Auth (online-mode)", True, lambda v: self.set_prop("online-mode", str(v).lower())), ("Allow Cheats", True, lambda v: self.set_prop("allow-cheats", str(v).lower()))]:
+        for lbl, init, fn in [("Auto-Crash Watchdog", True, lambda v: setattr(self,"watchdog_on",v)), (self.tr("LAN Broadcast"), self.lan_on, self.tog_lan), ("Discord Live Bridge", self.dc_on, self.tog_dc), ("Allowlist Whitelist", False, lambda v: self.send("allowlist on" if v else "allowlist off")), ("Xbox Live Auth (online-mode)", True, lambda v: self.set_prop("online-mode", str(v).lower())), ("Allow Cheats", True, lambda v: self.set_prop("allow-cheats", str(v).lower()))]:
             rw = tk.Frame(p, bg=CARD); rw.pack(fill=tk.X, pady=7); tk.Label(rw, text=lbl, fg="#e2e8f0", bg=CARD, font=("Sans", 10)).pack(side=tk.LEFT); SlideSwitch(rw, initial=init, command=fn, on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
         self.mp_lbl = tk.Label(p, text="Max Players: 10", fg="#cbd5e1", bg=CARD, font=("Sans", 9, "bold")); self.mp_lbl.pack(anchor="w", pady=(14,2))
         SlideSlider(p, 2, 50, 10, command=lambda v: [self.mp_lbl.config(text=f"Max Players: {v}"), self.set_prop("max-players", str(v))], col=ACC, bg_col=CARD).pack(anchor="w")
@@ -308,6 +308,21 @@ class BedrockForgeV27:
             SlideSwitch(cell, initial=(self.get_prop(k).lower()=="true"), command=lambda v, key=k: self.set_prop(key, str(v).lower()), on_col=ACC, bg_col=CARD).pack(side=tk.RIGHT)
         self.show_page("con", 74)
     def tr(self, s): return AUTO_TR.get(self.lang_v.get(), {}).get(s, s)
+    def tog_lan(self, v):
+        self.lan_on = v; self.log(f"[LAN] Local RakNet broadcast {'ENABLED (UDP 19132)' if v else 'OFF'}")
+    def lan_loop(self):
+        if self.lan_on and self.proc and self.proc.poll() is None:
+            def _b():
+                try:
+                    import socket
+                    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM); s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
+                    nm = self.get_prop("server-name") or "BedrockForge LAN"
+                    motd = f"MCPE;{nm};800;1.21.130;0;10;13253860892328930865;BedrockForge;Survival;1;19132;19133;".encode()
+                    pkt = b"\x1c" + int(time.time()*1000).to_bytes(8,"big") + (13253860892328930865).to_bytes(8,"big") + b"\x00\xff\xff\x00\xfe\xfe\xfe\xfe\xfd\xfd\xfd\xfd\x12\x34\x56\x78" + len(motd).to_bytes(2,"big") + motd
+                    s.sendto(pkt, ("255.255.255.255", 19132)); s.close()
+                except Exception: pass
+            threading.Thread(target=_b, daemon=True).start()
+        self.r.after(2000, self.lan_loop)
     def save_ui_pref(self):
         pc = load_pcfg(); pc["theme"] = self.theme_v.get(); pc["lang"] = self.lang_v.get(); save_pcfg(pc); self._build_ui()
     def save_all_cfg(self):
