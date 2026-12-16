@@ -357,6 +357,13 @@ class UltimatePanel:
             PillButton(pb1, text={"op":"👑 OP","deop":"⬇️ DEOP","kick":"👢 KICK","ban":"🔨 BAN"}[m], command=lambda x=m: self.act(x), bg=col, padx=6, pady=4, font=("Sans", 7, "bold")).pack(side=tk.LEFT, expand=True, fill=tk.X, padx=1)
 
         self.show_tab("con")
+        pc_dc = load_pcfg()
+        self.dc_hook = tk.StringVar(value=os.environ.get("BEDROCKFORGE_DISCORD_WEBHOOK", pc_dc.get("dc_hook", "")))
+        self.dc_tok = tk.StringVar(value=pc_dc.get("dc_tok", ""))
+        self.dc_chan = tk.StringVar(value=pc_dc.get("dc_chan", ""))
+        self.dc_admins = tk.StringVar(value=pc_dc.get("dc_admins", ""))
+        self.dc_on = pc_dc.get("dc_on", False)
+        self.dc_last_id = None
         self.poll_dc()
         self.check_gui_update()
         self.r.protocol("WM_DELETE_WINDOW", self.on_close)
