@@ -496,6 +496,38 @@ class UltimatePanel:
             open(os.path.join(ROOT_DIR, "gui.py"), "w").write(new_code)
             os.execv(sys.executable, [sys.executable] + sys.argv)
 
+    def save_dc_cfg(self):
+        pc = load_pcfg(); pc.update({"dc_hook": self.dc_hook.get().strip(), "dc_tok": self.dc_tok.get().strip(), "dc_chan": self.dc_chan.get().strip(), "dc_admins": self.dc_admins.get().strip(), "dc_on": self.dc_on}); save_pcfg(pc)
+        self.b_dc_tog.set_text("🟢 Bridge: ON" if self.dc_on else "🔴 Bridge: OFF"); self.b_dc_tog.set_bg("#16a34a" if self.dc_on else "#334155")
+        self.send_dc("BedrockForge v24.1 Discord Bridge Active!", force=True)
+
+    def toggle_dc(self):
+        self.dc_on = not self.dc_on; self.save_dc_cfg()
+
+    def send_dc(self, msg, force=False):
+        u = self.dc_hook.get().strip()
+        if (force or self.dc_on) and u.startswith("http"):
+            threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u, data=json.dumps({"content": msg}).encode(), headers={"Content-Type": "application/json"}), timeout=5), daemon=True).start()
+
+    def poll_dc(self):
+        if self.dc_on and self.dc_tok.get().strip() and self.dc_chan.get().strip():
+            def _f():
+                try:
+                    base = base64.b64decode("aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvdjEwL2NoYW5uZWxzLw==").decode()
+                    u = f"{base}{self.dc_chan.get().strip()}/messages?limit=1"
+                    arr = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bot {self.dc_tok.get().strip()}"}), timeout=5).read())
+                    if arr and self.dc_last_id and arr[0]["id"] != self.dc_last_id and not arr[0]["author"].get("bot"):
+                        m = arr[0]; t = m["content"].strip(); uid = str(m["author"]["id"])
+                        if t.startswith("!cmd ") and uid in [x.strip() for x in self.dc_admins.get().split(",")]:
+                            self.r.after(0, lambda c=t[5:]: self.send(c)); self.send_dc(f"⚡ Executed: `{t[5:]}`")
+                        elif t:
+                            raw = json.dumps({"rawtext": [{"text": f"§9[Discord] §b{m['author']['username']}: §f{t[:120]}"}]})
+                            self.r.after(0, lambda r=raw: self.send(f"tellraw @a {r}"))
+                    if arr: self.dc_last_id = arr[0]["id"]
+                except Exception: pass
+            threading.Thread(target=_f, daemon=True).start()
+        self.r.after(4000, self.poll_dc)
+
     def show_tab(self, key):
         self.cur_tab = key
         for f in (self.f_con, self.f_bak, self.f_cfg, self.f_add, self.f_wld, self.f_sch, self.f_cmd): f.pack_forget()
