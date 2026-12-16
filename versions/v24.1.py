@@ -26,122 +26,122 @@ THEMES = {
 }
 
 LANGS = {
-    "EN": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 World", "sch": "⏰ Auto", "cmd": "🎮 Commands",
+    "EN": {"con": "🖥️ Consoles", "bak": "📦 Backups", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 World", "sch": "⏰ Auto", "cmd": "🎮 Commands",
            "start": "▶ START ALL", "restart": "↻ RESTART", "stop": "■ STOP ALL", "backup": "💾 BACKUP", "upd": "🔄 Update MC", "ann": "📢 Announce", "ip": "📋 Copy IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 KeepInv ▾", "m_time": "☀️ Time ▾", "m_diff": "⚔️ Difficulty ▾", "m_sweep": "🧹 Sweep ▾",
            "send": "🚀 Send", "xb": "🎮 Toggle Xbox", "plain_on": "🗣️ Plain English: ON", "plain_off": "📜 Raw Logs: ON",
            "inst": "🗂️ INSTANCE:", "new": "➕ New", "del": "🗑️ Del", "tun": "🌐 Tunnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "ES": {"con": "🖥️ Consolas", "bak": "📦 Copias", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
+    "ES": {"con": "🖥️ Consolas", "bak": "📦 Copias", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
            "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ DETENER", "backup": "💾 RESPALDO", "upd": "🔄 Actualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventario ▾", "m_time": "☀️ Tiempo ▾", "m_diff": "⚔️ Dificultad ▾", "m_sweep": "🧹 Limpiar ▾",
            "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simple: ON", "plain_off": "📜 Logs Crudos: ON",
            "inst": "🗂️ INSTANCIA:", "new": "➕ Nuevo", "del": "🗑️ Borrar", "tun": "🌐 Túnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "FR": {"con": "🖥️ Consoles", "bak": "📦 Sauvegardes", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Monde", "sch": "⏰ Auto", "cmd": "🎮 Commandes",
+    "FR": {"con": "🖥️ Consoles", "bak": "📦 Sauvegardes", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Monde", "sch": "⏰ Auto", "cmd": "🎮 Commandes",
            "start": "▶ DÉMARRER", "restart": "↻ REDÉMARRER", "stop": "■ ARRÊTER", "backup": "💾 SAUVEGARDER", "upd": "🔄 Mise à jour", "ann": "📢 Annoncer", "ip": "📋 Copier IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventaire ▾", "m_time": "☀️ Temps ▾", "m_diff": "⚔️ Difficulté ▾", "m_sweep": "🧹 Nettoyer ▾",
            "send": "🚀 Envoyer", "xb": "🎮 Basculer Xbox", "plain_on": "🗣️ Texte Clair: ON", "plain_off": "📜 Logs Bruts: ON",
            "inst": "🗂️ INSTANCE:", "new": "➕ Nouveau", "del": "🗑️ Suppr.", "tun": "🌐 Tunnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "DE": {"con": "🖥️ Konsolen", "bak": "📦 Backups", "cfg": "⚙️ Konfig", "add": "🧩 Add-Ons", "wld": "🌍 Welt", "sch": "⏰ Auto", "cmd": "🎮 Befehle",
+    "DE": {"con": "🖥️ Konsolen", "bak": "📦 Backups", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Add-Ons", "wld": "🌍 Welt", "sch": "⏰ Auto", "cmd": "🎮 Befehle",
            "start": "▶ STARTEN", "restart": "↻ NEUSTART", "stop": "■ STOPPEN", "backup": "💾 SICHERN", "upd": "🔄 Update MC", "ann": "📢 Ansage", "ip": "📋 IP Kopieren",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventar ▾", "m_time": "☀️ Zeit ▾", "m_diff": "⚔️ Schwierigkeit ▾", "m_sweep": "🧹 Bereinigen ▾",
            "send": "🚀 Senden", "xb": "🎮 Xbox Umschalten", "plain_on": "🗣️ Klartext: AN", "plain_off": "📜 Roh-Logs: AN",
            "inst": "🗂️ INSTANZ:", "new": "➕ Neu", "del": "🗑️ Löschen", "tun": "🌐 Tunnel", "web_on": "🌐 Web: AN", "web_off": "🌐 Web: AUS"},
-    "PT": {"con": "🖥️ Consoles", "bak": "📦 Backups", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
+    "PT": {"con": "🖥️ Consoles", "bak": "📦 Backups", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-Ons", "wld": "🌍 Mundo", "sch": "⏰ Auto", "cmd": "🎮 Comandos",
            "start": "▶ INICIAR", "restart": "↻ REINICIAR", "stop": "■ PARAR", "backup": "💾 BACKUP", "upd": "🔄 Atualizar", "ann": "📢 Anunciar", "ip": "📋 Copiar IP",
            "m_coords": "📍 Coords ▾", "m_keep": "🎒 Inventário ▾", "m_time": "☀️ Tempo ▾", "m_diff": "⚔️ Dificuldade ▾", "m_sweep": "🧹 Limpar ▾",
            "send": "🚀 Enviar", "xb": "🎮 Alternar Xbox", "plain_on": "🗣️ Texto Simples: ON", "plain_off": "📜 Logs Brutos: ON",
            "inst": "🗂️ INSTÂNCIA:", "new": "➕ Novo", "del": "🗑️ Excluir", "tun": "🌐 Túnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "IT": {"con": "🖥️ Console", "bak": "📦 Backup", "cfg": "⚙️ Config", "add": "🧩 Add-On", "wld": "🌍 Mondo", "sch": "⏰ Auto", "cmd": "🎮 Comandi",
+    "IT": {"con": "🖥️ Console", "bak": "📦 Backup", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-On", "wld": "🌍 Mondo", "sch": "⏰ Auto", "cmd": "🎮 Comandi",
            "start": "▶ AVVIA", "restart": "↻ RIAVVIA", "stop": "■ FERMA", "backup": "💾 SALVA", "upd": "🔄 Aggiorna", "ann": "📢 Annuncio", "ip": "📋 Copia IP",
            "m_coords": "📍 Coord. ▾", "m_keep": "🎒 Inventario ▾", "m_time": "☀️ Tempo ▾", "m_diff": "⚔️ Difficoltà ▾", "m_sweep": "🧹 Pulisci ▾",
            "send": "🚀 Invia", "xb": "🎮 Xbox On/Off", "plain_on": "🗣️ Testo Chiaro: ON", "plain_off": "📜 Log Grezzi: ON",
            "inst": "🗂️ ISTANZA:", "new": "➕ Nuovo", "del": "🗑️ Elimina", "tun": "🌐 Tunnel", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "NL": {"con": "🖥️ Consoles", "bak": "📦 Back-ups", "cfg": "⚙️ Config", "add": "🧩 Add-ons", "wld": "🌍 Wereld", "sch": "⏰ Auto", "cmd": "🎮 Commando's",
+    "NL": {"con": "🖥️ Consoles", "bak": "📦 Back-ups", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Config", "add": "🧩 Add-ons", "wld": "🌍 Wereld", "sch": "⏰ Auto", "cmd": "🎮 Commando's",
            "start": "▶ STARTEN", "restart": "↻ HERSTART", "stop": "■ STOPPEN", "backup": "💾 BACK-UP", "upd": "🔄 Update MC", "ann": "📢 Bericht", "ip": "📋 Kopieer IP",
            "m_coords": "📍 Coörd. ▾", "m_keep": "🎒 Inventaris ▾", "m_time": "☀️ Tijd ▾", "m_diff": "⚔️ Moeilijkheid ▾", "m_sweep": "🧹 Opruimen ▾",
            "send": "🚀 Stuur", "xb": "🎮 Xbox Wissel", "plain_on": "🗣️ Simpele Tekst: AAN", "plain_off": "📜 Ruwe Logs: AAN",
            "inst": "🗂️ INSTANTIE:", "new": "➕ Nieuw", "del": "🗑️ Wis", "tun": "🌐 Tunnel", "web_on": "🌐 Web: AAN", "web_off": "🌐 Web: UIT"},
-    "PL": {"con": "🖥️ Konsole", "bak": "📦 Kopie", "cfg": "⚙️ Konfig", "add": "🧩 Dodatki", "wld": "🌍 Świat", "sch": "⏰ Auto", "cmd": "🎮 Komendy",
+    "PL": {"con": "🖥️ Konsole", "bak": "📦 Kopie", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Dodatki", "wld": "🌍 Świat", "sch": "⏰ Auto", "cmd": "🎮 Komendy",
            "start": "▶ START", "restart": "↻ RESTART", "stop": "■ STOP", "backup": "💾 ZAPISZ", "upd": "🔄 Aktualizuj", "ann": "📢 Ogłoszenie", "ip": "📋 Kopiuj IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Ekwipunek ▾", "m_time": "☀️ Czas ▾", "m_diff": "⚔️ Poziom ▾", "m_sweep": "🧹 Wyczyść ▾",
            "send": "🚀 Wyślij", "xb": "🎮 Przełącz Xbox", "plain_on": "🗣️ Prosty Tekst: WŁ", "plain_off": "📜 Surowe Logi: WŁ",
            "inst": "🗂️ INSTANCJA:", "new": "➕ Nowy", "del": "🗑️ Usuń", "tun": "🌐 Tunel", "web_on": "🌐 Web: WŁ", "web_off": "🌐 Web: WYŁ"},
-    "RU": {"con": "🖥️ Консоль", "bak": "📦 Бэкапы", "cfg": "⚙️ Настройки", "add": "🧩 Аддоны", "wld": "🌍 Мир", "sch": "⏰ Авто", "cmd": "🎮 Команды",
+    "RU": {"con": "🖥️ Консоль", "bak": "📦 Бэкапы", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Настройки", "add": "🧩 Аддоны", "wld": "🌍 Мир", "sch": "⏰ Авто", "cmd": "🎮 Команды",
            "start": "▶ ЗАПУСК", "restart": "↻ РЕСТАРТ", "stop": "■ СТОП", "backup": "💾 БЭКАП", "upd": "🔄 Обновить", "ann": "📢 Объявить", "ip": "📋 Копировать IP",
            "m_coords": "📍 Коорд. ▾", "m_keep": "🎒 Инвентарь ▾", "m_time": "☀️ Время ▾", "m_diff": "⚔️ Сложность ▾", "m_sweep": "🧹 Очистка ▾",
            "send": "🚀 Отправить", "xb": "🎮 Xbox Вкл/Выкл", "plain_on": "🗣️ Простой Текст: ВКЛ", "plain_off": "📜 Сырые Логи: ВКЛ",
            "inst": "🗂️ СЕРВЕР:", "new": "➕ Новый", "del": "🗑️ Удалить", "tun": "🌐 Туннель", "web_on": "🌐 Веб: ВКЛ", "web_off": "🌐 Веб: ВЫКЛ"},
-    "TR": {"con": "🖥️ Konsollar", "bak": "📦 Yedekler", "cfg": "⚙️ Ayarlar", "add": "🧩 Eklentiler", "wld": "🌍 Dünya", "sch": "⏰ Oto", "cmd": "🎮 Komutlar",
+    "TR": {"con": "🖥️ Konsollar", "bak": "📦 Yedekler", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Ayarlar", "add": "🧩 Eklentiler", "wld": "🌍 Dünya", "sch": "⏰ Oto", "cmd": "🎮 Komutlar",
            "start": "▶ BAŞLAT", "restart": "↻ YENİDEN", "stop": "■ DURDUR", "backup": "💾 YEDEKLE", "upd": "🔄 Güncelle", "ann": "📢 Duyuru", "ip": "📋 IP Kopyala",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Envanter ▾", "m_time": "☀️ Zaman ▾", "m_diff": "⚔️ Zorluk ▾", "m_sweep": "🧹 Temizle ▾",
            "send": "🚀 Gönder", "xb": "🎮 Xbox Aç/Kapat", "plain_on": "🗣️ Basit Metin: AÇIK", "plain_off": "📜 Ham Kayıtlar: AÇIK",
            "inst": "🗂️ SUNUCU:", "new": "➕ Yeni", "del": "🗑️ Sil", "tun": "🌐 Tünel", "web_on": "🌐 Web: AÇIK", "web_off": "🌐 Web: KAPALI"},
-    "JA": {"con": "🖥️ コンソール", "bak": "📦 バックアップ", "cfg": "⚙️ 設定", "add": "🧩 アドオン", "wld": "🌍 ワールド", "sch": "⏰ 自動", "cmd": "🎮 コマンド",
+    "JA": {"con": "🖥️ コンソール", "bak": "📦 バックアップ", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ 設定", "add": "🧩 アドオン", "wld": "🌍 ワールド", "sch": "⏰ 自動", "cmd": "🎮 コマンド",
            "start": "▶ 起動", "restart": "↻ 再起動", "stop": "■ 停止", "backup": "💾 保存", "upd": "🔄 更新", "ann": "📢 通知", "ip": "📋 IPコピー",
            "m_coords": "📍 座標 ▾", "m_keep": "🎒 所持品保持 ▾", "m_time": "☀️ 時間 ▾", "m_diff": "⚔️ 難易度 ▾", "m_sweep": "🧹 掃除 ▾",
            "send": "🚀 送信", "xb": "🎮 Xbox切替", "plain_on": "🗣️ 簡単ログ: ON", "plain_off": "📜 生ログ: ON",
            "inst": "🗂️ サーバー:", "new": "➕ 新規", "del": "🗑️ 削除", "tun": "🌐 トンネル", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "KO": {"con": "🖥️ 콘솔", "bak": "📦 백업", "cfg": "⚙️ 설정", "add": "🧩 애드온", "wld": "🌍 월드", "sch": "⏰ 자동", "cmd": "🎮 명령어",
+    "KO": {"con": "🖥️ 콘솔", "bak": "📦 백업", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ 설정", "add": "🧩 애드온", "wld": "🌍 월드", "sch": "⏰ 자동", "cmd": "🎮 명령어",
            "start": "▶ 시작", "restart": "↻ 재시작", "stop": "■ 중지", "backup": "💾 백업", "upd": "🔄 업데이트", "ann": "📢 공지", "ip": "📋 IP 복사",
            "m_coords": "📍 좌표 ▾", "m_keep": "🎒 인벤유지 ▾", "m_time": "☀️ 시간 ▾", "m_diff": "⚔️ 난이도 ▾", "m_sweep": "🧹 청소 ▾",
            "send": "🚀 전송", "xb": "🎮 Xbox 전환", "plain_on": "🗣️ 쉬운 로그: ON", "plain_off": "📜 원본 로그: ON",
            "inst": "🗂️ 인스턴스:", "new": "➕ 새로만들기", "del": "🗑️ 삭제", "tun": "🌐 터널", "web_on": "🌐 웹: ON", "web_off": "🌐 웹: OFF"},
-    "ZH": {"con": "🖥️ 控制台", "bak": "📦 备份", "cfg": "⚙️ 配置", "add": "🧩 附加包", "wld": "🌍 世界", "sch": "⏰ 自动", "cmd": "🎮 指令",
+    "ZH": {"con": "🖥️ 控制台", "bak": "📦 备份", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ 配置", "add": "🧩 附加包", "wld": "🌍 世界", "sch": "⏰ 自动", "cmd": "🎮 指令",
            "start": "▶ 启动", "restart": "↻ 重启", "stop": "■ 停止", "backup": "💾 备份", "upd": "🔄 更新", "ann": "📢 公告", "ip": "📋 复制IP",
            "m_coords": "📍 坐标 ▾", "m_keep": "🎒 死亡不掉落 ▾", "m_time": "☀️ 时间 ▾", "m_diff": "⚔️ 难度 ▾", "m_sweep": "🧹 清理 ▾",
            "send": "🚀 发送", "xb": "🎮 Xbox开关", "plain_on": "🗣️ 简明日志: 开", "plain_off": "📜 原始日志: 开",
            "inst": "🗂️ 实例:", "new": "➕ 新建", "del": "🗑️ 删除", "tun": "🌐 隧道", "web_on": "🌐 网页: 开", "web_off": "🌐 网页: 关"},
-    "HI": {"con": "🖥️ कंसोल", "bak": "📦 बैकअप", "cfg": "⚙️ सेटिंग्स", "add": "🧩 ऐड-ऑन", "wld": "🌍 वर्ल्ड", "sch": "⏰ ऑटो", "cmd": "🎮 कमांड",
+    "HI": {"con": "🖥️ कंसोल", "bak": "📦 बैकअप", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ सेटिंग्स", "add": "🧩 ऐड-ऑन", "wld": "🌍 वर्ल्ड", "sch": "⏰ ऑटो", "cmd": "🎮 कमांड",
            "start": "▶ शुरू करें", "restart": "↻ रीस्टार्ट", "stop": "■ रोकें", "backup": "💾 बैकअप", "upd": "🔄 अपडेट", "ann": "📢 घोषणा", "ip": "📋 IP कॉपी",
            "m_coords": "📍 निर्देशांक ▾", "m_keep": "🎒 इन्वेंटरी ▾", "m_time": "☀️ समय ▾", "m_diff": "⚔️ कठिनाई ▾", "m_sweep": "🧹 सफाई ▾",
            "send": "🚀 भेजें", "xb": "🎮 Xbox टॉगल", "plain_on": "🗣️ सरल लॉग: चालू", "plain_off": "📜 कच्चे लॉग: चालू",
            "inst": "🗂️ सर्वर:", "new": "➕ नया", "del": "🗑️ हटाएं", "tun": "🌐 टनल", "web_on": "🌐 वेब: चालू", "web_off": "🌐 वेब: बंद"},
-    "AR": {"con": "🖥️ الكونسول", "bak": "📦 النسخ", "cfg": "⚙️ الإعدادات", "add": "🧩 الإضافات", "wld": "🌍 العالم", "sch": "⏰ تلقائي", "cmd": "🎮 الأوامر",
+    "AR": {"con": "🖥️ الكونسول", "bak": "📦 النسخ", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ الإعدادات", "add": "🧩 الإضافات", "wld": "🌍 العالم", "sch": "⏰ تلقائي", "cmd": "🎮 الأوامر",
            "start": "▶ تشغيل", "restart": "↻ إعادة", "stop": "■ إيقاف", "backup": "💾 حفظ", "upd": "🔄 تحديث", "ann": "📢 إعلان", "ip": "📋 نسخ IP",
            "m_coords": "📍 الإحداثيات ▾", "m_keep": "🎒 الحقيبة ▾", "m_time": "☀️ الوقت ▾", "m_diff": "⚔️ الصعوبة ▾", "m_sweep": "🧹 تنظيف ▾",
            "send": "🚀 إرسال", "xb": "🎮 تبديل Xbox", "plain_on": "🗣️ نص مبسط: مفعل", "plain_off": "📜 سجل خام: مفعل",
            "inst": "🗂️ الخادم:", "new": "➕ جديد", "del": "🗑️ حذف", "tun": "🌐 النفق", "web_on": "🌐 ويب: مفعل", "web_off": "🌐 ويب: مغلق"},
-    "SV": {"con": "🖥️ Konsoler", "bak": "📦 Backuper", "cfg": "⚙️ Konfig", "add": "🧩 Tillägg", "wld": "🌍 Värld", "sch": "⏰ Auto", "cmd": "🎮 Kommandon",
+    "SV": {"con": "🖥️ Konsoler", "bak": "📦 Backuper", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Tillägg", "wld": "🌍 Värld", "sch": "⏰ Auto", "cmd": "🎮 Kommandon",
            "start": "▶ STARTA", "restart": "↻ STARTA OM", "stop": "■ STOPPA", "backup": "💾 SPARA", "upd": "🔄 Uppdatera", "ann": "📢 Meddela", "ip": "📋 Kopiera IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventarie ▾", "m_time": "☀️ Tid ▾", "m_diff": "⚔️ Svårighet ▾", "m_sweep": "🧹 Rensa ▾",
            "send": "🚀 Skicka", "xb": "🎮 Växla Xbox", "plain_on": "🗣️ Enkel Text: PÅ", "plain_off": "📜 Råloggar: PÅ",
            "inst": "🗂️ INSTANS:", "new": "➕ Ny", "del": "🗑️ Ta bort", "tun": "🌐 Tunnel", "web_on": "🌐 Webb: PÅ", "web_off": "🌐 Webb: AV"},
-    "NO": {"con": "🖥️ Konsoller", "bak": "📦 Sikkerhet", "cfg": "⚙️ Konfig", "add": "🧩 Tillegg", "wld": "🌍 Verden", "sch": "⏰ Auto", "cmd": "🎮 Kommandoer",
+    "NO": {"con": "🖥️ Konsoller", "bak": "📦 Sikkerhet", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Tillegg", "wld": "🌍 Verden", "sch": "⏰ Auto", "cmd": "🎮 Kommandoer",
            "start": "▶ START", "restart": "↻ OMSTART", "stop": "■ STOPP", "backup": "💾 LAGRE", "upd": "🔄 Oppdater", "ann": "📢 Kunngjør", "ip": "📋 Kopier IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventar ▾", "m_time": "☀️ Tid ▾", "m_diff": "⚔️ Vanskelighet ▾", "m_sweep": "🧹 Rydd ▾",
            "send": "🚀 Send", "xb": "🎮 Bytt Xbox", "plain_on": "🗣️ Enkel Tekst: PÅ", "plain_off": "📜 Rålogger: PÅ",
            "inst": "🗂️ INSTANS:", "new": "➕ Ny", "del": "🗑️ Slett", "tun": "🌐 Tunnel", "web_on": "🌐 Web: PÅ", "web_off": "🌐 Web: AV"},
-    "DA": {"con": "🖥️ Konsoller", "bak": "📦 Backups", "cfg": "⚙️ Konfig", "add": "🧩 Tilføjelser", "wld": "🌍 Verden", "sch": "⏰ Auto", "cmd": "🎮 Kommandoer",
+    "DA": {"con": "🖥️ Konsoller", "bak": "📦 Backups", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Tilføjelser", "wld": "🌍 Verden", "sch": "⏰ Auto", "cmd": "🎮 Kommandoer",
            "start": "▶ START", "restart": "↻ GENSTART", "stop": "■ STOP", "backup": "💾 GEM", "upd": "🔄 Opdater", "ann": "📢 Besked", "ip": "📋 Kopier IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Inventar ▾", "m_time": "☀️ Tid ▾", "m_diff": "⚔️ Sværhed ▾", "m_sweep": "🧹 Ryd ▾",
            "send": "🚀 Send", "xb": "🎮 Skift Xbox", "plain_on": "🗣️ Simpel Tekst: TIL", "plain_off": "📜 Rå Logs: TIL",
            "inst": "🗂️ INSTANS:", "new": "➕ Ny", "del": "🗑️ Slet", "tun": "🌐 Tunnel", "web_on": "🌐 Web: TIL", "web_off": "🌐 Web: FRA"},
-    "FI": {"con": "🖥️ Konsolit", "bak": "📦 Varmuuskopiot", "cfg": "⚙️ Asetukset", "add": "🧩 Lisäosat", "wld": "🌍 Maailma", "sch": "⏰ Auto", "cmd": "🎮 Komennot",
+    "FI": {"con": "🖥️ Konsolit", "bak": "📦 Varmuuskopiot", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Asetukset", "add": "🧩 Lisäosat", "wld": "🌍 Maailma", "sch": "⏰ Auto", "cmd": "🎮 Komennot",
            "start": "▶ KÄYNNISTÄ", "restart": "↻ KÄYNN. UUD.", "stop": "■ PYSÄYTÄ", "backup": "💾 TALLENNA", "upd": "🔄 Päivitä", "ann": "📢 Ilmoita", "ip": "📋 Kopioi IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Tavaraluettelo ▾", "m_time": "☀️ Aika ▾", "m_diff": "⚔️ Vaikeus ▾", "m_sweep": "🧹 Siivoa ▾",
            "send": "🚀 Lähetä", "xb": "🎮 Xbox Vaihda", "plain_on": "🗣️ Selkokieli: PÄÄLLÄ", "plain_off": "📜 Raakaloki: PÄÄLLÄ",
            "inst": "🗂️ PALVELIN:", "new": "➕ Uusi", "del": "🗑️ Poista", "tun": "🌐 Tunneli", "web_on": "🌐 Web: PÄÄLLÄ", "web_off": "🌐 Web: POIS"},
-    "UK": {"con": "🖥️ Консоль", "bak": "📦 Бекапи", "cfg": "⚙️ Налаштування", "add": "🧩 Аддони", "wld": "🌍 Світ", "sch": "⏰ Авто", "cmd": "🎮 Команди",
+    "UK": {"con": "🖥️ Консоль", "bak": "📦 Бекапи", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Налаштування", "add": "🧩 Аддони", "wld": "🌍 Світ", "sch": "⏰ Авто", "cmd": "🎮 Команди",
            "start": "▶ ЗАПУСК", "restart": "↻ РЕСТАРТ", "stop": "■ СТОП", "backup": "💾 БЕКАП", "upd": "🔄 Оновити", "ann": "📢 Оголосити", "ip": "📋 Копіювати IP",
            "m_coords": "📍 Коорд. ▾", "m_keep": "🎒 Інвентар ▾", "m_time": "☀️ Час ▾", "m_diff": "⚔️ Складність ▾", "m_sweep": "🧹 Очистка ▾",
            "send": "🚀 Надіслати", "xb": "🎮 Xbox Увімк/Вимк", "plain_on": "🗣️ Простий Текст: УВІМК", "plain_off": "📜 Сирі Логи: УВІМК",
            "inst": "🗂️ СЕРВЕР:", "new": "➕ Новий", "del": "🗑️ Видалити", "tun": "🌐 Тунель", "web_on": "🌐 Веб: УВІМК", "web_off": "🌐 Веб: ВИМК"},
-    "VI": {"con": "🖥️ Bảng điều khiển", "bak": "📦 Sao lưu", "cfg": "⚙️ Cấu hình", "add": "🧩 Tiện ích", "wld": "🌍 Thế giới", "sch": "⏰ Tự động", "cmd": "🎮 Lệnh",
+    "VI": {"con": "🖥️ Bảng điều khiển", "bak": "📦 Sao lưu", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Cấu hình", "add": "🧩 Tiện ích", "wld": "🌍 Thế giới", "sch": "⏰ Tự động", "cmd": "🎮 Lệnh",
            "start": "▶ KHỞI ĐỘNG", "restart": "↻ KHỞI ĐỘNG LẠI", "stop": "■ DỪNG", "backup": "💾 SAO LƯU", "upd": "🔄 Cập nhật", "ann": "📢 Thông báo", "ip": "📋 Sao chép IP",
            "m_coords": "📍 Tọa độ ▾", "m_keep": "🎒 Giữ đồ ▾", "m_time": "☀️ Thời gian ▾", "m_diff": "⚔️ Độ khó ▾", "m_sweep": "🧹 Dọn dẹp ▾",
            "send": "🚀 Gửi", "xb": "🎮 Bật/Tắt Xbox", "plain_on": "🗣️ Văn bản dễ hiểu: BẬT", "plain_off": "📜 Nhật ký thô: BẬT",
            "inst": "🗂️ MÁY CHỦ:", "new": "➕ Mới", "del": "🗑️ Xóa", "tun": "🌐 Đường hầm", "web_on": "🌐 Web: BẬT", "web_off": "🌐 Web: TẮT"},
-    "ID": {"con": "🖥️ Konsol", "bak": "📦 Cadangan", "cfg": "⚙️ Konfig", "add": "🧩 Add-On", "wld": "🌍 Dunia", "sch": "⏰ Auto", "cmd": "🎮 Perintah",
+    "ID": {"con": "🖥️ Konsol", "bak": "📦 Cadangan", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Konfig", "add": "🧩 Add-On", "wld": "🌍 Dunia", "sch": "⏰ Auto", "cmd": "🎮 Perintah",
            "start": "▶ MULAI", "restart": "↻ MULAI ULANG", "stop": "■ BERHENTI", "backup": "💾 CADANGKAN", "upd": "🔄 Perbarui", "ann": "📢 Umumkan", "ip": "📋 Salin IP",
            "m_coords": "📍 Koord. ▾", "m_keep": "🎒 Simpan Barang ▾", "m_time": "☀️ Waktu ▾", "m_diff": "⚔️ Kesulitan ▾", "m_sweep": "🧹 Bersihkan ▾",
            "send": "🚀 Kirim", "xb": "🎮 Ganti Xbox", "plain_on": "🗣️ Teks Sederhana: ON", "plain_off": "📜 Log Mentah: ON",
            "inst": "🗂️ INSTANSI:", "new": "➕ Baru", "del": "🗑️ Hapus", "tun": "🌐 Terowongan", "web_on": "🌐 Web: ON", "web_off": "🌐 Web: OFF"},
-    "TH": {"con": "🖥️ คอนโซล", "bak": "📦 สำรองข้อมูล", "cfg": "⚙️ ตั้งค่า", "add": "🧩 ส่วนเสริม", "wld": "🌍 โลก", "sch": "⏰ อัตโนมัติ", "cmd": "🎮 คำสั่ง",
+    "TH": {"con": "🖥️ คอนโซล", "bak": "📦 สำรองข้อมูล", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ ตั้งค่า", "add": "🧩 ส่วนเสริม", "wld": "🌍 โลก", "sch": "⏰ อัตโนมัติ", "cmd": "🎮 คำสั่ง",
            "start": "▶ เริ่มทำงาน", "restart": "↻ รีสตาร์ท", "stop": "■ หยุด", "backup": "💾 สำรอง", "upd": "🔄 อัปเดต", "ann": "📢 ประกาศ", "ip": "📋 คัดลอก IP",
            "m_coords": "📍 พิกัด ▾", "m_keep": "🎒 เก็บของ ▾", "m_time": "☀️ เวลา ▾", "m_diff": "⚔️ ความยาก ▾", "m_sweep": "🧹 ล้าง ▾",
            "send": "🚀 ส่ง", "xb": "🎮 สลับ Xbox", "plain_on": "🗣️ ข้อความง่าย: เปิด", "plain_off": "📜 บันทึกดิบ: เปิด",
            "inst": "🗂️ เซิร์ฟเวอร์:", "new": "➕ ใหม่", "del": "🗑️ ลบ", "tun": "🌐 ทันเนล", "web_on": "🌐 เว็บ: เปิด", "web_off": "🌐 เว็บ: ปิด"},
-    "EL": {"con": "🖥️ Κονσόλες", "bak": "📦 Αντίγραφα", "cfg": "⚙️ Ρυθμίσεις", "add": "🧩 Πρόσθετα", "wld": "🌍 Κόσμος", "sch": "⏰ Αυτόματο", "cmd": "🎮 Εντολές",
+    "EL": {"con": "🖥️ Κονσόλες", "bak": "📦 Αντίγραφα", "acc": "🛡️ Access", "rad": "🗺️ Radar", "dsc": "💬 Discord", "cfg": "⚙️ Ρυθμίσεις", "add": "🧩 Πρόσθετα", "wld": "🌍 Κόσμος", "sch": "⏰ Αυτόματο", "cmd": "🎮 Εντολές",
            "start": "▶ ΕΝΑΡΞΗ", "restart": "↻ ΕΠΑΝΕΚΚΙΝΗΣΗ", "stop": "■ ΔΙΑΚΟΠΗ", "backup": "💾 ΑΠΟΘΗΚΕΥΣΗ", "upd": "🔄 Ενημέρωση", "ann": "📢 Ανακοίνωση", "ip": "📋 Αντιγραφή IP",
            "m_coords": "📍 Συντετ. ▾", "m_keep": "🎒 Αποθέματα ▾", "m_time": "☀️ Ώρα ▾", "m_diff": "⚔️ Δυσκολία ▾", "m_sweep": "🧹 Καθαρισμός ▾",
            "send": "🚀 Αποστολή", "xb": "🎮 Εναλλαγή Xbox", "plain_on": "🗣️ Απλό Κείμενο: ΝΑΙ", "plain_off": "📜 Ακατέργαστα Logs: ΝΑΙ",
@@ -257,7 +257,7 @@ class UltimatePanel:
 
         nav = tk.Frame(r, bg="#161922", padx=16, pady=4); nav.pack(fill=tk.X)
         self.tabs = {}
-        for k in ("con", "bak", "cfg", "add", "wld", "sch", "cmd"):
+        for k in ("con", "bak", "acc", "rad", "dsc", "cfg", "add", "wld", "sch", "cmd"):
             b = PillButton(nav, text=LANGS["EN"][k], command=lambda x=k: self.show_tab(x), bg="#161922", fg="#e2e8f0", padx=14, pady=7)
             b.pack(side=tk.LEFT, padx=2); self.tabs[k] = b
 
@@ -518,6 +518,32 @@ class UltimatePanel:
             except Exception as err:
                 messagebox.showerror("Update Failed", f"Invalid update file: {err}")
 
+    def save_dc_cfg(self):
+        pc = load_pcfg(); pc.update({"dc_hook": self.dc_hook.get().strip(), "dc_tok": self.dc_tok.get().strip(), "dc_chan": self.dc_chan.get().strip(), "dc_admins": self.dc_admins.get().strip(), "dc_on": self.dc_on}); save_pcfg(pc)
+        self.b_dc_tog.set_text("🟢 Bridge: ON" if self.dc_on else "🔴 Bridge: OFF"); self.b_dc_tog.set_bg("#16a34a" if self.dc_on else "#334155")
+        self.send_dc("BedrockForge v24.1 Discord Bridge Active!", force=True)
+    def toggle_dc(self): self.dc_on = not self.dc_on; self.save_dc_cfg()
+    def send_dc(self, msg, force=False):
+        u = self.dc_hook.get().strip()
+        if (force or self.dc_on) and u.startswith("http"):
+            threading.Thread(target=lambda: urllib.request.urlopen(urllib.request.Request(u, data=json.dumps({"content": msg}).encode(), headers={"Content-Type": "application/json"}), timeout=5), daemon=True).start()
+    def poll_dc(self):
+        if self.dc_on and self.dc_tok.get().strip() and self.dc_chan.get().strip():
+            def _f():
+                try:
+                    u = base64.b64decode("aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvdjEwL2NoYW5uZWxzLw==").decode() + self.dc_chan.get().strip() + "/messages?limit=1"
+                    arr = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Authorization": f"Bot {self.dc_tok.get().strip()}"}), timeout=5).read())
+                    if arr and self.dc_last_id and arr[0]["id"] != self.dc_last_id and not arr[0]["author"].get("bot"):
+                        m = arr[0]; t = m["content"].strip(); uid = str(m["author"]["id"])
+                        if t.startswith("!cmd ") and uid in [x.strip() for x in self.dc_admins.get().split(",")]:
+                            self.r.after(0, lambda c=t[5:]: self.send(c)); self.send_dc(f"⚡ Executed: `{t[5:]}`")
+                        elif t:
+                            raw = json.dumps({"rawtext": [{"text": f"§9[Discord] §b{m['author']['username']}: §f{t[:120]}"}]})
+                            self.r.after(0, lambda r=raw: self.send(f"tellraw @a {r}"))
+                    if arr: self.dc_last_id = arr[0]["id"]
+                except Exception: pass
+            threading.Thread(target=_f, daemon=True).start()
+        self.r.after(4000, self.poll_dc)
     def show_tab(self, key):
         self.cur_tab = key
         for f in (self.f_con, self.f_bak, self.f_cfg, self.f_add, self.f_wld, self.f_sch, self.f_cmd): f.pack_forget()
