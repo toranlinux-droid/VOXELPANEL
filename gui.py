@@ -197,6 +197,14 @@ class PillButton(tk.Canvas):
         self.tag_lower("pill")
 
 
+def load_pcfg():
+    try: return json.load(open(os.path.join(ROOT_DIR, "panel_config.json")))
+    except Exception: return {}
+
+def save_pcfg(d):
+    try: json.dump(d, open(os.path.join(ROOT_DIR, "panel_config.json"), "w"), indent=2)
+    except Exception: pass
+
 class UltimatePanel:
     def __init__(self, r):
         self.r, self.p, self.xp, self.t0, self.players = r, None, None, None, set()
