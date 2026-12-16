@@ -10,7 +10,7 @@ from urllib.parse import unquote_plus
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "32.1"
+VERSION = "33.0"
 HEADLESS = "--headless" in sys.argv
 
 HAVE_TK = False
@@ -698,24 +698,46 @@ input,button{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;bo
 button{background:#00f5d4;color:#050507;font-weight:700;cursor:pointer}.e{color:#f43f5e;font-size:14px;margin-top:8px}</style>
 <form method=post action=/login><h1>BedrockForge</h1><input name=pin type=password placeholder=PIN autofocus autocomplete=current-password><button>Unlock</button>__ERR__</form>"""
 
-PANEL_HTML = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BedrockForge</title>
-<style>body{background:#0a0c10;color:#e2e8f0;font:14px system-ui;margin:0;padding:16px}h1{font-size:18px;color:#00f5d4;margin:0 0 12px}
-#st{font-weight:700;margin-bottom:10px}button,input{padding:8px 12px;border-radius:10px;border:1px solid #1e2433;background:#161922;color:#e2e8f0}
-button{cursor:pointer}#log{background:#050507;border:1px solid #1e2433;border-radius:12px;padding:10px;height:55vh;overflow:auto;white-space:pre-wrap;font:12px ui-monospace,monospace;margin:10px 0}
-#cmd{width:calc(100% - 96px)}</style>
-<h1>BedrockForge v__VER__</h1><div id=st>...</div>
-<button onclick="act('start')">Start</button> <button onclick="act('stop')">Stop</button> <button onclick="act('backup')">Backup</button> <button onclick="act('logout')">Log out</button>
-<div id=log></div><input id=cmd placeholder="command, e.g. list" autocomplete=off> <button onclick=send()>Send</button>
+PANEL_HTML = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>BedrockForge v__VER__</title>
+<style>
+*{box-sizing:border-box}body{background:#050507;color:#e2e8f0;font:14px system-ui,sans-serif;margin:0;padding:16px;max-width:980px;margin-inline:auto}
+.top{background:#0d0f14;border:1px solid #1e2433;border-radius:16px;padding:14px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.brand{font-weight:800;color:#00f5d4;letter-spacing:.5px;font-size:16px}#st{font:700 12px ui-monospace,monospace;background:#050507;padding:6px 12px;border-radius:99px;border:1px solid #1e2433}
+.card{background:#0d0f14;border:1px solid #1e2433;border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#00f5d4;margin:0 0 10px}
+button,input{padding:8px 14px;border-radius:99px;border:1px solid #1e2433;background:#161922;color:#e2e8f0;font-weight:600}
+button{cursor:pointer;transition:.15s}button:hover{filter:brightness(1.15)}.g{background:#16a34a;border:0}.r{background:#e11d48;border:0}.b{background:#0284c7;border:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#log{background:#050507;border:1px solid #1e2433;border-radius:12px;padding:12px;height:44vh;overflow:auto;white-space:pre-wrap;font:12px ui-monospace,monospace;margin:10px 0}
+.cmdbar{display:flex;gap:8px}#cmd{flex:1;background:#050507;color:#00f5d4;font-family:ui-monospace,monospace}
+.bak{display:flex;justify-content:space-between;align-items:center;background:#050507;border:1px solid #1e2433;border-radius:12px;padding:8px 12px;margin-top:6px;font:12px ui-monospace,monospace}
+.chip{background:#161922;border:1px solid #1e2433;border-radius:99px;padding:5px 12px;display:inline-flex;gap:8px;align-items:center;margin:3px}
+</style>
+<div class=top><div class=row><span class=brand>BEDROCKFORGE v__VER__</span><span id=st>...</span></div>
+<div class=row><button class=g onclick="act('start')">▶ Start</button><button class=r onclick="act('stop')">⏹ Stop</button><button class=b onclick="act('backup')">💾 Backup</button><button onclick="act('logout')">Log out</button></div></div>
+<div class=card><h2>Live Console & Quick Actions</h2>
+<div class=row><button onclick="sc('time set day')">☀️ Day</button><button onclick="sc('weather clear')">🌤️ Clear</button><button onclick="sc('list')">📋 List</button><button onclick="sc('gamerule keepinventory true')">🎒 KeepInv ON</button><button onclick="sc('gamerule mobgriefing false')">🛡️ NoGrief</button></div>
+<div id=log></div><div class=cmdbar><input id=cmd placeholder="Enter server command (e.g. say Hello)..." autocomplete=off><button class=b onclick=send()>Send ➤</button></div></div>
+<div class=card><h2>Online Players & Allowlist</h2><div id=pl style="margin-bottom:10px;color:#94a3b8">No players online</div>
+<div class=row><input id=gt placeholder="Gamertag to whitelist..."><button class=g onclick=wl('add')>+ Whitelist</button><button class=r onclick=wl('remove')>- Remove</button></div></div>
+<div class=card><h2>World Backups (One-Click Download)</h2><div id=baks style="color:#94a3b8">Loading...</div></div>
 <script>
 const H={'X-BF':'1','Content-Type':'application/json'};let since=0;
 async function api(p,b){const r=await fetch(p,b?{method:'POST',headers:H,body:JSON.stringify(b)}:{headers:H});if(r.status==401){location.reload();return null}return r.json()}
-async function act(a){await api('/api/'+a,{});if(a=='logout')location.reload()}
-async function send(){const i=document.getElementById('cmd');if(i.value){await api('/api/cmd',{cmd:i.value});i.value=''}}
+async function act(a){await api('/api/'+a,{});if(a=='logout')location.reload();if(a=='backup')setTimeout(loadBaks,2500)}
+async function sc(c){await api('/api/cmd',{cmd:c})}
+async function send(){const i=document.getElementById('cmd');if(i.value){await sc(i.value);i.value=''}}
+async function wl(op){const i=document.getElementById('gt');if(i.value){await sc('allowlist '+op+' "'+i.value.replace(/"/g,'')+'"');i.value=''}}
 document.getElementById('cmd').addEventListener('keydown',e=>{if(e.key=='Enter')send()});
-async function tick(){const s=await api('/api/status');if(s){document.getElementById('st').textContent=(s.ready?'\\u25CF ONLINE':s.running?'\\u25CF STARTING':'\\u25CF OFFLINE')+'  |  '+s.players.length+' online'+(s.version?'  |  '+s.version:'')}
+async function loadBaks(){const d=await api('/api/backups');if(!d)return;const el=document.getElementById('baks');
+el.innerHTML=d.files.length?d.files.map(f=>`<div class=bak><span>${f.name} (${f.size})</span><a href="/api/backups/download?file=${encodeURIComponent(f.name)}" style="color:#00f5d4;text-decoration:none;font-weight:700">⬇ Download</a></div>`).join(''):'No backups yet.'}
+async function tick(){const s=await api('/api/status');if(s){
+const st=document.getElementById('st');st.textContent=(s.ready?'● ONLINE':s.running?'● STARTING':'● OFFLINE')+' | '+s.players.length+' online';
+st.style.color=s.ready?'#00ff87':s.running?'#f59e0b':'#f43f5e';
+document.getElementById('pl').innerHTML=s.players.length?s.players.map(p=>`<span class=chip><b>${p}</b><button onclick="sc('op \"${p}\"')">Op</button><button class=r onclick="sc('kick \"${p}\"')">Kick</button></span>`).join(''):'No players online'}
 const l=await api('/api/log?since='+since);if(l){const el=document.getElementById('log');const stick=el.scrollTop+el.clientHeight>=el.scrollHeight-30;
-for(const x of l.lines)el.appendChild(document.createTextNode(x[1]+'\\n'));since=l.next;if(stick)el.scrollTop=el.scrollHeight}}
-tick();setInterval(tick,1500);
+for(const x of l.lines)el.appendChild(document.createTextNode(x[1]+'\n'));since=l.next;if(stick)el.scrollTop=el.scrollHeight}}
+tick();loadBaks();setInterval(tick,1500);setInterval(loadBaks,10000);
 </script>"""
 
 class WebPanel:
@@ -762,6 +784,14 @@ class WebPanel:
                 path, _, qs = self.path.partition("?")
                 if path == "/":
                     return self._send(200, PANEL_HTML.replace("__VER__", VERSION) if self._authed() else LOGIN_HTML.replace("__ERR__", ""))
+                if path == "/api/backups/download" and self._authed():
+                    m = re.search(r"file=([^&]+)", qs)
+                    fn = os.path.basename(unquote_plus(m.group(1))) if m else ""
+                    fp = os.path.realpath(os.path.join(panel.get_core().backup_dir, fn))
+                    if fn.endswith(".zip") and os.path.dirname(fp) == os.path.realpath(panel.get_core().backup_dir) and os.path.isfile(fp):
+                        with open(fp, "rb") as fh: data = fh.read()
+                        return self._send(200, data, "application/zip", [("Content-Disposition", f'attachment; filename="{fn}"')])
+                    return self._send(404, "Not found", "text/plain")
                 if not self._authed() or self.headers.get("X-BF") != "1":
                     return self._json({"error": "unauthorized"}, 401)
                 core = panel.get_core()
@@ -771,6 +801,12 @@ class WebPanel:
                     m = re.search(r"since=(\d+)", qs)
                     lines, nxt = core.logs_since(int(m.group(1)) if m else 0)
                     return self._json({"lines": lines[-500:], "next": nxt})
+                if path == "/api/backups":
+                    out = []
+                    for fp in core.list_backups()[:15]:
+                        b = os.path.getsize(fp)
+                        out.append({"name": os.path.basename(fp), "size": f"{b/1048576:.1f} MB" if b >= 1048576 else f"{max(1, b//1024)} KB"})
+                    return self._json({"files": out})
                 self._json({"error": "not found"}, 404)
             def do_POST(self):
                 ip = self.client_address[0]
