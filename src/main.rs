@@ -271,7 +271,7 @@ fn main() {
                 .layer(axum::middleware::from_fn(auth::guard));
 
             let listener = tokio::net::TcpListener::bind(&addr_clone).await.expect("Failed to bind port");
-            println!("VoxelPanel v47.0.0-beta running on http://{addr_clone}");
+            println!("VoxelPanel v48.0.0-beta running on http://{addr_clone}");
             axum::serve(listener, app).await.unwrap();
         });
     });
