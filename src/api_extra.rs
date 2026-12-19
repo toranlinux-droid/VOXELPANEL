@@ -164,14 +164,15 @@ pub async fn api_instance_create(State(st): State<Arc<ServerState>>, Json(b): Js
     }
 }
 
-pub async fn api_engine_java(State(st): State<Arc<ServerState>>) -> Json<Value> {
+pub async fn api_engine_java(State(st): State<Arc<ServerState>>, body: Option<Json<Value>>) -> Json<Value> {
     if st.is_active_running().await {
-        return Json(json!({ "error": "Stop the server before updating PaperMC server.jar" }));
+        return Json(json!({ "error": "Stop the server before installing or updating an engine" }));
     }
     let dir = st.active_dir().await;
-    let sw = ServerState::detect_software(&dir);
+    let req_sw = body.as_ref().and_then(|b| b["software"].as_str()).map(|s| s.trim().to_lowercase()).filter(|s| !s.is_empty());
+    let sw = req_sw.unwrap_or_else(|| ServerState::detect_software(&dir));
     match crate::engines::install_software(&dir, &sw).await {
-        Ok(msg) => Json(json!({ "message": msg })),
+        Ok(msg) => Json(json!({ "message": msg, "software": sw })),
         Err(e) => Json(json!({ "error": e })),
     }
 }

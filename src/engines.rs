@@ -12,7 +12,7 @@ pub async fn install_software(root: &Path, software: &str) -> Result<String, Str
         .build()
         .map_err(|e| e.to_string())?;
 
-    match software {
+    let res = match software {
         "pumpkin" => {
             let api = b64("aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbS9yZXBvcy9QdW1wa2luLU1DL1B1bXBraW4vcmVsZWFzZXM/cGVyX3BhZ2U9MQ==");
             let rels: Vec<serde_json::Value> = client.get(&api).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
@@ -84,6 +84,23 @@ pub async fn install_software(root: &Path, software: &str) -> Result<String, Str
             let _ = fs::write(root.join("eula.txt"), "eula=true\n");
             Ok(format!("Installed Vanilla Java {latest}"))
         }
+        "velocity" => {
+            let api = b64("aHR0cHM6Ly9hcGkucGFwZXJtYy5pby92Mi9wcm9qZWN0cy92ZWxvY2l0eQ==");
+            let proj: serde_json::Value = client.get(&api).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
+            let ver = proj["versions"].as_array().and_then(|a| a.last()).and_then(|v| v.as_str()).ok_or("No Velocity versions")?;
+            let builds: serde_json::Value = client.get(format!("{api}/versions/{ver}")).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
+            let build = builds["builds"].as_array().and_then(|a| a.last()).and_then(|b| b.as_u64()).ok_or("No Velocity builds")?;
+            let dl = format!("{api}/versions/{ver}/builds/{build}/downloads/velocity-{ver}-{build}.jar");
+            let bytes = client.get(&dl).send().await.map_err(|e| e.to_string())?.bytes().await.map_err(|e| e.to_string())?;
+            fs::write(root.join("server.jar"), &bytes).map_err(|e| e.to_string())?;
+            Ok(format!("Installed Velocity Proxy {ver} (#{build})"))
+        }
+        "bungeecord" => {
+            let dl = b64("aHR0cHM6Ly9jaS5tZC01Lm5ldC9qb2IvQnVuZ2VlQ29yZC9sYXN0U3VjY2Vzc2Z1bEJ1aWxkL2FydGlmYWN0L2Jvb3RzdHJhcC90YXJnZXQvQnVuZ2VlQ29yZC5qYXI=");
+            let bytes = client.get(&dl).send().await.map_err(|e| e.to_string())?.bytes().await.map_err(|e| e.to_string())?;
+            fs::write(root.join("server.jar"), &bytes).map_err(|e| e.to_string())?;
+            Ok("Installed BungeeCord Proxy (latest)".into())
+        }
         "pmmp" => {
             let dl = b64("aHR0cHM6Ly9naXRodWIuY29tL3BtaG1wL1BvY2tldE1pbmUtTVAvcmVsZWFzZXMvbGF0ZXN0L2Rvd25sb2FkL1BvY2tldE1pbmUtTVAucGhhcg==");
             let bytes = client.get(&dl).send().await.map_err(|e| e.to_string())?.bytes().await.map_err(|e| e.to_string())?;
@@ -91,7 +108,10 @@ pub async fn install_software(root: &Path, software: &str) -> Result<String, Str
             Ok("Installed PocketMine-MP.phar (requires PHP 8.1+ binary in PATH or bin/php7)".into())
         }
         _ => crate::files::update_bedrock_engine(root).await,
-    }
+    }?;
+    let meta_sw = if software.is_empty() { "bds" } else { software };
+    let _ = fs::write(root.join("voxelpanel.json"), format!("{{\"software\":\"{meta_sw}\"}}\n"));
+    Ok(res)
 }
 
 pub async fn install_geyser_crossplay(root: &Path) -> Result<String, String> {
