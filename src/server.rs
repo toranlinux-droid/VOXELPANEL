@@ -34,6 +34,7 @@ impl InstanceRuntime {
 pub struct ServerState {
     pub home_dir: PathBuf, pub servers_dir: PathBuf, pub current_instance: RwLock<String>,
     pub runtimes: RwLock<HashMap<String, Arc<InstanceRuntime>>>, pub cfg: RwLock<ServerConfig>,
+    pub xbox_running: RwLock<bool>, pub xbox_logs: Mutex<VecDeque<String>>, pub xbox_child: Mutex<Option<Child>>,
 }
 impl ServerState {
     pub fn new() -> Arc<Self> {
@@ -47,7 +48,7 @@ impl ServerState {
         let mut map = HashMap::new();
         map.insert("default".into(), InstanceRuntime::new());
         map.insert(cur.clone(), InstanceRuntime::new());
-        Arc::new(Self { home_dir, servers_dir, current_instance: RwLock::new(cur), runtimes: RwLock::new(map), cfg: RwLock::new(cfg) })
+        Arc::new(Self { home_dir, servers_dir, current_instance: RwLock::new(cur), runtimes: RwLock::new(map), cfg: RwLock::new(cfg), xbox_running: RwLock::new(false), xbox_logs: Mutex::new(VecDeque::with_capacity(200)), xbox_child: Mutex::new(None) })
     }
     pub async fn runtime_for(&self, name: &str) -> Arc<InstanceRuntime> {
         let key = if name.is_empty() { "default" } else { name };

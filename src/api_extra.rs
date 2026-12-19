@@ -187,3 +187,92 @@ pub async fn api_mods_geyser(State(st): State<Arc<ServerState>>) -> Json<Value> 
         Err(e) => Json(json!({ "error": e })),
     }
 }
+
+pub async fn api_xbox_status(State(st): State<Arc<ServerState>>) -> Json<Value> {
+    let running = *st.xbox_running.read().await;
+    let logs: Vec<String> = st.xbox_logs.lock().await.iter().cloned().collect();
+    Json(json!({ "running": running, "logs": logs }))
+}
+
+pub async fn api_xbox_start(State(st): State<Arc<ServerState>>) -> Json<Value> {
+    if *st.xbox_running.read().await {
+        return Json(json!({ "error": "Xbox Broadcast is already running" }));
+    }
+    let home = std::env::var("HOME").unwrap_or_else(|_| "/root".into());
+    let xbox_dir = std::path::PathBuf::from(&home).join("xbox");
+    if !xbox_dir.join("MCXboxBroadcastStandalone.jar").is_file() {
+        return Json(json!({ "error": "MCXboxBroadcastStandalone.jar not found in ~/xbox" }));
+    }
+    let mut child = match tokio::process::Command::new("java")
+        .args(["-Xmx256M", "-jar", "MCXboxBroadcastStandalone.jar"])
+        .current_dir(&xbox_dir)
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn() {
+        Ok(c) => c,
+        Err(e) => return Json(json!({ "error": format!("Failed to launch Java: {e}") })),
+    };
+    *st.xbox_running.write().await = true;
+    {
+        let mut logs = st.xbox_logs.lock().await;
+        logs.clear();
+        logs.push_back("[VoxelPanel] Starting MCXboxBroadcastStandalone.jar...".into());
+    }
+    let stdout = child.stdout.take();
+    let stderr = child.stderr.take();
+    *st.xbox_child.lock().await = Some(child);
+
+    for pipe in [stdout.map(|o| tokio::io::BufReader::new(o).lines())] {
+        if let Some(mut lines) = pipe {
+            let st_c = st.clone();
+            tokio::spawn(async move {
+                use tokio::io::AsyncBufReadExt;
+                while let Ok(Some(line)) = lines.next_line().await {
+                    let mut logs = st_c.xbox_logs.lock().await;
+                    if logs.len() >= 150 { logs.pop_front(); }
+                    logs.push_back(line);
+                }
+            });
+        }
+    }
+    if let Some(err) = stderr {
+        let st_c = st.clone();
+        tokio::spawn(async move {
+            use tokio::io::{AsyncBufReadExt, BufReader};
+            let mut lines = BufReader::new(err).lines();
+            while let Ok(Some(line)) = lines.next_line().await {
+                let mut logs = st_c.xbox_logs.lock().await;
+                if logs.len() >= 150 { logs.pop_front(); }
+                logs.push_back(line);
+            }
+        });
+    }
+    let st_w = st.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(tokio::time::Duration::from_millis(800)).await;
+            let mut g = st_w.xbox_child.lock().await;
+            if let Some(ch) = g.as_mut() {
+                if let Ok(Some(s)) = ch.try_wait() {
+                    *g = None;
+                    *st_w.xbox_running.write().await = false;
+                    st_w.xbox_logs.lock().await.push_back(format!("[VoxelPanel] Exited ({s})"));
+                    break;
+                }
+            } else {
+                *st_w.xbox_running.write().await = false;
+                break;
+            }
+        }
+    });
+    Json(json!({ "message": "Started Xbox Friend Broadcast!" }))
+}
+
+pub async fn api_xbox_stop(State(st): State<Arc<ServerState>>) -> Json<Value> {
+    if let Some(mut ch) = st.xbox_child.lock().await.take() {
+        let _ = ch.kill().await;
+    }
+    *st.xbox_running.write().await = false;
+    st.xbox_logs.lock().await.push_back("[VoxelPanel] Stopped Xbox Friend Broadcast.".into());
+    Json(json!({ "message": "Stopped Xbox Friend Broadcast" }))
+}

@@ -266,12 +266,15 @@ fn main() {
                 .route("/api/tunnel/status", get(api_tunnel_status))
                 .route("/api/tunnel/start", post(api_tunnel_start))
                 .route("/api/tunnel/stop", post(api_tunnel_stop))
+                .route("/api/xbox/status", get(api_extra::api_xbox_status))
+                .route("/api/xbox/start", post(api_extra::api_xbox_start))
+                .route("/api/xbox/stop", post(api_extra::api_xbox_stop))
                 .with_state(st)
                 .layer(axum::Extension(ts))
                 .layer(axum::middleware::from_fn(auth::guard));
 
             let listener = tokio::net::TcpListener::bind(&addr_clone).await.expect("Failed to bind port");
-            println!("VoxelPanel v48.0.0-beta running on http://{addr_clone}");
+            println!("VoxelPanel v49.0.0 running on http://{addr_clone}");
             axum::serve(listener, app).await.unwrap();
         });
     });
