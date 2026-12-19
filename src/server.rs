@@ -77,7 +77,7 @@ impl ServerState {
     }
     pub fn detect_edition(dir: &Path) -> &'static str {
         let sw = Self::detect_software(dir);
-        if matches!(sw.as_str(), "paper" | "purpur" | "fabric" | "vanilla" | "pumpkin" | "velocity" | "bungeecord") { "java" } else { "bedrock" }
+        if matches!(sw.as_str(), "crossplay" | "paper" | "purpur" | "fabric" | "vanilla" | "pumpkin" | "velocity" | "bungeecord") { "java" } else { "bedrock" }
     }
     pub fn resolve_instance_dir(&self, name: &str) -> PathBuf {
         if name.is_empty() || name == "default" {

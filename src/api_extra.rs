@@ -138,8 +138,8 @@ pub async fn api_discord_test(State(st): State<Arc<ServerState>>) -> Json<Value>
 pub struct CreateInstReq { pub name: String, pub gamemode: String, pub difficulty: String, #[serde(default)] pub edition: String, #[serde(default)] pub software: String }
 
 pub async fn api_instance_create(State(st): State<Arc<ServerState>>, Json(b): Json<CreateInstReq>) -> Json<Value> {
-    let is_java = b.edition == "java";
-    let sw = if b.software.is_empty() { if is_java { "paper".into() } else { "bds".into() } } else { b.software.clone() };
+    let is_java = b.edition == "java" || b.edition == "crossplay";
+    let sw = if b.software.is_empty() { if b.edition == "crossplay" { "crossplay".into() } else if is_java { "paper".into() } else { "bds".into() } } else { b.software.clone() };
     let res = if is_java {
         st.create_java_instance(&b.name, &b.gamemode, &b.difficulty)
     } else {

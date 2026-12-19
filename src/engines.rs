@@ -36,6 +36,22 @@ pub async fn install_software(root: &Path, software: &str) -> Result<String, Str
             }
             Ok(format!("Installed PumpkinMC ({})", asset["name"].as_str().unwrap_or("binary")))
         }
+        "crossplay" => {
+            let api = b64("aHR0cHM6Ly9hcGkucGFwZXJtYy5pby92Mi9wcm9qZWN0cy9wYXBlcg==");
+            let proj: serde_json::Value = client.get(&api).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
+            let ver = proj["versions"].as_array().and_then(|a| a.last()).and_then(|v| v.as_str()).ok_or("No Paper versions")?;
+            let builds: serde_json::Value = client.get(format!("{api}/versions/{ver}")).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
+            let build = builds["builds"].as_array().and_then(|a| a.last()).and_then(|b| b.as_u64()).ok_or("No Paper builds")?;
+            let dl = format!("{api}/versions/{ver}/builds/{build}/downloads/paper-{ver}-{build}.jar");
+            let bytes = client.get(&dl).send().await.map_err(|e| e.to_string())?.bytes().await.map_err(|e| e.to_string())?;
+            fs::write(root.join("server.jar"), &bytes).map_err(|e| e.to_string())?;
+            let _ = fs::write(root.join("eula.txt"), "eula=true\n");
+            let _ = install_geyser_crossplay(root).await?;
+            let gcfg_dir = root.join("plugins").join("Geyser-Spigot");
+            let _ = fs::create_dir_all(&gcfg_dir);
+            let _ = fs::write(gcfg_dir.join("config.yml"), "bedrock:\n  address: 0.0.0.0\n  port: 19132\n  clone-remote-port: false\n  motd1: \"VoxelPanel Cross-Play Host\"\n  motd2: \"Java + Bedrock Unified Server\"\nremote:\n  address: 127.0.0.1\n  port: 25565\n  auth-type: floodgate\nfloodgate-key-file: key.pem\nconfig-version: 4\n");
+            Ok(format!("Installed Java + Bedrock Cross-Play Host (PaperMC {ver} #{build} + GeyserMC + Floodgate)"))
+        }
         "paper" => {
             let api = b64("aHR0cHM6Ly9hcGkucGFwZXJtYy5pby92Mi9wcm9qZWN0cy9wYXBlcg==");
             let proj: serde_json::Value = client.get(&api).send().await.map_err(|e| e.to_string())?.json().await.map_err(|e| e.to_string())?;
