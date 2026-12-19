@@ -208,7 +208,8 @@ pub async fn api_xbox_start(State(st): State<Arc<ServerState>>) -> Json<Value> {
         .current_dir(&xbox_dir)
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())
-        .spawn() {
+        .spawn()
+    {
         Ok(c) => c,
         Err(e) => return Json(json!({ "error": format!("Failed to launch Java: {e}") })),
     };
@@ -228,12 +229,11 @@ pub async fn api_xbox_start(State(st): State<Arc<ServerState>>) -> Json<Value> {
             use tokio::io::{AsyncBufReadExt, BufReader};
             let mut lines = BufReader::new(out).lines();
             while let Ok(Some(line)) = lines.next_line().await {
-                    let mut logs = st_c.xbox_logs.lock().await;
-                    if logs.len() >= 150 { logs.pop_front(); }
-                    logs.push_back(line);
-                }
-            });
-        }
+                let mut logs = st_c.xbox_logs.lock().await;
+                if logs.len() >= 150 { logs.pop_front(); }
+                logs.push_back(line);
+            }
+        });
     }
     if let Some(err) = stderr {
         let st_c = st.clone();
@@ -253,10 +253,10 @@ pub async fn api_xbox_start(State(st): State<Arc<ServerState>>) -> Json<Value> {
             tokio::time::sleep(tokio::time::Duration::from_millis(800)).await;
             let mut g = st_w.xbox_child.lock().await;
             if let Some(ch) = g.as_mut() {
-                if let Ok(Some(s)) = ch.try_wait() {
+                if let Ok(Some(status)) = ch.try_wait() {
                     *g = None;
                     *st_w.xbox_running.write().await = false;
-                    st_w.xbox_logs.lock().await.push_back(format!("[VoxelPanel] Exited ({s})"));
+                    st_w.xbox_logs.lock().await.push_back(format!("[VoxelPanel] Exited ({status})"));
                     break;
                 }
             } else {
