@@ -222,12 +222,12 @@ pub async fn api_xbox_start(State(st): State<Arc<ServerState>>) -> Json<Value> {
     let stderr = child.stderr.take();
     *st.xbox_child.lock().await = Some(child);
 
-    for pipe in [stdout.map(|o| tokio::io::BufReader::new(o).lines())] {
-        if let Some(mut lines) = pipe {
-            let st_c = st.clone();
-            tokio::spawn(async move {
-                use tokio::io::AsyncBufReadExt;
-                while let Ok(Some(line)) = lines.next_line().await {
+    if let Some(out) = stdout {
+        let st_c = st.clone();
+        tokio::spawn(async move {
+            use tokio::io::{AsyncBufReadExt, BufReader};
+            let mut lines = BufReader::new(out).lines();
+            while let Ok(Some(line)) = lines.next_line().await {
                     let mut logs = st_c.xbox_logs.lock().await;
                     if logs.len() >= 150 { logs.pop_front(); }
                     logs.push_back(line);
