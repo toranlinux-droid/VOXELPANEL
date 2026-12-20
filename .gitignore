@@ -9,3 +9,6 @@ data/
 
 /bin/
 panel_config.json
+.panel_pin
+*.env
+!.env.example
