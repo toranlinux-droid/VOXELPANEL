@@ -69,6 +69,9 @@ async function sendCmd(){const i=document.getElementById("cmdIn");if(i.value){aw
 function promptWhitelist(){askInput("WHITELIST GAMERTAG / USERNAME","",g=>cmd('allowlist add "'+g.replace(/"/g,"")+'"').then(()=>toast("Whitelisted "+g)))}
 function promptOp(){askInput("OP GAMERTAG / USERNAME","",g=>cmd('op "'+g.replace(/"/g,"")+'"').then(()=>toast("Opped "+g)))}
 function promptTp(){askInput("TELEPORT ALL TO (X Y Z)","0 80 0",c=>cmd("tp @a "+c).then(()=>toast("Teleported @a to "+c)))}
+function promptBan(){askInput("BAN PLAYER (GAMERTAG / USERNAME)","",g=>cmd('ban "'+g.replace(/"/g,"")+'"').then(()=>toast("Banned "+g)))}
+function promptUnban(){askInput("UNBAN PLAYER (GAMERTAG / USERNAME)","",g=>cmd('pardon "'+g.replace(/"/g,"")+'"').then(()=>toast("Unbanned "+g)))}
+async function giveStarterKit(){for(const it of ["iron_sword 1","iron_pickaxe 1","cooked_beef 16","torch 32"])await cmd("give @a "+it);toast("Gave starter kit to all online players!")}
 function copyTxt(s){if(s){navigator.clipboard.writeText(s);toast("Copied: "+s)}}
 async function setProp(k,v){await api("/api/props",{[k]:String(v)});toast("Updated "+k)}
 async function saveSeed(){await setProp("level-seed",document.getElementById("w-seed").value)}
